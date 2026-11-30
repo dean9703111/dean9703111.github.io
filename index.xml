@@ -81,6 +81,260 @@
       <content:encoded><![CDATA[]]></content:encoded>
     </item>
     <item>
+      <title>【MiniMax Code 教學】AI 自動剪輯工作流：剪掉 NG、校正字幕、加上動畫音效，剪片只要出一張嘴</title>
+      <link>https://deanlin.net/blog/202611/minimax-code-ai-video-editing/</link>
+      <pubDate>Sat, 21 Nov 2026 10:00:00 +0800</pubDate>
+      <guid>https://deanlin.net/blog/202611/minimax-code-ai-video-editing/</guid>
+      <dc:creator>林鼎淵</dc:creator>
+      <category>AI 實戰</category>
+      <description>用 MiniMax Code 桌面版搭配我的 AI 剪輯工作流，把一支原始口播影片剪掉 NG、照講稿校正字幕，再加上資訊卡、動畫與音效；文章整理了每個步驟的提示詞與操作畫面，並說明四個關鍵檢核點該看什麼。</description>
+      <media:content url="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/minimax-code-ai-video-editing-og_hu_26b28c49accb4f3.jpg" medium="image" type="image/jpeg" width="1200" height="630" />
+      <content:encoded><![CDATA[<figure class="figure"><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/cover_hu_81ff390f2401cd00.jpg" width="1400" height="788" alt="AI 剪片，從素材到成片" fetchpriority="high" decoding="async">
+  <figcaption><a href="https://youtu.be/6XuU0K1WHOk">https://youtu.be/6XuU0K1WHOk</a></figcaption>
+</figure>
+
+<p>我是一名軟體工程師，同時也是企業內訓講師、作家、YouTuber。</p>
+<p>不管是錄課程還是拍 YouTube，剪輯一直是我最花時間的工作；NG 要一段一段找出來剪，字幕要一句一句校對，想加動畫又不知道從何下手。</p>
+<blockquote>
+<p>剪輯花的時間，常常比拍攝還久</p>
+</blockquote>
+<p>所以我設計了一套「<a href="https://github.com/dean9703111/auto-edit-workspace">AI 剪輯工作流</a>」，讓自己可以跟 AI 好好協作。</p>
+<p>這次我會用 <strong><a href="https://code.minimax.io/about">MiniMax Code 的桌面版</a></strong> 示範，帶大家把一支原始的口播影片，從剪掉 NG、挑選風格，一路做到有字幕、資訊卡、音效與動畫的完整影片。</p>
+<p>MiniMax Code 能直接操作電腦裡的檔案和工具，我們只要用聊天的方式交代需求就好。</p>
+<blockquote>
+<p>如果你平常用的是 Claude Code 或 Codex，這套工作流裡的工具和提示詞一樣可以共用。</p>
+</blockquote>
+<p>而工作流裡有 18 個情境模板、40 種動態字卡，以及 9 個音效，Mac 跟 Windows 都能使用；AI 剪完如果有不滿意的地方，也可以打開剪輯台，自己再做細節調整。</p>
+<p>為了確保品質，我在流程中特別設計了<strong>四個關鍵檢核點</strong>：</p>
+<p>① 剪掉 NG 前的「剪輯清單」
+② 做動畫前的「構圖」
+③ 做動畫前的「分鏡表」
+④ 輸出前的「剪輯台預覽」</p>
+<blockquote>
+<p>完整的 Demo，可以觀看 YT 喔 👉</p>
+<p>對 AI 應用感興趣的朋友，歡迎按下訂閱按鈕，未來我計畫分享一系列 AI 工具的應用教學。</p>
+</blockquote>
+<div class="yt" data-yt="6XuU0K1WHOk" data-title="【AI 自動剪輯 EP1】剪片真的只要出一張嘴？用 MiniMax Code 把口播剪成有字幕、動畫、音效的影片｜HyperFrames｜auto-editor｜Agent Skill">
+  <a class="yt-link" href="https://www.youtube.com/watch?v=6XuU0K1WHOk" target="_blank" rel="noopener" aria-label="播放影片：【AI 自動剪輯 EP1】剪片真的只要出一張嘴？用 MiniMax Code 把口播剪成有字幕、動畫、音效的影片｜HyperFrames｜auto-editor｜Agent Skill">
+    <img src="https://i.ytimg.com/vi/6XuU0K1WHOk/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+    <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6L19 12z"/></svg></span>
+    <span class="yt-title">【AI 自動剪輯 EP1】剪片真的只要出一張嘴？用 MiniMax Code 把口播剪成有字幕、動畫、音效的影片｜HyperFrames｜auto-editor｜Agent Skill</span>
+  </a>
+</div>
+
+<hr>
+<h2 class="h-nomark" id="-環境準備裝好工具設好保險">① 環境準備：裝好工具、設好保險<a class="h-anchor" href="#-%e7%92%b0%e5%a2%83%e6%ba%96%e5%82%99%e8%a3%9d%e5%a5%bd%e5%b7%a5%e5%85%b7%e8%a8%ad%e5%a5%bd%e4%bf%9d%e9%9a%aa" aria-label="這個段落的連結"></a></h2>
+<p>不會寫程式也沒關係，需要安裝的工具都可以交給 AI 來處理；這個階段只要做一次。</p>
+<h3 id="-step-1安裝-minimax-code">STEP 1：安裝 MiniMax Code<a class="h-anchor" href="#-step-1%e5%ae%89%e8%a3%9d-minimax-code" aria-label="這個段落的連結"></a></h3>
+<p>先到 MiniMax Code 的下載頁面，它支援 Mac 與 Windows 系統，大家可以根據自己的裝置下載安裝檔。</p>
+<h4 id="官方網站">官方網站: <a href="https://agent.minimax.io/download">https://agent.minimax.io/download</a><a class="h-anchor" href="#%e5%ae%98%e6%96%b9%e7%b6%b2%e7%ab%99" aria-label="這個段落的連結"></a></h4>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/download_hu_707145991d9b133f.jpg" width="1400" height="788" alt="選單會列出 macOS 與 Windows 的安裝檔" loading="lazy" decoding="async"></p>
+<p>安裝完成後打開 MiniMax Code，用 Google 帳號即可登入。</p>
+<p>目前 MiniMax 可以免費使用，每日簽到都會獲得積分；如果需要更高的額度，也可以選擇付費方案。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/home-daily-checkin_hu_e3c081bfac8bb9be.jpg" width="1400" height="788" alt="登入後的首頁，左下角可以每日簽到領積分" loading="lazy" decoding="async"></p>
+<h3 id="-step-2建立本地工作區">STEP 2：建立本地工作區<a class="h-anchor" href="#-step-2%e5%bb%ba%e7%ab%8b%e6%9c%ac%e5%9c%b0%e5%b7%a5%e4%bd%9c%e5%8d%80" aria-label="這個段落的連結"></a></h3>
+<p>登入完成後先選「Local」，然後在「Select folder」選擇「Add new project」。</p>
+<p>這邊建議跟我一樣，建立一個專門給 MiniMax 使用的空白資料夾；選好後，輸入框下方就會顯示資料夾名稱。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/add-new-project_hu_2aafc3e7bb6c3d1c.jpg" width="1400" height="788" alt="選好資料夾後，輸入框下方會顯示資料夾名稱" loading="lazy" decoding="async"></p>
+<h3 id="-step-3讓-ai-把剪輯工作流抓下來">STEP 3：讓 AI 把剪輯工作流抓下來<a class="h-anchor" href="#-step-3%e8%ae%93-ai-%e6%8a%8a%e5%89%aa%e8%bc%af%e5%b7%a5%e4%bd%9c%e6%b5%81%e6%8a%93%e4%b8%8b%e4%be%86" aria-label="這個段落的連結"></a></h3>
+<p>接著要把我放在 GitHub 上的 AI 剪輯工作流，抓進這個資料夾。</p>
+<h4 id="專案">專案: <a href="https://github.com/dean9703111/auto-edit-workspace">https://github.com/dean9703111/auto-edit-workspace</a><a class="h-anchor" href="#%e5%b0%88%e6%a1%88" aria-label="這個段落的連結"></a></h4>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/github-auto-edit-workspace_hu_221c7de1e0af7384.jpg" width="1400" height="788" alt="AI 剪輯工作流的 GitHub 專案" loading="lazy" decoding="async"></p>
+<p>裡面有剪片要用的 Skill、模板和安裝手冊，還附了一支示範影片，讓大家可以直接練習。</p>
+<p>下載的任務我們直接交給 AI，貼上以下提示詞：</p>
+<pre tabindex="0"><code>下載 https://github.com/dean9703111/auto-edit-workspace 建立對應資料夾，並簡介專案
+如果電腦沒有安裝 Git 就幫我安裝
+</code></pre><p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/prompt-download-workflow_hu_5b65fe61c3dd8af3.jpg" width="1400" height="788" alt="把下載工作流的任務交給 AI" loading="lazy" decoding="async"></p>
+<p>這邊跟第一次接觸 Git 的朋友說明一下；Git 是用來下載專案、管理版本的工具，如果電腦還沒安裝，AI 也會協助你，但過程中會需要你授權。</p>
+<p>下載完成後，AI 會先簡介這個專案是做什麼使用的。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/project-intro_hu_e25e4d233e0383ef.jpg" width="1400" height="788" alt="下載完成後，AI 會回報安裝結果，並簡介這個專案" loading="lazy" decoding="async"></p>
+<p>但開始剪輯前，我建議大家先點擊 Projects 旁邊的「+」（Add New Project）。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/open-workspace-project_hu_3f95fc1d261afc2d.jpg" width="1400" height="788" alt="點 Projects 旁邊的「&#43;」新增專案" loading="lazy" decoding="async"></p>
+<p>接著選我們剛剛下載下來的「auto-edit-workspace」資料夾。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/select-workspace-folder_hu_e0d6c22069709a.jpg" width="1400" height="788" alt="在資料夾視窗選 auto-edit-workspace" loading="lazy" decoding="async"></p>
+<blockquote>
+<p>不同的工作，最好選擇對應的專案資料夾，AI 才能發揮最好的效能</p>
+</blockquote>
+<p>如果不同性質的任務都塞在同一個資料夾，AI 可能會搞不清楚現在要做什麼，多讀很多用不到的檔案，額度也消耗得更快。</p>
+<h3 id="-step-4選模型調思考深度">STEP 4：選模型、調思考深度<a class="h-anchor" href="#-step-4%e9%81%b8%e6%a8%a1%e5%9e%8b%e8%aa%bf%e6%80%9d%e8%80%83%e6%b7%b1%e5%ba%a6" aria-label="這個段落的連結"></a></h3>
+<p>輸入框右下角可以選擇執行的模型，建議大家選最新的 <strong>M3.1-Flash</strong>，會有較好的效能與品質。</p>
+<p>以剪片這個範例來說，AI 除了要讀逐字稿、講稿和剪輯規則，還要看截圖檢查畫面、生成圖片。</p>
+<p>所以模型要具備多模態的能力，一次能讀的內容也要夠多；而這兩點 MiniMax 的模型都有做到，「上下文長度（Context Window）」最多可以讀到一百萬。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/model-effort_hu_a4ae2f3031b69e8b.jpg" width="1400" height="788" alt="模型選單：上下文長度與思考深度（Effort）" loading="lazy" decoding="async"></p>
+<p>「思考深度（Effort）」建議先選「默認（default）」，讓 AI 根據不同的任務自動切換。</p>
+<p>如果你想獲得更完善的回答，也可以手動把思考深度調高，只是執行時間會比較長，額度也消耗得比較快。</p>
+<h3 id="-step-5設定權限">STEP 5：設定權限<a class="h-anchor" href="#-step-5%e8%a8%ad%e5%ae%9a%e6%ac%8a%e9%99%90" aria-label="這個段落的連結"></a></h3>
+<p>這邊提醒一下大家，像 MiniMax 這種 AI Agent，是真的有能力新增、修改、刪除你電腦上的檔案。</p>
+<p>雖然很方便，但如果重要的資料或檔案被覆寫，可能就真的救不回來了。</p>
+<blockquote>
+<p>開始之前，重要的檔案一定要先另外備份，再來就是把權限設好</p>
+</blockquote>
+<p>介面上可以看到預設是「Smart Authorization」，代表 AI 會自己判斷哪些動作需要你的授權，其他的直接執行。</p>
+<p>如果你不是很放心，也可以切換成「Ask for approval」；只是選了之後，AI 每次要執行指令、修改檔案都會先問你，要確認的細節會比較多。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/permission_hu_1769087e5bf4a748.jpg" width="1400" height="788" alt="權限選單：預設是 Smart Authorization" loading="lazy" decoding="async"></p>
+<h3 id="-step-6安裝剪輯工具">STEP 6：安裝剪輯工具<a class="h-anchor" href="#-step-6%e5%ae%89%e8%a3%9d%e5%89%aa%e8%bc%af%e5%b7%a5%e5%85%b7" aria-label="這個段落的連結"></a></h3>
+<p>權限設好之後，接下來要準備剪輯會用到的程式。</p>
+<p>安裝是最容易卡關的地方，而且 Mac 和 Windows 要裝的東西不一樣；不過別擔心，剛剛下載的專案裡有一份完整的安裝手冊，只要貼上提示詞，AI 就會照著這份手冊來做：</p>
+<pre tabindex="0"><code>照 @setup/README.md 幫我檢測環境，缺的工具幫我裝好。
+</code></pre><p>AI 會先跑一支檢測程式，判斷你是 Mac 還是 Windows，接著列出缺了哪些工具，問你要不要裝；同意之後，AI 就會一步步幫你安裝。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/install-plan_hu_aac12e526fe83f14.jpg" width="1400" height="788" alt="AI 照安裝手冊列出要安裝的工具與步驟" loading="lazy" decoding="async"></p>
+<p>這次會裝的工具有：</p>
+<p>① 跑專案用的 Node.js
+② 處理影片的 ffmpeg
+③ 辨識語音的 whisper
+④ 剪停頓的 auto-editor
+⑤ 把字幕和動畫輸出成影片的 HyperFrames</p>
+<p>其中最重要的，是 <strong>HyperFrames</strong> 跟 <strong>auto-editor</strong> 這兩個開源工具。</p>
+<p><a href="https://github.com/heygen-com/hyperframes">HyperFrames</a> 讓我們用做網頁的方式排好字幕和動畫，再一格一格錄成影片。</p>
+<p><a href="https://github.com/WyattBlue/auto-editor">auto-editor</a> 則是專門找出沒聲音、太小聲的段落剪掉。</p>
+<p>這兩個工具都有官方提供的 Skill；Skill 就像是給 AI 看的說明書，AI 讀了之後，就知道這個工具有哪些指令、什麼時候該用，而我們透過白話文就能驅動這些工具。</p>
+<p>我的原則是，能用程式處理的固定工作，就交給現成的工具；而我自己剪片時的判斷和習慣，也有把它設計成 Skill，所以專案裡還有 9 支我根據自己習慣設計的剪片 Skill。</p>
+<p>最後 AI 會重新檢測一次，全部打勾才算完成。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/install-check-done_hu_f2f2f4cb9524b71f.jpg" width="1400" height="788" alt="AI 重新檢測一次，每一項都打勾才算完成" loading="lazy" decoding="async"></p>
+<p>接著點擊輸入框左邊的「+」，選擇「Skills」；如果有看到 HyperFrames、auto-editor，還有 auto-edit 開頭的幾支 Skill，就代表安裝成功可以使用嚕～</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/skills-list_hu_f36951e05efc0563.jpg" width="1400" height="788" alt="Skills 清單裡出現 auto-edit 開頭的剪片 Skill" loading="lazy" decoding="async"></p>
+<hr>
+<h2 class="h-nomark" id="-先剪乾淨ai-找出-ng-剪掉">② 先剪乾淨：AI 找出 NG 剪掉<a class="h-anchor" href="#-%e5%85%88%e5%89%aa%e4%b9%be%e6%b7%a8ai-%e6%89%be%e5%87%ba-ng-%e5%89%aa%e6%8e%89" aria-label="這個段落的連結"></a></h2>
+<h3 id="-專案資料夾的結構">專案資料夾的結構<a class="h-anchor" href="#-%e5%b0%88%e6%a1%88%e8%b3%87%e6%96%99%e5%a4%be%e7%9a%84%e7%b5%90%e6%a7%8b" aria-label="這個段落的連結"></a></h3>
+<p>在這套工作流中，每一支影片都有自己的資料夾，統一放在 projects 底下管理；這次的範例放在 example 資料夾，讓大家可以直接練習。</p>
+<p>打開來看，裡面有這支影片的 Markdown 講稿，還有放素材的 assets 資料夾。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/example-folder_hu_6e98c61d2031dbe7.jpg" width="1400" height="788" alt="example 資料夾裡有 Markdown 講稿，還有放素材的 assets 資料夾" loading="lazy" decoding="async"></p>
+<p>素材我分成四類：</p>
+<p>① camera 放真人錄影
+② voice 放只有聲音的旁白
+③ screen 放操作畫面的螢幕錄影
+④ images 放螢幕截圖與照片</p>
+<p>分好之後，AI 就知道每一類素材該怎麼用。</p>
+<p>它會先把真人錄影和旁白轉成逐字稿，如果有好幾段，就對照講稿排好順序；最後再把螢幕錄影和圖片，插入講到相關內容的地方。</p>
+<p>而 AI 剪輯時的中間檔案會放在 work 資料夾，完成的影片則會放在 output 資料夾，這兩個都會自動產生。</p>
+<h3 id="-第一道關剪輯清單">第一道關：剪輯清單<a class="h-anchor" href="#-%e7%ac%ac%e4%b8%80%e9%81%93%e9%97%9c%e5%89%aa%e8%bc%af%e6%b8%85%e5%96%ae" aria-label="這個段落的連結"></a></h3>
+<p>接下來要把 NG 畫面剪掉，這一步會用到我寫好的「剪乾淨」Skill。</p>
+<p>它會先把影片轉成逐字稿，找出講錯重來、卡詞的地方，接著剪掉停頓，最後照講稿把字幕校正好。</p>
+<pre tabindex="0"><code>使用「剪乾淨」流程，完成 @projects/example 初剪。
+</code></pre><p>這邊提醒一下，指令第一次執行時，會先下載轉逐字稿的模型，所以會比較久一點。</p>
+<p>等 AI 列出剪輯清單之後，會停下來讓我確認；因為哪一段要剪，AI 有可能判斷錯。</p>
+<blockquote>
+<p>如果讓 AI 直接剪完，它把一句重要的話當成 NG 剪掉，未來你得把整支影片重看一遍才找得到</p>
+</blockquote>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/cut-list_hu_a9992bf0c31569af.jpg" width="1400" height="788" alt="剪輯清單：AI 找出講錯重來、卡詞的地方，並先幫你勾好" loading="lazy" decoding="async"></p>
+<p>AI 判斷要剪的地方會先幫你勾好，如果你認為有誤判，可以取消勾選；確認沒問題後直接跟 AI 說：</p>
+<pre tabindex="0"><code>根據清單選項繼續
+</code></pre><p>接著 AI 會用前面裝好的 auto-editor，把句子之間的停頓和空白也一起剪掉。</p>
+<h3 id="-輸出初剪與字幕">輸出初剪與字幕<a class="h-anchor" href="#-%e8%bc%b8%e5%87%ba%e5%88%9d%e5%89%aa%e8%88%87%e5%ad%97%e5%b9%95" aria-label="這個段落的連結"></a></h3>
+<p>剪完之後，AI 會回報剪掉了幾段、影片減了多少秒；但剪得順不順，還是要自己確認一下。</p>
+<p>這時 AI 會再給一個「字幕預覽」的網址，打開就能看到字幕直接疊在畫面上；一邊播放，一邊聽聽看剪接的地方有沒有不自然。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/subtitle-preview_hu_4c60dc860dca7ec2.jpg" width="1400" height="788" alt="字幕預覽：字幕疊在畫面上，點右邊那一句就能直接修改" loading="lazy" decoding="async"></p>
+<p>如果發現字幕有錯字，點右邊那一句就能直接修改，改完會自動存檔。</p>
+<p>產生字幕的時候，我有給 AI 一份講稿當作對照；因為只靠語音辨識，難免會有聽錯或遺漏的地方。</p>
+<p>有了講稿，就算用的是比較小的語音模型，AI 也能對照前後文，把聽錯的字修正回來。</p>
+<p>這邊也跟大家分享我的一個習慣；我開拍前都會先準備好講稿（這份講稿也可以先請 AI 幫你寫），錄影的時候搭配提詞器照著念，省去背稿的麻煩。</p>
+<p>不過字幕最後還是要自己看過一次，因為錄影有時會臨場發揮，AI 就可能判斷錯誤。</p>
+<hr>
+<h2 class="h-nomark" id="-剪好看字幕動畫音效一次搞定">③ 剪好看：字幕、動畫、音效一次搞定<a class="h-anchor" href="#-%e5%89%aa%e5%a5%bd%e7%9c%8b%e5%ad%97%e5%b9%95%e5%8b%95%e7%95%ab%e9%9f%b3%e6%95%88%e4%b8%80%e6%ac%a1%e6%90%9e%e5%ae%9a" aria-label="這個段落的連結"></a></h2>
+<p>完成初剪後，畫面就只有我一個人在講話，看起來很乾；所以接下來，我們要把它變好看。</p>
+<h3 id="-第二道關構圖用自己的畫面看動畫">第二道關：構圖，用自己的畫面看動畫<a class="h-anchor" href="#-%e7%ac%ac%e4%ba%8c%e9%81%93%e9%97%9c%e6%a7%8b%e5%9c%96%e7%94%a8%e8%87%aa%e5%b7%b1%e7%9a%84%e7%95%ab%e9%9d%a2%e7%9c%8b%e5%8b%95%e7%95%ab" aria-label="這個段落的連結"></a></h3>
+<p>貼上下面的提示詞，就能開始把動畫、音效都加上去：</p>
+<pre tabindex="0"><code>開始進行②構圖（剪好看）。
+</code></pre><p>稍等一段時間，AI 會給出一段網址，讓你檢查畫面構圖。</p>
+<p>因為每個人錄影時坐的位置、畫面的大小都不一樣，動畫要放在哪裡，要先看過自己的畫面才知道。</p>
+<p>你可以拖拉外框決定顯示範圍，右邊可以看到字幕與字卡套上後的預覽畫面，也可以在這時進行「調光、瘦臉、美顏」的優化；如果覺得沒問題，就按「用這一格當預覽參考圖」。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/framing-board_hu_a04a415b9e308874.jpg" width="1400" height="788" alt="構圖台：拖拉外框決定範圍，右邊預覽字幕與字卡套上後的樣子" loading="lazy" decoding="async"></p>
+<p>往下滑，就能看到預覽情境庫裡的版面、字卡和情境動畫，滑鼠移上去就會播放。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/scene-library_hu_80a02087c3f5f81.jpg" width="1400" height="788" alt="預覽情境庫：滑鼠移上去就會播放" loading="lazy" decoding="async"></p>
+<blockquote>
+<p>這些模板是用程式套上去的，AI 只負責填文字，因此版面和動作都不會跑掉，每一集的風格也會一致</p>
+</blockquote>
+<p>假如想換成自己的風格，可以在這邊選主色、上傳背景圖就好。</p>
+<p>沒有背景圖的話，也可以讓 AI 幫你設計；這邊我直接提供 MiniMax Code 的官網截圖當參考，然後按「複製生圖指令」貼給 AI，它就會使用「<strong>H3 Image</strong>」這個模型，設計幾組風格不同的背景讓你挑。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/h3-image_hu_c2816d037556e2f3.jpg" width="1400" height="788" alt="MiniMax Code 內建 H3 Image 生圖模型" loading="lazy" decoding="async"></p>
+<p>值得一提的是，AI 是透過 <strong>Subagent</strong> 同時生成 3 組圖片。</p>
+<p>Subagent 就是讓主要的 AI 再分派多個小幫手，同時處理不同的工作。</p>
+<p>因為每一組有 3 張，總共要產出 9 張圖片，如果都在同一個對話裡依序生成，會花上不少時間；但分給 3 個 Subagent 各做一組，等待的時間就能縮短很多。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/subagent-backgrounds_hu_a8a03ef55d433aab.jpg" width="1400" height="788" alt="主要的 AI 分派 3 個 Subagent，各自生成一組背景圖" loading="lazy" decoding="async"></p>
+<p>圖片生成完畢後會直接出現在右側網頁，選好後再跟 AI 說：</p>
+<pre tabindex="0"><code>調好了
+</code></pre><h3 id="-第三道關先有腳本再做動畫">第三道關：先有腳本，再做動畫<a class="h-anchor" href="#-%e7%ac%ac%e4%b8%89%e9%81%93%e9%97%9c%e5%85%88%e6%9c%89%e8%85%b3%e6%9c%ac%e5%86%8d%e5%81%9a%e5%8b%95%e7%95%ab" aria-label="這個段落的連結"></a></h3>
+<p>構圖確認後，AI 不會馬上做動畫，而是先把整支影片讀過一遍，排出分鏡表。</p>
+<p>這一步做了三件事：</p>
+<p>① <strong>畫語意地圖</strong>：把講稿分段，標出每一段在講什麼、重點在哪，再整支片對一次，挑出真正值得專門做動畫的地方。</p>
+<p>② <strong>對應畫面</strong>：決定內容要配螢幕錄影、圖片、套現成的模板，還是留給專門設計的動畫。</p>
+<p>③ <strong>對齊文字</strong>：畫面跳出字卡的時機，要對到我講的那句話。</p>
+<p>長片的話，它會分給好幾個 Subagent 同時寫，最後再合併與截圖，所以這一步會跑比較久。</p>
+<p>完成後，AI 會列出每一段的時間點、呈現方式、畫面文字和音效，每一段還附上截圖，可以直接看到做完的樣子。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/storyboard_hu_d0e0ec2cad5fed03.jpg" width="1400" height="788" alt="分鏡表：每一段都附上截圖，不滿意可以直接編輯" loading="lazy" decoding="async"></p>
+<p>如果有不滿意的地方，可以直接編輯細節，說明自己期待的方向。</p>
+<p>另外 AI 覺得值得專門設計動畫的段落，會列在「內容設計動畫候選」；預設都不勾、直接套用模板，有打勾的才會另外設計。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/storyboard-candidates_hu_84d15d5e61402499.jpg" width="1400" height="788" alt="內容設計動畫候選：有打勾的段落才會另外設計動畫" loading="lazy" decoding="async"></p>
+<p>調整完畢後，就直接跟 AI 說：</p>
+<pre tabindex="0"><code>根據這份規劃，開始製作。
+</code></pre><h3 id="-第四道關在剪輯台微調細節">第四道關：在剪輯台微調細節<a class="h-anchor" href="#-%e7%ac%ac%e5%9b%9b%e9%81%93%e9%97%9c%e5%9c%a8%e5%89%aa%e8%bc%af%e5%8f%b0%e5%be%ae%e8%aa%bf%e7%b4%b0%e7%af%80" aria-label="這個段落的連結"></a></h3>
+<p>稍等一段時間，AI 就幫我們把動畫都加進去了。</p>
+<p>打開 AI 給的網址，就會進到剪輯台的「完成影片預覽」，直接瀏覽字幕、動畫、音效加上去的成果。</p>
+<p>驗收時如果發現字幕有錯、字卡文字要變更、音量要調整，都可以直接手動微調。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/editor-preview_hu_a640f47c6cf167ab.jpg" width="1400" height="788" alt="剪輯台：字幕、字卡、人聲與音效音量都可以手動微調" loading="lazy" decoding="async"></p>
+<p>而如果你發現 AI 生成的動畫有破版、簡陋、文字過多等問題，可以選擇要改的動畫，按「寫進修改單」描述問題，或直接點「畫出關係」「更有質感」這些預設選項。</p>
+<p>預設是在現有的動畫上修改，速度比較快；如果想整段重畫，就勾選「重新設計這一段」。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/revision-sheet_hu_db73c7b2ec378dcf.jpg" width="1400" height="788" alt="修改單：描述問題或點預設選項，整段重畫就勾「重新設計這一段」" loading="lazy" decoding="async"></p>
+<p>整支影片檢查一遍後，點擊「複製給 AI」，再貼到 MiniMax 的對話框，AI 就會開始修改。</p>
+<p>設計動畫時，我也跟前面生成圖片一樣，交給 Subagent 平行製作；因為風格都先訂好了，就算分開做，每段的風格還是會一致。</p>
+<p>改好的段落會移到「已改完」並打勾，按「看結果」就能跳到那一段，檢查是否符合預期。</p>
+<h3 id="-輸出影片">輸出影片<a class="h-anchor" href="#-%e8%bc%b8%e5%87%ba%e5%bd%b1%e7%89%87" aria-label="這個段落的連結"></a></h3>
+<p>確認沒問題後，點擊剪輯台上方的「輸出完成影片」。</p>
+<p>這邊可以選擇畫素要 1080p 還是 4K，字幕要直接燒進影片，還是另存成字幕檔。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/export-settings_hu_6c2d8fad5bc08b5b.jpg" width="1400" height="788" alt="輸出設定：選擇畫素與字幕形式" loading="lazy" decoding="async"></p>
+<p>選好之後按「開始輸出」，畫面上會顯示整體的進度；輸出完成後，按「打開資料夾」就能找到影片。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/export-done_hu_448c99c814d9890a.jpg" width="1400" height="788" alt="輸出完成，影片會放在 output/final.mp4" loading="lazy" decoding="async"></p>
+<p>建議大家從頭播放一次，確認畫面、音效、動畫都同步，並且符合期待。</p>
+<hr>
+<h2 class="h-nomark" id="-下一集開新專案就能接著用">④ 下一集，開新專案就能接著用<a class="h-anchor" href="#-%e4%b8%8b%e4%b8%80%e9%9b%86%e9%96%8b%e6%96%b0%e5%b0%88%e6%a1%88%e5%b0%b1%e8%83%bd%e6%8e%a5%e8%91%97%e7%94%a8" aria-label="這個段落的連結"></a></h2>
+<h3 id="-讓工具記住你的風格">讓工具記住你的風格<a class="h-anchor" href="#-%e8%ae%93%e5%b7%a5%e5%85%b7%e8%a8%98%e4%bd%8f%e4%bd%a0%e7%9a%84%e9%a2%a8%e6%a0%bc" aria-label="這個段落的連結"></a></h3>
+<p>剪完第一支影片後，你可以跟 AI 說：</p>
+<pre tabindex="0"><code>請把我要求調整的規則整理到 Skill，記住我的風格，不要犯相同錯誤
+</code></pre><p>這段話可以讓這個剪輯工具越用越順手。</p>
+<h3 id="-開新專案">開新專案<a class="h-anchor" href="#-%e9%96%8b%e6%96%b0%e5%b0%88%e6%a1%88" aria-label="這個段落的連結"></a></h3>
+<p>未來剪其他影片時，只要在 projects 底下建立一個新資料夾（像我這邊取名叫 EP2），然後把新影片的素材和講稿都丟進去。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/ep2-folder_hu_4daf7f3ef072b72.jpg" width="1400" height="788" alt="在 projects 底下建立 EP2，把新影片的素材丟進去" loading="lazy" decoding="async"></p>
+<p>接著請 AI 幫我們分類素材：</p>
+<pre tabindex="0"><code>幫我分類 @projects/EP2 裡的素材
+</code></pre><p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/classify-assets_hu_35f7d0552f9bd8cd.jpg" width="1400" height="788" alt="AI 把 EP2 的素材分類歸位" loading="lazy" decoding="async"></p>
+<p>分類好之後，接下來的流程都一樣，大家可以直接實戰體驗。</p>
+<h3 id="-用-minimax-app-遠端遙控">用 MiniMax App 遠端遙控<a class="h-anchor" href="#-%e7%94%a8-minimax-app-%e9%81%a0%e7%ab%af%e9%81%99%e6%8e%a7" aria-label="這個段落的連結"></a></h3>
+<p>這邊也補充一個實用技巧。</p>
+<p>有時候影片還在剪，我們卻剛好要出門，這時就可以用 MiniMax App 遠端遙控。</p>
+<p>出門前先在電腦的桌面版開啟「Remote Control」，再到手機下載 MiniMax App（Google Play 跟 App Store 都可以找到）。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/remote-control_hu_5097660406d54970.jpg" width="1400" height="788" alt="桌面版開啟 Remote Control，手機下載 MiniMax App" loading="lazy" decoding="async"></p>
+<p>這樣就算人在外面，也能在手機上看到 AI 目前的執行進度，還能直接討論後續優化方向。</p>
+<p>在外面想確認成果的時候，我最常請 AI 把每一段動畫的最後一格截圖，整理成網頁給我看：</p>
+<pre tabindex="0"><code>把每一段動畫最後一格的截圖發布成 Site 網頁呈現給我。
+</code></pre><p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/phone-prompt_hu_5f266b5f2e051819.jpg" width="1400" height="788" alt="在手機上請 AI 把每段動畫的最後一格整理成網頁" loading="lazy" decoding="async"></p>
+<p>因為最後一格就是動畫完整呈現的樣子，看這張就能確認設計是不是我要的；有想調整的地方，直接告訴 AI 要改哪一段就好，人不在電腦前也能繼續修改。</p>
+<hr>
+<h2 id="結語ai-負責剪人負責把關">結語：AI 負責剪，人負責把關<a class="h-anchor" href="#%e7%b5%90%e8%aa%9eai-%e8%b2%a0%e8%b2%ac%e5%89%aa%e4%ba%ba%e8%b2%a0%e8%b2%ac%e6%8a%8a%e9%97%9c" aria-label="這個段落的連結"></a></h2>
+<p>最後幫大家回顧一下，這次我們處理了剪片最麻煩的三件事：</p>
+<p>① <strong>NG</strong>：過去要一段一段找出來剪；現在 AI 能把內容轉為逐字稿，移除講錯的部分，並剪掉停頓和空白。</p>
+<p>② <strong>字幕和素材順序</strong>：過去要一句一句校對，素材也要自己對著講稿排；現在把講稿提供給 AI，它就能校正字幕，還能把素材排好順序。</p>
+<p>③ <strong>動畫</strong>：過去沒有專業，根本不知道如何下手；現在 AI 會根據講的內容規劃分鏡、做出動畫，我們只要在剪輯台預覽，不滿意的地方寫進修改單就好。</p>
+<p>這套流程能夠成立，是因為我先把自己的剪輯習慣寫清楚了；像是主視覺用什麼顏色、什麼樣的停頓要剪、字卡什麼時候進場、音效不能太多。</p>
+<p>這些規則過去都在我的腦袋裡，所以每剪一集，就要自己重複做一次；現在我把它們寫成文件和 Skill，AI 讀得懂，就能照著做。</p>
+<blockquote class="pullquote"><p>工具會一直更新，但把解決問題的經驗，變成可以重複使用的資產，這個思維會一直跟著你</p>
+</blockquote>
+<p>所以這篇文章不是要大家變成第二個我，剪出跟我一樣風格的影片；把這些規則換成你自己的，它才會是專屬於你的流程。</p>
+<p>這邊也提醒一下大家，AI 大幅降低了剪輯的成本和門檻，但當你上傳影片的那一刻，所有的錯誤還是要由人來承擔；這也是我在流程中設計四個檢核點的原因。</p>
+<p>AI 幫我們把剪輯裡那些繁瑣的事情處理掉，省下來的時間，應該拿去想內容。</p>
+<p><strong>因為會帶來流量的，是你分享的東西對大家有沒有幫助；好內容，才是一切的根源。</strong></p>
+<p>如果你也想試試看，可以從 MiniMax Code 開始，每天簽到就能領點數；它可以直接操作電腦裡的檔案和工具，支援 Skill、Subagent，再加上能生成圖片和遠端遙控，剪片流程用它就能跑完，不用在好幾個 AI 工具之間切來切去。</p>
+<ul>
+<li><strong>MiniMax Code 桌面版下載</strong>：https://agent.minimax.io/download</li>
+<li><strong>AI 剪輯工作流（GitHub）</strong>：https://github.com/dean9703111/auto-edit-workspace</li>
+</ul>
+<p>好的，今天的分享就到這邊，如果這篇文章有給你啟發與幫助；別忘了按讚、訂閱，並把文章分享給需要的朋友。</p>
+<figure class="figure"><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/book_hu_af1f82715401a278.jpg" width="1400" height="914" alt="林鼎淵著作《工程師下班有約：企業內訓講師帶你認清職涯真相！》" loading="lazy" decoding="async">
+  <figcaption><a href="https://www.tenlong.com.tw/products/9786264142083">https://www.tenlong.com.tw/products/9786264142083</a></figcaption>
+</figure>
+
+]]></content:encoded>
+    </item>
+    <item>
       <title>【BenQ RD320U 開箱】32 吋 4K 螢幕，寫程式、讀文件、剪影片、當提詞器，工程師第二螢幕的好選擇</title>
       <link>https://deanlin.net/blog/202611/benq-rd320u-review/</link>
       <pubDate>Sun, 01 Nov 2026 13:47:00 +0800</pubDate>
@@ -2776,51 +3030,6 @@ https://www.threads.com/@_qqzy/post/Da1eQNcE33I
 <p>👉 立即免費報名: <a href="https://tibame.tw/hI1Ks">https://tibame.tw/hI1Ks</a></p>
 <figure class="figure"><img src="https://deanlin.net/blog/202605/ai-speed-is-not-your-speed/images/ai-speed-is-not-your-speed-02.webp" width="1400" height="1400" alt="AI 的快，不是你的快；但 AI 的錯，會全部算在你頭上（圖 2）" loading="lazy" decoding="async">
   <figcaption><a href="https://tibame.tw/hI1Ks">https://tibame.tw/hI1Ks</a></figcaption>
-</figure>
-
-]]></content:encoded>
-    </item>
-    <item>
-      <title>人生不一定只能活成一種樣子</title>
-      <link>https://deanlin.net/blog/202605/more-than-one-way-to-live/</link>
-      <pubDate>Wed, 20 May 2026 12:16:31 +0800</pubDate>
-      <guid>https://deanlin.net/blog/202605/more-than-one-way-to-live/</guid>
-      <dc:creator>林鼎淵</dc:creator>
-      <category>職涯成長</category>
-      <description>某次聚會時，有位朋友跟我說了一句話，讓我記到現在。他說：</description>
-      <media:content url="https://deanlin.net/blog/202605/more-than-one-way-to-live/images/more-than-one-way-to-live-og_hu_6c249a0770aa7f01.jpg" medium="image" type="image/jpeg" width="1200" height="630" />
-      <content:encoded><![CDATA[<p><img src="https://deanlin.net/blog/202605/more-than-one-way-to-live/images/more-than-one-way-to-live-01.webp" width="1400" height="814" alt="人生不一定只能活成一種樣子（圖 1）" fetchpriority="high" decoding="async"></p>
-<p>某次聚會時，有位朋友跟我說了一句話，讓我記到現在。他說：</p>
-<blockquote class="pullquote"><p>如果人生是一場終究會走向終點的旅程，那你是我周圍朋友中最賺的！</p>
-</blockquote>
-<blockquote class="pullquote"><p>因為你在不同領域，都努力活出了自己的樣子。</p>
-</blockquote>
-<p>其實聽到當下有點不好意思。因為我很清楚，這一路並不是每個選擇都很篤定。</p>
-<p>更多時候，我只是帶著對未知的好奇，還有想把事情做好的信念，慢慢走到了今天。</p>
-<ul>
-<li>在本職工作方面，我做過工程師、專案經理、技術主管，目前在外商擔任 Software Specialist。</li>
-<li>在魔術領域，我是花式撲克高手，曾三度站上公演舞台，也發表過國際魔術道具。</li>
-<li>在作家領域，我出版過 7 本書，主題橫跨網路爬蟲、工程師職涯、AI 工具應用等多個領域，並連續多年入選百大暢銷書。</li>
-<li>在講師領域，我累積超過 100 場授課經驗，曾受邀到政府機構、500 大企業與學校團體授課，分享 AI、職涯與實務應用。</li>
-</ul>
-<p>而經營 YouTube 對我來說，是一段全新的旅程。</p>
-<p>一開始只是想把自己學過的東西、踩過的坑、整理過的方法記錄下來。</p>
-<p>後來在留言區發現，<strong>原來那些我曾經卡關的地方，也是別人正在煩惱的問題。</strong></p>
-<p>所以不管我分享的是自我成長、職涯發展，還是 AI 應用，背後其實都來自同一個很單純的想法：</p>
-<blockquote>
-<p>「如果這些經驗曾經幫助過我，那它也可能在某個時刻，剛好幫上別人的忙。」</p>
-</blockquote>
-<p>人生有些選擇看起來像繞遠路。</p>
-<p>但回頭看，那些路都成為生命裡很重要的養分。</p>
-<p>謝謝每一位曾經支持我、鼓勵我、留言給我，與默默看完影片的朋友。</p>
-<p>你們讓我知道，這些分享不是自言自語，而是真的有機會陪某些人走過一小段路。</p>
-<p>如果你想聽我分享哪一段故事，歡迎留言～</p>
-<p>也許下一篇，我就從那個故事開始說起。</p>
-<hr>
-<p>如果對自我成長、職涯發展、AI 技術等主題有興趣，歡迎訂閱我的頻道喔～</p>
-<p><a href="https://www.youtube.com/@dlcorner?fbclid=IwZXh0bgNhZW0CMTAAYnJpZBExMkdPdDZaNTVteVlKZTlWNXNydGMGYXBwX2lkEDIyMjAzOTE3ODgyMDA4OTIAAR6_fAdiFTwEX8xCU5f6zTVAQ6FsZNtnxzAGF5N8JzKGp2hydhg_IdJfIjwt6g_aem_NPHLndLQQfq773PNiS4Wzg">https://www.youtube.com/@dlcorner</a></p>
-<figure class="figure"><img src="https://deanlin.net/blog/202605/more-than-one-way-to-live/images/more-than-one-way-to-live-02.webp" width="1400" height="914" alt="林鼎淵著作《工程師下班有約：企業內訓講師帶你認清職涯真相！》" loading="lazy" decoding="async">
-  <figcaption><a href="https://www.tenlong.com.tw/products/9786264142083">https://www.tenlong.com.tw/products/9786264142083</a></figcaption>
 </figure>
 
 ]]></content:encoded>

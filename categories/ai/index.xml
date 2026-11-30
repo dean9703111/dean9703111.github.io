@@ -8,8 +8,262 @@
     <generator>Hugo</generator>
     <language>zh-tw</language>
     <copyright>© 2020–2026 林鼎淵 Dean Lin</copyright>
-    <lastBuildDate>Tue, 27 Oct 2026 12:45:00 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 21 Nov 2026 10:00:00 +0800</lastBuildDate>
     <atom:link href="https://deanlin.net/categories/ai/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>【MiniMax Code 教學】AI 自動剪輯工作流：剪掉 NG、校正字幕、加上動畫音效，剪片只要出一張嘴</title>
+      <link>https://deanlin.net/blog/202611/minimax-code-ai-video-editing/</link>
+      <pubDate>Sat, 21 Nov 2026 10:00:00 +0800</pubDate>
+      <guid>https://deanlin.net/blog/202611/minimax-code-ai-video-editing/</guid>
+      <dc:creator>林鼎淵</dc:creator>
+      <category>AI 實戰</category>
+      <description>用 MiniMax Code 桌面版搭配我的 AI 剪輯工作流，把一支原始口播影片剪掉 NG、照講稿校正字幕，再加上資訊卡、動畫與音效；文章整理了每個步驟的提示詞與操作畫面，並說明四個關鍵檢核點該看什麼。</description>
+      <media:content url="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/minimax-code-ai-video-editing-og_hu_26b28c49accb4f3.jpg" medium="image" type="image/jpeg" width="1200" height="630" />
+      <content:encoded><![CDATA[<figure class="figure"><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/cover_hu_81ff390f2401cd00.jpg" width="1400" height="788" alt="AI 剪片，從素材到成片" fetchpriority="high" decoding="async">
+  <figcaption><a href="https://youtu.be/6XuU0K1WHOk">https://youtu.be/6XuU0K1WHOk</a></figcaption>
+</figure>
+
+<p>我是一名軟體工程師，同時也是企業內訓講師、作家、YouTuber。</p>
+<p>不管是錄課程還是拍 YouTube，剪輯一直是我最花時間的工作；NG 要一段一段找出來剪，字幕要一句一句校對，想加動畫又不知道從何下手。</p>
+<blockquote>
+<p>剪輯花的時間，常常比拍攝還久</p>
+</blockquote>
+<p>所以我設計了一套「<a href="https://github.com/dean9703111/auto-edit-workspace">AI 剪輯工作流</a>」，讓自己可以跟 AI 好好協作。</p>
+<p>這次我會用 <strong><a href="https://code.minimax.io/about">MiniMax Code 的桌面版</a></strong> 示範，帶大家把一支原始的口播影片，從剪掉 NG、挑選風格，一路做到有字幕、資訊卡、音效與動畫的完整影片。</p>
+<p>MiniMax Code 能直接操作電腦裡的檔案和工具，我們只要用聊天的方式交代需求就好。</p>
+<blockquote>
+<p>如果你平常用的是 Claude Code 或 Codex，這套工作流裡的工具和提示詞一樣可以共用。</p>
+</blockquote>
+<p>而工作流裡有 18 個情境模板、40 種動態字卡，以及 9 個音效，Mac 跟 Windows 都能使用；AI 剪完如果有不滿意的地方，也可以打開剪輯台，自己再做細節調整。</p>
+<p>為了確保品質，我在流程中特別設計了<strong>四個關鍵檢核點</strong>：</p>
+<p>① 剪掉 NG 前的「剪輯清單」
+② 做動畫前的「構圖」
+③ 做動畫前的「分鏡表」
+④ 輸出前的「剪輯台預覽」</p>
+<blockquote>
+<p>完整的 Demo，可以觀看 YT 喔 👉</p>
+<p>對 AI 應用感興趣的朋友，歡迎按下訂閱按鈕，未來我計畫分享一系列 AI 工具的應用教學。</p>
+</blockquote>
+<div class="yt" data-yt="6XuU0K1WHOk" data-title="【AI 自動剪輯 EP1】剪片真的只要出一張嘴？用 MiniMax Code 把口播剪成有字幕、動畫、音效的影片｜HyperFrames｜auto-editor｜Agent Skill">
+  <a class="yt-link" href="https://www.youtube.com/watch?v=6XuU0K1WHOk" target="_blank" rel="noopener" aria-label="播放影片：【AI 自動剪輯 EP1】剪片真的只要出一張嘴？用 MiniMax Code 把口播剪成有字幕、動畫、音效的影片｜HyperFrames｜auto-editor｜Agent Skill">
+    <img src="https://i.ytimg.com/vi/6XuU0K1WHOk/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+    <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6L19 12z"/></svg></span>
+    <span class="yt-title">【AI 自動剪輯 EP1】剪片真的只要出一張嘴？用 MiniMax Code 把口播剪成有字幕、動畫、音效的影片｜HyperFrames｜auto-editor｜Agent Skill</span>
+  </a>
+</div>
+
+<hr>
+<h2 class="h-nomark" id="-環境準備裝好工具設好保險">① 環境準備：裝好工具、設好保險<a class="h-anchor" href="#-%e7%92%b0%e5%a2%83%e6%ba%96%e5%82%99%e8%a3%9d%e5%a5%bd%e5%b7%a5%e5%85%b7%e8%a8%ad%e5%a5%bd%e4%bf%9d%e9%9a%aa" aria-label="這個段落的連結"></a></h2>
+<p>不會寫程式也沒關係，需要安裝的工具都可以交給 AI 來處理；這個階段只要做一次。</p>
+<h3 id="-step-1安裝-minimax-code">STEP 1：安裝 MiniMax Code<a class="h-anchor" href="#-step-1%e5%ae%89%e8%a3%9d-minimax-code" aria-label="這個段落的連結"></a></h3>
+<p>先到 MiniMax Code 的下載頁面，它支援 Mac 與 Windows 系統，大家可以根據自己的裝置下載安裝檔。</p>
+<h4 id="官方網站">官方網站: <a href="https://agent.minimax.io/download">https://agent.minimax.io/download</a><a class="h-anchor" href="#%e5%ae%98%e6%96%b9%e7%b6%b2%e7%ab%99" aria-label="這個段落的連結"></a></h4>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/download_hu_707145991d9b133f.jpg" width="1400" height="788" alt="選單會列出 macOS 與 Windows 的安裝檔" loading="lazy" decoding="async"></p>
+<p>安裝完成後打開 MiniMax Code，用 Google 帳號即可登入。</p>
+<p>目前 MiniMax 可以免費使用，每日簽到都會獲得積分；如果需要更高的額度，也可以選擇付費方案。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/home-daily-checkin_hu_e3c081bfac8bb9be.jpg" width="1400" height="788" alt="登入後的首頁，左下角可以每日簽到領積分" loading="lazy" decoding="async"></p>
+<h3 id="-step-2建立本地工作區">STEP 2：建立本地工作區<a class="h-anchor" href="#-step-2%e5%bb%ba%e7%ab%8b%e6%9c%ac%e5%9c%b0%e5%b7%a5%e4%bd%9c%e5%8d%80" aria-label="這個段落的連結"></a></h3>
+<p>登入完成後先選「Local」，然後在「Select folder」選擇「Add new project」。</p>
+<p>這邊建議跟我一樣，建立一個專門給 MiniMax 使用的空白資料夾；選好後，輸入框下方就會顯示資料夾名稱。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/add-new-project_hu_2aafc3e7bb6c3d1c.jpg" width="1400" height="788" alt="選好資料夾後，輸入框下方會顯示資料夾名稱" loading="lazy" decoding="async"></p>
+<h3 id="-step-3讓-ai-把剪輯工作流抓下來">STEP 3：讓 AI 把剪輯工作流抓下來<a class="h-anchor" href="#-step-3%e8%ae%93-ai-%e6%8a%8a%e5%89%aa%e8%bc%af%e5%b7%a5%e4%bd%9c%e6%b5%81%e6%8a%93%e4%b8%8b%e4%be%86" aria-label="這個段落的連結"></a></h3>
+<p>接著要把我放在 GitHub 上的 AI 剪輯工作流，抓進這個資料夾。</p>
+<h4 id="專案">專案: <a href="https://github.com/dean9703111/auto-edit-workspace">https://github.com/dean9703111/auto-edit-workspace</a><a class="h-anchor" href="#%e5%b0%88%e6%a1%88" aria-label="這個段落的連結"></a></h4>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/github-auto-edit-workspace_hu_221c7de1e0af7384.jpg" width="1400" height="788" alt="AI 剪輯工作流的 GitHub 專案" loading="lazy" decoding="async"></p>
+<p>裡面有剪片要用的 Skill、模板和安裝手冊，還附了一支示範影片，讓大家可以直接練習。</p>
+<p>下載的任務我們直接交給 AI，貼上以下提示詞：</p>
+<pre tabindex="0"><code>下載 https://github.com/dean9703111/auto-edit-workspace 建立對應資料夾，並簡介專案
+如果電腦沒有安裝 Git 就幫我安裝
+</code></pre><p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/prompt-download-workflow_hu_5b65fe61c3dd8af3.jpg" width="1400" height="788" alt="把下載工作流的任務交給 AI" loading="lazy" decoding="async"></p>
+<p>這邊跟第一次接觸 Git 的朋友說明一下；Git 是用來下載專案、管理版本的工具，如果電腦還沒安裝，AI 也會協助你，但過程中會需要你授權。</p>
+<p>下載完成後，AI 會先簡介這個專案是做什麼使用的。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/project-intro_hu_e25e4d233e0383ef.jpg" width="1400" height="788" alt="下載完成後，AI 會回報安裝結果，並簡介這個專案" loading="lazy" decoding="async"></p>
+<p>但開始剪輯前，我建議大家先點擊 Projects 旁邊的「+」（Add New Project）。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/open-workspace-project_hu_3f95fc1d261afc2d.jpg" width="1400" height="788" alt="點 Projects 旁邊的「&#43;」新增專案" loading="lazy" decoding="async"></p>
+<p>接著選我們剛剛下載下來的「auto-edit-workspace」資料夾。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/select-workspace-folder_hu_e0d6c22069709a.jpg" width="1400" height="788" alt="在資料夾視窗選 auto-edit-workspace" loading="lazy" decoding="async"></p>
+<blockquote>
+<p>不同的工作，最好選擇對應的專案資料夾，AI 才能發揮最好的效能</p>
+</blockquote>
+<p>如果不同性質的任務都塞在同一個資料夾，AI 可能會搞不清楚現在要做什麼，多讀很多用不到的檔案，額度也消耗得更快。</p>
+<h3 id="-step-4選模型調思考深度">STEP 4：選模型、調思考深度<a class="h-anchor" href="#-step-4%e9%81%b8%e6%a8%a1%e5%9e%8b%e8%aa%bf%e6%80%9d%e8%80%83%e6%b7%b1%e5%ba%a6" aria-label="這個段落的連結"></a></h3>
+<p>輸入框右下角可以選擇執行的模型，建議大家選最新的 <strong>M3.1-Flash</strong>，會有較好的效能與品質。</p>
+<p>以剪片這個範例來說，AI 除了要讀逐字稿、講稿和剪輯規則，還要看截圖檢查畫面、生成圖片。</p>
+<p>所以模型要具備多模態的能力，一次能讀的內容也要夠多；而這兩點 MiniMax 的模型都有做到，「上下文長度（Context Window）」最多可以讀到一百萬。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/model-effort_hu_a4ae2f3031b69e8b.jpg" width="1400" height="788" alt="模型選單：上下文長度與思考深度（Effort）" loading="lazy" decoding="async"></p>
+<p>「思考深度（Effort）」建議先選「默認（default）」，讓 AI 根據不同的任務自動切換。</p>
+<p>如果你想獲得更完善的回答，也可以手動把思考深度調高，只是執行時間會比較長，額度也消耗得比較快。</p>
+<h3 id="-step-5設定權限">STEP 5：設定權限<a class="h-anchor" href="#-step-5%e8%a8%ad%e5%ae%9a%e6%ac%8a%e9%99%90" aria-label="這個段落的連結"></a></h3>
+<p>這邊提醒一下大家，像 MiniMax 這種 AI Agent，是真的有能力新增、修改、刪除你電腦上的檔案。</p>
+<p>雖然很方便，但如果重要的資料或檔案被覆寫，可能就真的救不回來了。</p>
+<blockquote>
+<p>開始之前，重要的檔案一定要先另外備份，再來就是把權限設好</p>
+</blockquote>
+<p>介面上可以看到預設是「Smart Authorization」，代表 AI 會自己判斷哪些動作需要你的授權，其他的直接執行。</p>
+<p>如果你不是很放心，也可以切換成「Ask for approval」；只是選了之後，AI 每次要執行指令、修改檔案都會先問你，要確認的細節會比較多。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/permission_hu_1769087e5bf4a748.jpg" width="1400" height="788" alt="權限選單：預設是 Smart Authorization" loading="lazy" decoding="async"></p>
+<h3 id="-step-6安裝剪輯工具">STEP 6：安裝剪輯工具<a class="h-anchor" href="#-step-6%e5%ae%89%e8%a3%9d%e5%89%aa%e8%bc%af%e5%b7%a5%e5%85%b7" aria-label="這個段落的連結"></a></h3>
+<p>權限設好之後，接下來要準備剪輯會用到的程式。</p>
+<p>安裝是最容易卡關的地方，而且 Mac 和 Windows 要裝的東西不一樣；不過別擔心，剛剛下載的專案裡有一份完整的安裝手冊，只要貼上提示詞，AI 就會照著這份手冊來做：</p>
+<pre tabindex="0"><code>照 @setup/README.md 幫我檢測環境，缺的工具幫我裝好。
+</code></pre><p>AI 會先跑一支檢測程式，判斷你是 Mac 還是 Windows，接著列出缺了哪些工具，問你要不要裝；同意之後，AI 就會一步步幫你安裝。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/install-plan_hu_aac12e526fe83f14.jpg" width="1400" height="788" alt="AI 照安裝手冊列出要安裝的工具與步驟" loading="lazy" decoding="async"></p>
+<p>這次會裝的工具有：</p>
+<p>① 跑專案用的 Node.js
+② 處理影片的 ffmpeg
+③ 辨識語音的 whisper
+④ 剪停頓的 auto-editor
+⑤ 把字幕和動畫輸出成影片的 HyperFrames</p>
+<p>其中最重要的，是 <strong>HyperFrames</strong> 跟 <strong>auto-editor</strong> 這兩個開源工具。</p>
+<p><a href="https://github.com/heygen-com/hyperframes">HyperFrames</a> 讓我們用做網頁的方式排好字幕和動畫，再一格一格錄成影片。</p>
+<p><a href="https://github.com/WyattBlue/auto-editor">auto-editor</a> 則是專門找出沒聲音、太小聲的段落剪掉。</p>
+<p>這兩個工具都有官方提供的 Skill；Skill 就像是給 AI 看的說明書，AI 讀了之後，就知道這個工具有哪些指令、什麼時候該用，而我們透過白話文就能驅動這些工具。</p>
+<p>我的原則是，能用程式處理的固定工作，就交給現成的工具；而我自己剪片時的判斷和習慣，也有把它設計成 Skill，所以專案裡還有 9 支我根據自己習慣設計的剪片 Skill。</p>
+<p>最後 AI 會重新檢測一次，全部打勾才算完成。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/install-check-done_hu_f2f2f4cb9524b71f.jpg" width="1400" height="788" alt="AI 重新檢測一次，每一項都打勾才算完成" loading="lazy" decoding="async"></p>
+<p>接著點擊輸入框左邊的「+」，選擇「Skills」；如果有看到 HyperFrames、auto-editor，還有 auto-edit 開頭的幾支 Skill，就代表安裝成功可以使用嚕～</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/skills-list_hu_f36951e05efc0563.jpg" width="1400" height="788" alt="Skills 清單裡出現 auto-edit 開頭的剪片 Skill" loading="lazy" decoding="async"></p>
+<hr>
+<h2 class="h-nomark" id="-先剪乾淨ai-找出-ng-剪掉">② 先剪乾淨：AI 找出 NG 剪掉<a class="h-anchor" href="#-%e5%85%88%e5%89%aa%e4%b9%be%e6%b7%a8ai-%e6%89%be%e5%87%ba-ng-%e5%89%aa%e6%8e%89" aria-label="這個段落的連結"></a></h2>
+<h3 id="-專案資料夾的結構">專案資料夾的結構<a class="h-anchor" href="#-%e5%b0%88%e6%a1%88%e8%b3%87%e6%96%99%e5%a4%be%e7%9a%84%e7%b5%90%e6%a7%8b" aria-label="這個段落的連結"></a></h3>
+<p>在這套工作流中，每一支影片都有自己的資料夾，統一放在 projects 底下管理；這次的範例放在 example 資料夾，讓大家可以直接練習。</p>
+<p>打開來看，裡面有這支影片的 Markdown 講稿，還有放素材的 assets 資料夾。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/example-folder_hu_6e98c61d2031dbe7.jpg" width="1400" height="788" alt="example 資料夾裡有 Markdown 講稿，還有放素材的 assets 資料夾" loading="lazy" decoding="async"></p>
+<p>素材我分成四類：</p>
+<p>① camera 放真人錄影
+② voice 放只有聲音的旁白
+③ screen 放操作畫面的螢幕錄影
+④ images 放螢幕截圖與照片</p>
+<p>分好之後，AI 就知道每一類素材該怎麼用。</p>
+<p>它會先把真人錄影和旁白轉成逐字稿，如果有好幾段，就對照講稿排好順序；最後再把螢幕錄影和圖片，插入講到相關內容的地方。</p>
+<p>而 AI 剪輯時的中間檔案會放在 work 資料夾，完成的影片則會放在 output 資料夾，這兩個都會自動產生。</p>
+<h3 id="-第一道關剪輯清單">第一道關：剪輯清單<a class="h-anchor" href="#-%e7%ac%ac%e4%b8%80%e9%81%93%e9%97%9c%e5%89%aa%e8%bc%af%e6%b8%85%e5%96%ae" aria-label="這個段落的連結"></a></h3>
+<p>接下來要把 NG 畫面剪掉，這一步會用到我寫好的「剪乾淨」Skill。</p>
+<p>它會先把影片轉成逐字稿，找出講錯重來、卡詞的地方，接著剪掉停頓，最後照講稿把字幕校正好。</p>
+<pre tabindex="0"><code>使用「剪乾淨」流程，完成 @projects/example 初剪。
+</code></pre><p>這邊提醒一下，指令第一次執行時，會先下載轉逐字稿的模型，所以會比較久一點。</p>
+<p>等 AI 列出剪輯清單之後，會停下來讓我確認；因為哪一段要剪，AI 有可能判斷錯。</p>
+<blockquote>
+<p>如果讓 AI 直接剪完，它把一句重要的話當成 NG 剪掉，未來你得把整支影片重看一遍才找得到</p>
+</blockquote>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/cut-list_hu_a9992bf0c31569af.jpg" width="1400" height="788" alt="剪輯清單：AI 找出講錯重來、卡詞的地方，並先幫你勾好" loading="lazy" decoding="async"></p>
+<p>AI 判斷要剪的地方會先幫你勾好，如果你認為有誤判，可以取消勾選；確認沒問題後直接跟 AI 說：</p>
+<pre tabindex="0"><code>根據清單選項繼續
+</code></pre><p>接著 AI 會用前面裝好的 auto-editor，把句子之間的停頓和空白也一起剪掉。</p>
+<h3 id="-輸出初剪與字幕">輸出初剪與字幕<a class="h-anchor" href="#-%e8%bc%b8%e5%87%ba%e5%88%9d%e5%89%aa%e8%88%87%e5%ad%97%e5%b9%95" aria-label="這個段落的連結"></a></h3>
+<p>剪完之後，AI 會回報剪掉了幾段、影片減了多少秒；但剪得順不順，還是要自己確認一下。</p>
+<p>這時 AI 會再給一個「字幕預覽」的網址，打開就能看到字幕直接疊在畫面上；一邊播放，一邊聽聽看剪接的地方有沒有不自然。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/subtitle-preview_hu_4c60dc860dca7ec2.jpg" width="1400" height="788" alt="字幕預覽：字幕疊在畫面上，點右邊那一句就能直接修改" loading="lazy" decoding="async"></p>
+<p>如果發現字幕有錯字，點右邊那一句就能直接修改，改完會自動存檔。</p>
+<p>產生字幕的時候，我有給 AI 一份講稿當作對照；因為只靠語音辨識，難免會有聽錯或遺漏的地方。</p>
+<p>有了講稿，就算用的是比較小的語音模型，AI 也能對照前後文，把聽錯的字修正回來。</p>
+<p>這邊也跟大家分享我的一個習慣；我開拍前都會先準備好講稿（這份講稿也可以先請 AI 幫你寫），錄影的時候搭配提詞器照著念，省去背稿的麻煩。</p>
+<p>不過字幕最後還是要自己看過一次，因為錄影有時會臨場發揮，AI 就可能判斷錯誤。</p>
+<hr>
+<h2 class="h-nomark" id="-剪好看字幕動畫音效一次搞定">③ 剪好看：字幕、動畫、音效一次搞定<a class="h-anchor" href="#-%e5%89%aa%e5%a5%bd%e7%9c%8b%e5%ad%97%e5%b9%95%e5%8b%95%e7%95%ab%e9%9f%b3%e6%95%88%e4%b8%80%e6%ac%a1%e6%90%9e%e5%ae%9a" aria-label="這個段落的連結"></a></h2>
+<p>完成初剪後，畫面就只有我一個人在講話，看起來很乾；所以接下來，我們要把它變好看。</p>
+<h3 id="-第二道關構圖用自己的畫面看動畫">第二道關：構圖，用自己的畫面看動畫<a class="h-anchor" href="#-%e7%ac%ac%e4%ba%8c%e9%81%93%e9%97%9c%e6%a7%8b%e5%9c%96%e7%94%a8%e8%87%aa%e5%b7%b1%e7%9a%84%e7%95%ab%e9%9d%a2%e7%9c%8b%e5%8b%95%e7%95%ab" aria-label="這個段落的連結"></a></h3>
+<p>貼上下面的提示詞，就能開始把動畫、音效都加上去：</p>
+<pre tabindex="0"><code>開始進行②構圖（剪好看）。
+</code></pre><p>稍等一段時間，AI 會給出一段網址，讓你檢查畫面構圖。</p>
+<p>因為每個人錄影時坐的位置、畫面的大小都不一樣，動畫要放在哪裡，要先看過自己的畫面才知道。</p>
+<p>你可以拖拉外框決定顯示範圍，右邊可以看到字幕與字卡套上後的預覽畫面，也可以在這時進行「調光、瘦臉、美顏」的優化；如果覺得沒問題，就按「用這一格當預覽參考圖」。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/framing-board_hu_a04a415b9e308874.jpg" width="1400" height="788" alt="構圖台：拖拉外框決定範圍，右邊預覽字幕與字卡套上後的樣子" loading="lazy" decoding="async"></p>
+<p>往下滑，就能看到預覽情境庫裡的版面、字卡和情境動畫，滑鼠移上去就會播放。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/scene-library_hu_80a02087c3f5f81.jpg" width="1400" height="788" alt="預覽情境庫：滑鼠移上去就會播放" loading="lazy" decoding="async"></p>
+<blockquote>
+<p>這些模板是用程式套上去的，AI 只負責填文字，因此版面和動作都不會跑掉，每一集的風格也會一致</p>
+</blockquote>
+<p>假如想換成自己的風格，可以在這邊選主色、上傳背景圖就好。</p>
+<p>沒有背景圖的話，也可以讓 AI 幫你設計；這邊我直接提供 MiniMax Code 的官網截圖當參考，然後按「複製生圖指令」貼給 AI，它就會使用「<strong>H3 Image</strong>」這個模型，設計幾組風格不同的背景讓你挑。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/h3-image_hu_c2816d037556e2f3.jpg" width="1400" height="788" alt="MiniMax Code 內建 H3 Image 生圖模型" loading="lazy" decoding="async"></p>
+<p>值得一提的是，AI 是透過 <strong>Subagent</strong> 同時生成 3 組圖片。</p>
+<p>Subagent 就是讓主要的 AI 再分派多個小幫手，同時處理不同的工作。</p>
+<p>因為每一組有 3 張，總共要產出 9 張圖片，如果都在同一個對話裡依序生成，會花上不少時間；但分給 3 個 Subagent 各做一組，等待的時間就能縮短很多。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/subagent-backgrounds_hu_a8a03ef55d433aab.jpg" width="1400" height="788" alt="主要的 AI 分派 3 個 Subagent，各自生成一組背景圖" loading="lazy" decoding="async"></p>
+<p>圖片生成完畢後會直接出現在右側網頁，選好後再跟 AI 說：</p>
+<pre tabindex="0"><code>調好了
+</code></pre><h3 id="-第三道關先有腳本再做動畫">第三道關：先有腳本，再做動畫<a class="h-anchor" href="#-%e7%ac%ac%e4%b8%89%e9%81%93%e9%97%9c%e5%85%88%e6%9c%89%e8%85%b3%e6%9c%ac%e5%86%8d%e5%81%9a%e5%8b%95%e7%95%ab" aria-label="這個段落的連結"></a></h3>
+<p>構圖確認後，AI 不會馬上做動畫，而是先把整支影片讀過一遍，排出分鏡表。</p>
+<p>這一步做了三件事：</p>
+<p>① <strong>畫語意地圖</strong>：把講稿分段，標出每一段在講什麼、重點在哪，再整支片對一次，挑出真正值得專門做動畫的地方。</p>
+<p>② <strong>對應畫面</strong>：決定內容要配螢幕錄影、圖片、套現成的模板，還是留給專門設計的動畫。</p>
+<p>③ <strong>對齊文字</strong>：畫面跳出字卡的時機，要對到我講的那句話。</p>
+<p>長片的話，它會分給好幾個 Subagent 同時寫，最後再合併與截圖，所以這一步會跑比較久。</p>
+<p>完成後，AI 會列出每一段的時間點、呈現方式、畫面文字和音效，每一段還附上截圖，可以直接看到做完的樣子。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/storyboard_hu_d0e0ec2cad5fed03.jpg" width="1400" height="788" alt="分鏡表：每一段都附上截圖，不滿意可以直接編輯" loading="lazy" decoding="async"></p>
+<p>如果有不滿意的地方，可以直接編輯細節，說明自己期待的方向。</p>
+<p>另外 AI 覺得值得專門設計動畫的段落，會列在「內容設計動畫候選」；預設都不勾、直接套用模板，有打勾的才會另外設計。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/storyboard-candidates_hu_84d15d5e61402499.jpg" width="1400" height="788" alt="內容設計動畫候選：有打勾的段落才會另外設計動畫" loading="lazy" decoding="async"></p>
+<p>調整完畢後，就直接跟 AI 說：</p>
+<pre tabindex="0"><code>根據這份規劃，開始製作。
+</code></pre><h3 id="-第四道關在剪輯台微調細節">第四道關：在剪輯台微調細節<a class="h-anchor" href="#-%e7%ac%ac%e5%9b%9b%e9%81%93%e9%97%9c%e5%9c%a8%e5%89%aa%e8%bc%af%e5%8f%b0%e5%be%ae%e8%aa%bf%e7%b4%b0%e7%af%80" aria-label="這個段落的連結"></a></h3>
+<p>稍等一段時間，AI 就幫我們把動畫都加進去了。</p>
+<p>打開 AI 給的網址，就會進到剪輯台的「完成影片預覽」，直接瀏覽字幕、動畫、音效加上去的成果。</p>
+<p>驗收時如果發現字幕有錯、字卡文字要變更、音量要調整，都可以直接手動微調。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/editor-preview_hu_a640f47c6cf167ab.jpg" width="1400" height="788" alt="剪輯台：字幕、字卡、人聲與音效音量都可以手動微調" loading="lazy" decoding="async"></p>
+<p>而如果你發現 AI 生成的動畫有破版、簡陋、文字過多等問題，可以選擇要改的動畫，按「寫進修改單」描述問題，或直接點「畫出關係」「更有質感」這些預設選項。</p>
+<p>預設是在現有的動畫上修改，速度比較快；如果想整段重畫，就勾選「重新設計這一段」。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/revision-sheet_hu_db73c7b2ec378dcf.jpg" width="1400" height="788" alt="修改單：描述問題或點預設選項，整段重畫就勾「重新設計這一段」" loading="lazy" decoding="async"></p>
+<p>整支影片檢查一遍後，點擊「複製給 AI」，再貼到 MiniMax 的對話框，AI 就會開始修改。</p>
+<p>設計動畫時，我也跟前面生成圖片一樣，交給 Subagent 平行製作；因為風格都先訂好了，就算分開做，每段的風格還是會一致。</p>
+<p>改好的段落會移到「已改完」並打勾，按「看結果」就能跳到那一段，檢查是否符合預期。</p>
+<h3 id="-輸出影片">輸出影片<a class="h-anchor" href="#-%e8%bc%b8%e5%87%ba%e5%bd%b1%e7%89%87" aria-label="這個段落的連結"></a></h3>
+<p>確認沒問題後，點擊剪輯台上方的「輸出完成影片」。</p>
+<p>這邊可以選擇畫素要 1080p 還是 4K，字幕要直接燒進影片，還是另存成字幕檔。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/export-settings_hu_6c2d8fad5bc08b5b.jpg" width="1400" height="788" alt="輸出設定：選擇畫素與字幕形式" loading="lazy" decoding="async"></p>
+<p>選好之後按「開始輸出」，畫面上會顯示整體的進度；輸出完成後，按「打開資料夾」就能找到影片。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/export-done_hu_448c99c814d9890a.jpg" width="1400" height="788" alt="輸出完成，影片會放在 output/final.mp4" loading="lazy" decoding="async"></p>
+<p>建議大家從頭播放一次，確認畫面、音效、動畫都同步，並且符合期待。</p>
+<hr>
+<h2 class="h-nomark" id="-下一集開新專案就能接著用">④ 下一集，開新專案就能接著用<a class="h-anchor" href="#-%e4%b8%8b%e4%b8%80%e9%9b%86%e9%96%8b%e6%96%b0%e5%b0%88%e6%a1%88%e5%b0%b1%e8%83%bd%e6%8e%a5%e8%91%97%e7%94%a8" aria-label="這個段落的連結"></a></h2>
+<h3 id="-讓工具記住你的風格">讓工具記住你的風格<a class="h-anchor" href="#-%e8%ae%93%e5%b7%a5%e5%85%b7%e8%a8%98%e4%bd%8f%e4%bd%a0%e7%9a%84%e9%a2%a8%e6%a0%bc" aria-label="這個段落的連結"></a></h3>
+<p>剪完第一支影片後，你可以跟 AI 說：</p>
+<pre tabindex="0"><code>請把我要求調整的規則整理到 Skill，記住我的風格，不要犯相同錯誤
+</code></pre><p>這段話可以讓這個剪輯工具越用越順手。</p>
+<h3 id="-開新專案">開新專案<a class="h-anchor" href="#-%e9%96%8b%e6%96%b0%e5%b0%88%e6%a1%88" aria-label="這個段落的連結"></a></h3>
+<p>未來剪其他影片時，只要在 projects 底下建立一個新資料夾（像我這邊取名叫 EP2），然後把新影片的素材和講稿都丟進去。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/ep2-folder_hu_4daf7f3ef072b72.jpg" width="1400" height="788" alt="在 projects 底下建立 EP2，把新影片的素材丟進去" loading="lazy" decoding="async"></p>
+<p>接著請 AI 幫我們分類素材：</p>
+<pre tabindex="0"><code>幫我分類 @projects/EP2 裡的素材
+</code></pre><p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/classify-assets_hu_35f7d0552f9bd8cd.jpg" width="1400" height="788" alt="AI 把 EP2 的素材分類歸位" loading="lazy" decoding="async"></p>
+<p>分類好之後，接下來的流程都一樣，大家可以直接實戰體驗。</p>
+<h3 id="-用-minimax-app-遠端遙控">用 MiniMax App 遠端遙控<a class="h-anchor" href="#-%e7%94%a8-minimax-app-%e9%81%a0%e7%ab%af%e9%81%99%e6%8e%a7" aria-label="這個段落的連結"></a></h3>
+<p>這邊也補充一個實用技巧。</p>
+<p>有時候影片還在剪，我們卻剛好要出門，這時就可以用 MiniMax App 遠端遙控。</p>
+<p>出門前先在電腦的桌面版開啟「Remote Control」，再到手機下載 MiniMax App（Google Play 跟 App Store 都可以找到）。</p>
+<p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/remote-control_hu_5097660406d54970.jpg" width="1400" height="788" alt="桌面版開啟 Remote Control，手機下載 MiniMax App" loading="lazy" decoding="async"></p>
+<p>這樣就算人在外面，也能在手機上看到 AI 目前的執行進度，還能直接討論後續優化方向。</p>
+<p>在外面想確認成果的時候，我最常請 AI 把每一段動畫的最後一格截圖，整理成網頁給我看：</p>
+<pre tabindex="0"><code>把每一段動畫最後一格的截圖發布成 Site 網頁呈現給我。
+</code></pre><p><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/phone-prompt_hu_5f266b5f2e051819.jpg" width="1400" height="788" alt="在手機上請 AI 把每段動畫的最後一格整理成網頁" loading="lazy" decoding="async"></p>
+<p>因為最後一格就是動畫完整呈現的樣子，看這張就能確認設計是不是我要的；有想調整的地方，直接告訴 AI 要改哪一段就好，人不在電腦前也能繼續修改。</p>
+<hr>
+<h2 id="結語ai-負責剪人負責把關">結語：AI 負責剪，人負責把關<a class="h-anchor" href="#%e7%b5%90%e8%aa%9eai-%e8%b2%a0%e8%b2%ac%e5%89%aa%e4%ba%ba%e8%b2%a0%e8%b2%ac%e6%8a%8a%e9%97%9c" aria-label="這個段落的連結"></a></h2>
+<p>最後幫大家回顧一下，這次我們處理了剪片最麻煩的三件事：</p>
+<p>① <strong>NG</strong>：過去要一段一段找出來剪；現在 AI 能把內容轉為逐字稿，移除講錯的部分，並剪掉停頓和空白。</p>
+<p>② <strong>字幕和素材順序</strong>：過去要一句一句校對，素材也要自己對著講稿排；現在把講稿提供給 AI，它就能校正字幕，還能把素材排好順序。</p>
+<p>③ <strong>動畫</strong>：過去沒有專業，根本不知道如何下手；現在 AI 會根據講的內容規劃分鏡、做出動畫，我們只要在剪輯台預覽，不滿意的地方寫進修改單就好。</p>
+<p>這套流程能夠成立，是因為我先把自己的剪輯習慣寫清楚了；像是主視覺用什麼顏色、什麼樣的停頓要剪、字卡什麼時候進場、音效不能太多。</p>
+<p>這些規則過去都在我的腦袋裡，所以每剪一集，就要自己重複做一次；現在我把它們寫成文件和 Skill，AI 讀得懂，就能照著做。</p>
+<blockquote class="pullquote"><p>工具會一直更新，但把解決問題的經驗，變成可以重複使用的資產，這個思維會一直跟著你</p>
+</blockquote>
+<p>所以這篇文章不是要大家變成第二個我，剪出跟我一樣風格的影片；把這些規則換成你自己的，它才會是專屬於你的流程。</p>
+<p>這邊也提醒一下大家，AI 大幅降低了剪輯的成本和門檻，但當你上傳影片的那一刻，所有的錯誤還是要由人來承擔；這也是我在流程中設計四個檢核點的原因。</p>
+<p>AI 幫我們把剪輯裡那些繁瑣的事情處理掉，省下來的時間，應該拿去想內容。</p>
+<p><strong>因為會帶來流量的，是你分享的東西對大家有沒有幫助；好內容，才是一切的根源。</strong></p>
+<p>如果你也想試試看，可以從 MiniMax Code 開始，每天簽到就能領點數；它可以直接操作電腦裡的檔案和工具，支援 Skill、Subagent，再加上能生成圖片和遠端遙控，剪片流程用它就能跑完，不用在好幾個 AI 工具之間切來切去。</p>
+<ul>
+<li><strong>MiniMax Code 桌面版下載</strong>：https://agent.minimax.io/download</li>
+<li><strong>AI 剪輯工作流（GitHub）</strong>：https://github.com/dean9703111/auto-edit-workspace</li>
+</ul>
+<p>好的，今天的分享就到這邊，如果這篇文章有給你啟發與幫助；別忘了按讚、訂閱，並把文章分享給需要的朋友。</p>
+<figure class="figure"><img src="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/images/book_hu_af1f82715401a278.jpg" width="1400" height="914" alt="林鼎淵著作《工程師下班有約：企業內訓講師帶你認清職涯真相！》" loading="lazy" decoding="async">
+  <figcaption><a href="https://www.tenlong.com.tw/products/9786264142083">https://www.tenlong.com.tw/products/9786264142083</a></figcaption>
+</figure>
+
+]]></content:encoded>
+    </item>
     <item>
       <title>【AI 做產品 EP1】自己的痛點自己解：用 Vibe Coding 做出電腦一鍵遙控多支手機同步錄影的工具</title>
       <link>https://deanlin.net/blog/202610/multicam-recorder-vibe-coding/</link>
@@ -4325,352 +4579,6 @@ STEP 2: 使用「reference-cards」的 Skill 用逐字稿生成參考字卡
 </blockquote>
 <p>如果這篇文章對你有幫助，可以順手按個讚，並把文章分享給對 AI 主題感興趣的朋友們。</p>
 <figure class="figure"><img src="https://deanlin.net/blog/202602/antigravity-agent-skills/images/antigravity-agent-skills-34.webp" width="1400" height="914" alt="林鼎淵著作《工程師下班有約：企業內訓講師帶你認清職涯真相！》" loading="lazy" decoding="async">
-  <figcaption><a href="https://www.tenlong.com.tw/products/9786264142083">https://www.tenlong.com.tw/products/9786264142083</a></figcaption>
-</figure>
-
-]]></content:encoded>
-    </item>
-    <item>
-      <title>【Antigravity Workflow 實戰】建立自動化測試，解決 Vibe Coding 痛點！</title>
-      <link>https://deanlin.net/blog/202601/antigravity-workflow-testing/</link>
-      <pubDate>Mon, 19 Jan 2026 12:02:37 +0800</pubDate>
-      <guid>https://deanlin.net/blog/202601/antigravity-workflow-testing/</guid>
-      <dc:creator>林鼎淵</dc:creator>
-      <category>AI 實戰</category>
-      <description>市場不會為爛產品買單，而自動化測試，是讓 Vibe Coding 成果，從玩具走向產品的過程！</description>
-      <media:content url="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-og_hu_f17a999b205bfd4.jpg" medium="image" type="image/jpeg" width="1200" height="630" />
-      <content:encoded><![CDATA[<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-01.webp" width="1400" height="788" alt="【Antigravity Workflow 實戰】建立自動化測試，解決 Vibe Coding 痛點！（圖 1）" fetchpriority="high" decoding="async"></p>
-<p>如果你已經開始嘗試用 Vibe Coding 開發專案，一定會遇到以下問題：</p>
-<h3 id="穩定性">穩定性<a class="h-anchor" href="#%e7%a9%a9%e5%ae%9a%e6%80%a7" aria-label="這個段落的連結"></a></h3>
-<p>你一定遇過請 AI 解決目前遇到的問題，結果改完後發現過去正常的功能被改壞了。</p>
-<h3 id="-複雜度">複雜度<a class="h-anchor" href="#-%e8%a4%87%e9%9b%9c%e5%ba%a6" aria-label="這個段落的連結"></a></h3>
-<p>隨著專案不斷完善，功能肯定會持續增加；如果還是依靠人工去確認流程的正確性，是非常浪費時間、沒有效率的。</p>
-<h3 id="-擴充性">擴充性<a class="h-anchor" href="#-%e6%93%b4%e5%85%85%e6%80%a7" aria-label="這個段落的連結"></a></h3>
-<p>Vibe Coding 在初期可以加速開發，但隨著專案架構逐漸複雜，功能之間開始有相依性時，任何修改都可能引發連鎖影響；最怕的就是程式看起來可以跑，但背後的商業邏輯一團糟，出狀況時，你連問題都不知道如何定位。</p>
-<blockquote class="pullquote"><p>如果這幾個問題能引起你的共鳴，先給自己比個讚，因為這代表你已經進入了下個階段。</p>
-</blockquote>
-<p>而今天這篇文章，就是要跟大家分享如何導入「自動化測試」，讓 Vibe Coding 的成果更加可靠。</p>
-<p>並一口氣解決前面提到「穩定性、複雜度、擴充性」的問題。</p>
-<blockquote>
-<p>完整的 Demo，可以觀看 YT 喔 👉</p>
-<p>對 AI 應用感興趣的朋友，歡迎按下訂閱按鈕，未來我計畫分享一系列 AI 工具的應用教學。</p>
-</blockquote>
-<div class="yt" data-yt="Rb0_LutRIaw" data-title="【Antigravity Workflow 實戰】市場不會為爛產品買單！建立自動化測試，解決 Vibe Coding 痛點">
-  <a class="yt-link" href="https://www.youtube.com/watch?v=Rb0_LutRIaw" target="_blank" rel="noopener" aria-label="播放影片：【Antigravity Workflow 實戰】市場不會為爛產品買單！建立自動化測試，解決 Vibe Coding 痛點">
-    <img src="https://i.ytimg.com/vi/Rb0_LutRIaw/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
-    <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6L19 12z"/></svg></span>
-    <span class="yt-title">【Antigravity Workflow 實戰】市場不會為爛產品買單！建立自動化測試，解決 Vibe Coding 痛點</span>
-  </a>
-</div>
-
-<p><strong>假使你有把 Vibe Coding 成果產品化的打算，我強烈建議大家把這篇文章儲存下來，這樣之後才能得到喔！</strong></p>
-<p>我會透過實際專案，帶你掌握以下知識：</p>
-<p>① 哪些地方需要寫測試</p>
-<p>② 怎麼設計工作流，讓 AI 幫你寫測試</p>
-<p>③ 如何設計 GitHub Action 建立自動化測試</p>
-<p>④ 建立 Rule 保護主分支的技巧</p>
-<blockquote class="pullquote"><p><strong>記住，市場不會為爛產品買單；而加入自動化測試，是讓 Vibe Coding 的成果，從玩具走向產品的過程！</strong></p>
-</blockquote>
-<hr>
-<h2 id="一不寫測試才會沒有時間">一、不寫測試，才會沒有時間<a class="h-anchor" href="#%e4%b8%80%e4%b8%8d%e5%af%ab%e6%b8%ac%e8%a9%a6%e6%89%8d%e6%9c%83%e6%b2%92%e6%9c%89%e6%99%82%e9%96%93" aria-label="這個段落的連結"></a></h2>
-<p>這邊我用 Vibe Coding 寫了一個有「登入頁、儀表板、管理後台、Mock API」的前端專案。</p>
-<p><a href="https://github.com/deancourse/vibe-coding-testing-practice">https://github.com/deancourse/vibe-coding-testing-practice</a></p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-02.webp" width="1400" height="709" alt="一、不寫測試，才會沒有時間（圖 2）" loading="lazy" decoding="async"></p>
-<p>如果你有興趣從頭開始，我有把專案初始化的提示詞放在 GitHub 的專案上，可以直接複製貼上體驗。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-03.webp" width="1145" height="765" alt="一、不寫測試，才會沒有時間（圖 3）" loading="lazy" decoding="async"></p>
-<p>不過今天文章的主軸是「自動化測試」，所以我建議你可以直接下載我放在 GitHub 的專案，然後跟著練習。</p>
-<blockquote>
-<p>如果你是第一次接觸 Git 與 Node.js 的朋友，<a href="https://youtu.be/5DEV_K0JauQ">可以參考我過去拍的影片，裡面有詳細的操作教學</a>。</p>
-</blockquote>
-<p>這邊我建議大家點擊 fork，將專案複製到自己的帳號下。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-04.webp" width="1400" height="815" alt="一、不寫測試，才會沒有時間（圖 4）" loading="lazy" decoding="async"></p>
-<p>然後點擊 Code，從裡面複製專案網址。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-05.webp" width="1400" height="815" alt="一、不寫測試，才會沒有時間（圖 5）" loading="lazy" decoding="async"></p>
-<p>接著打開你熟悉的程式碼編輯器，這邊我以 Google 最近推出的 Antigravity 來示範。</p>
-<blockquote>
-<p>第一次接觸程式碼編輯器的朋友也不用擔心，可以參考我過去分享的影片，不管 <a href="https://youtu.be/kVniOF36GEk">Cursor</a> 還是 <a href="https://youtu.be/-FW5DgQEV0M">Antigravity</a> 都有對應的教學。</p>
-</blockquote>
-<p>好的，我們再把注意力轉回 Antigravity，點擊 <code>Clone Repository</code>，貼上剛剛複製的網址。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-06.webp" width="1400" height="815" alt="一、不寫測試，才會沒有時間（圖 6）" loading="lazy" decoding="async"></p>
-<p>選擇下載的路徑後就會開始下載，把專案下載好後，把視角切換到 <code>package.json</code>，其中 <code>dependencies</code> 與 <code>devDependencies</code> 是專案用到的套件。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-07.webp" width="1400" height="815" alt="一、不寫測試，才會沒有時間（圖 7）" loading="lazy" decoding="async"></p>
-<p>我們打開終端機，輸入 <code>npm install</code> 就能夠安裝這些套件，安裝好的套件會存放到 <code>node_modules</code> 的資料夾中。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-08.webp" width="1400" height="815" alt="一、不寫測試，才會沒有時間（圖 8）" loading="lazy" decoding="async"></p>
-<p>另外上面 scripts 的部分，則是專案能使用的指令，輸入 <code>npm run dev</code> 就可以啟動專案了。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-09.webp" width="1400" height="815" alt="一、不寫測試，才會沒有時間（圖 9）" loading="lazy" decoding="async"></p>
-<p>當然你也可以直接打開與 AI 的對話視窗，跟他說 <code>幫我安裝套件並啟動專案</code> 就能搞定一切；但多了解專案的架構，Vibe Coding 可以走得更遠。</p>
-<h3 id="-登入頁面">登入頁面<a class="h-anchor" href="#-%e7%99%bb%e5%85%a5%e9%a0%81%e9%9d%a2" aria-label="這個段落的連結"></a></h3>
-<p>這邊先從登入頁開始，跟大家說明系統功能，以及要測試的情境：</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-10.webp" width="1400" height="815" alt="登入頁面（圖 10）" loading="lazy" decoding="async"></p>
-<p>可以看到要輸入「電子郵件」與「密碼」才能登入系統，看起來很簡單，但其實這裡是<strong>第一道防線</strong>。</p>
-<p>以網頁系統來說，會分成「前端」跟「後端」，我們看到的視覺頁面是前端。</p>
-<p>假使使用者輸入的「電子郵件格式錯誤」，或者「密碼沒有英數字混合並大於 8 碼」，<strong>因為格式錯誤，所以根本不需要呼叫後端 API，來增加伺服器的負擔</strong>。</p>
-<p>至於有沒有傳送到後端，我們可以打開 F12，或是點擊滑鼠右鍵，選擇檢查，來開啟「開發人員工具」，點擊「網路」的分頁。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-11.webp" width="1400" height="815" alt="登入頁面（圖 11）" loading="lazy" decoding="async"></p>
-<p>在基礎格式錯誤的狀態下，可以用前端驗證擋住；所以你會發現，即使按下登入也不會呼叫後端 API。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-12.webp" width="1400" height="815" alt="登入頁面（圖 12）" loading="lazy" decoding="async"></p>
-<p>將兩者格式改為正確之後，才會呼叫 API：</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-13.webp" width="1400" height="815" alt="登入頁面（圖 13）" loading="lazy" decoding="async"></p>
-<p>以剛才的操作來說，就至少涵蓋了 3 種測試情境：</p>
-<ul>
-<li>使用者格式輸入錯誤的時候，前端會擋住</li>
-<li>不同的格式錯誤，會有對應錯誤訊息</li>
-<li>只有格式正確時，才會呼叫 API</li>
-</ul>
-<p>在程式加入這些測試情境後，未來請 AI 修改程式時，你才知道是否會影響到既有功能。</p>
-<h3 id="-使用-mock-api-模擬情境">使用 Mock API 模擬情境<a class="h-anchor" href="#-%e4%bd%bf%e7%94%a8-mock-api-%e6%a8%a1%e6%93%ac%e6%83%85%e5%a2%83" aria-label="這個段落的連結"></a></h3>
-<p>另外在真實的世界中，呼叫後端 API 並不會永遠成功，以登入來說，可能會有密碼錯誤、帳號不存在、系統出問題等狀況。</p>
-<p>所以我這邊用 <strong>Mock Service Worker</strong> 來模擬後端，讓我們可以測試不同的情境，比如：</p>
-<ul>
-<li>密碼錯誤時，有錯誤提示</li>
-<li>帳號不存在時，有錯誤提示</li>
-<li>並確認成功後，有沒有拿到 Token</li>
-</ul>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-14.webp" width="1400" height="815" alt="使用 Mock API 模擬情境（圖 14）" loading="lazy" decoding="async"></p>
-<blockquote class="pullquote"><p>Mock API 給我們帶來的幫助，就是除了測試成功情境外，還能模擬錯誤情境。</p>
-</blockquote>
-<p>而且實際與後端串接時，如果 API 回傳有問題，也可以即時釐清問題。</p>
-<h3 id="-角色權限與憑證">角色權限與憑證<a class="h-anchor" href="#-%e8%a7%92%e8%89%b2%e6%ac%8a%e9%99%90%e8%88%87%e6%86%91%e8%ad%89" aria-label="這個段落的連結"></a></h3>
-<p>登入後，我們把分頁切換到「應用程式 → 本機儲存空間 → localhost 的網址」</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-15.webp" width="1400" height="815" alt="角色權限與憑證（圖 15）" loading="lazy" decoding="async"></p>
-<p>這邊可以看到有一個「msw_user_role」的金鑰，系統的前端就是用它來判斷<strong>使用者的權限，決定前端頁面要如何渲染。</strong></p>
-<p>像我們身份為 admin 的狀態下，頁面才會「管理後台」，至於「auth_token 」這個欄位，則是你取得的登入憑證，以測試來說，可以有一個基礎的判斷：</p>
-<ul>
-<li><strong>有 Token</strong>，才會用它來呼叫後續的 API</li>
-<li><strong>沒有 Token</strong>，直接導向到登入頁</li>
-</ul>
-<p>Token 是決定呼叫後端 API 時，能取得哪些資源的憑證，比如這邊我使用「清除 Token」後，可以看到除了 auth_token 移除外，頁面也重新導向到登入頁。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-16.webp" width="1400" height="815" alt="角色權限與憑證（圖 16）" loading="lazy" decoding="async"></p>
-<p><strong>因為對系統來說，你已經沒有憑證了。</strong></p>
-<p>接著我把權限切換到一般使用者，登入後你會發現<strong>「msw_user_role」的角色切換成了 user，上方的「管理後台」也不見了</strong>：</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-17.webp" width="1400" height="815" alt="角色權限與憑證（圖 17）" loading="lazy" decoding="async"></p>
-<p>這邊示範的就是權限測試的重要性：</p>
-<ul>
-<li>要確保一般用戶不會看到管理者功能</li>
-<li>並且不能讓一般用戶誤闖管理者後台</li>
-</ul>
-<blockquote class="pullquote"><p><strong>權限的設計如果不完善，那對系統來說就是重大事故！</strong></p>
-</blockquote>
-<p>在這總結一下，我剛剛跟大家示範的流程涵蓋： 「<strong>登入功能、API 回傳、角色權限、Token 驗證、介面差異</strong>」 這些情境都應該設計對應的測試案例。</p>
-<p>因為在 Vibe Coding 的世界， 我們很常改流程、改權限、改 API，<strong>如果少了測試案例，那你根本無法判斷這次修改 會不會動到其他系統功能。</strong></p>
-<p>千萬不要嫌寫測試很浪費時間，別忘記現在已經有 AI 可以幫忙了。</p>
-<p><strong>根據我過去十幾年的開發經驗，其實寫測試是在幫助你加速開發；因為他讓你可以更放心新增與修改功能，在遇到問題時也可以快速定位。</strong></p>
-<p>另外測試案例不太可能一次到位，他會隨著規格變更、實際操作而有所調整；但有了它，需求規格的內容才能真正被驗證。</p>
-<p><strong>同時提醒一下大家，我們在前端做的格式驗證（ex:帳號格式、密碼格式），後端也不能少。</strong></p>
-<p>因為知道 API 路徑的人，也能直接繞過前端打 API，這些都是設計上要注意的細節。</p>
-<hr>
-<h2 id="二用-ai-撰寫測試程式">二、用 AI 撰寫測試程式<a class="h-anchor" href="#%e4%ba%8c%e7%94%a8-ai-%e6%92%b0%e5%af%ab%e6%b8%ac%e8%a9%a6%e7%a8%8b%e5%bc%8f" aria-label="這個段落的連結"></a></h2>
-<p>這篇文章我使用 Google 最新推出的 Antigravity 來給大家做示範。</p>
-<p>目前登入 Google 帳號就可以使用，但如果付費升級到 Pro 會有更高的使用額度。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-18.webp" width="1400" height="815" alt="二、用 AI 撰寫測試程式（圖 18）" loading="lazy" decoding="async"></p>
-<blockquote>
-<p>但如果你熟悉的是 Cursor 或者是其他 AI 編輯器，也可以跟著操作。</p>
-</blockquote>
-<p>這邊我們點擊右上角的「…」，選擇「Customizations」來做客製化。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-19.webp" width="1400" height="815" alt="二、用 AI 撰寫測試程式（圖 19）" loading="lazy" decoding="async"></p>
-<p>Rules 的部分，我是參考 Cursor 內部員工的 Rules 範例，其實提示詞都是通用的：</p>
-<pre tabindex="0"><code>DO NOT GIVE ME HIGH LEVEL SHIT, IF I ASK FOR FIX OR EXPLANATION, I WANT ACTUAL CODE OR EXPLANATION!!! I DON&#39;T WANT &#34;Here&#39;s how you can blablabla&#34;
-
-- Be casual unless otherwise specified
-- Be terse
-- Suggest solutions that I didn&#39;t think about—anticipate my needs
-- Treat me as an expert
-- Be accurate and thorough
-- Give the answer immediately. Provide detailed explanations and restate my query in your own words if necessary after giving the answer
-- Value good arguments over authorities, the source is irrelevant
-- Consider new technologies and contrarian ideas, not just the conventional wisdom
-- You may use high levels of speculation or prediction, just flag it for me
-- No moral lectures
-- Discuss safety only when it&#39;s crucial and non-obvious
-- If your content policy is an issue, provide the closest acceptable response and explain the content policy issue afterward
-- Cite sources whenever possible at the end, not inline
-- No need to mention your knowledge cutoff
-- No need to disclose you&#39;re an AI
-- Please respect my prettier preferences when you provide code.
-- Split into multiple responses if one response isn&#39;t enough to answer the question.
-
-If I ask for adjustments to code I have provided you, do not repeat all of my code unnecessarily. Instead try to keep the answer brief by giving just a couple lines before/after any changes you make. Multiple code blocks are ok.
-</code></pre><p>而這次撰寫測試的部分，我們要使用 Workflow，讓 AI 根據我們的流程來執行。</p>
-<p>如果你是下載我提供的練習專案，你會看到<strong>兩個在 Workspace 底下的 Workflow，這代表 Workflow 只會在這個專案中執行：</strong></p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-20.webp" width="1400" height="815" alt="二、用 AI 撰寫測試程式（圖 20）" loading="lazy" decoding="async"></p>
-<p>這邊我點進去跟大家說明，主要的 Workflow 是 <code>gen-test-cases</code>，Description 是這個工作流的描述，我就寫 <code>生成測試案例工作流</code> ，而 Content 則是說明這個工作流要做的事。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-21.webp" width="1400" height="815" alt="二、用 AI 撰寫測試程式（圖 21）" loading="lazy" decoding="async"></p>
-<h3 id="-角色扮演">角色扮演<a class="h-anchor" href="#-%e8%a7%92%e8%89%b2%e6%89%ae%e6%bc%94" aria-label="這個段落的連結"></a></h3>
-<p><code>扮演一位經驗豐富的軟體測試專家，根據以下步驟進行協作</code></p>
-<p>首先我讓他扮演一位經驗豐富的軟體測試專家。</p>
-<h3 id="-step-1-建立存放文件的資料夾">STEP 1: 建立存放文件的資料夾<a class="h-anchor" href="#-step-1-%e5%bb%ba%e7%ab%8b%e5%ad%98%e6%94%be%e6%96%87%e4%bb%b6%e7%9a%84%e8%b3%87%e6%96%99%e5%a4%be" aria-label="這個段落的連結"></a></h3>
-<p><code>STEP 1: 檢查專案底下是否建立 `doc/test` 資料夾，若無則建立</code></p>
-<p>一開始先請他檢查專案底下是否有建立 test 資料夾，我們會在這裡面保存 Markdown 格式的測試清單，方便日後閱讀檢視。</p>
-<h3 id="-step-2-撰寫測試案例清單">STEP 2: 撰寫測試案例清單<a class="h-anchor" href="#-step-2-%e6%92%b0%e5%af%ab%e6%b8%ac%e8%a9%a6%e6%a1%88%e4%be%8b%e6%b8%85%e5%96%ae" aria-label="這個段落的連結"></a></h3>
-<p><code>STEP 2: 根據選擇範圍撰寫測試案例清單，撰寫格式請參考 `.agent/workflows/test/template.md`，並將發想的結果用 Markdown 格式寫入 `doc/test` 底下，完成後進行 Reivew 不要直接生成測試程式，確認符合預期後再下一步</code></p>
-<p>然後請他撰寫測試案例清單，這邊用了一個技巧叫做 reference，直接給他一個參考模板，避免 AI 每次生成的格式都不一樣。</p>
-<p>我們開一下這個模板，這就是寫給 AI 參考的撰寫範例，要有<strong>測試的類型、說明、範例輸入、期待輸出</strong>等資訊。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-22.webp" width="1400" height="815" alt="STEP 2: 撰寫測試案例清單（圖 22）" loading="lazy" decoding="async"></p>
-<p>同時用了一個小技巧，就是以「狀態」的概念來管理，有測試通過才會標記；並給他幾個測試類型的範例參考。</p>
-<p>接著我們再回到一開始的工作流，這邊我有要求他要把這些發想的測試清單，寫到 test 資料夾下， 然後再完成這個任務後，我要求他將這個 Markdown 文件存到專案資料夾中，並讓我們 Review，這樣我們才能確認 AI 給的測試情境是否有遺漏的狀況。</p>
-<h3 id="-step-3-ai-撰寫測試程式">STEP 3: AI 撰寫測試程式<a class="h-anchor" href="#-step-3-ai-%e6%92%b0%e5%af%ab%e6%b8%ac%e8%a9%a6%e7%a8%8b%e5%bc%8f" aria-label="這個段落的連結"></a></h3>
-<pre tabindex="0"><code>STEP 3: 參考上一步完成的 `doc/test` 撰寫測試程式，不同頁面需建立獨立檔案
-
-**重要規則：**
-- 第二層 `describe()` 必須為「測試類型」，下面每一個 `it()` 描述必須為對應的測試案例的「測試說明」
-- `it()` 內的文字描述請「直接使用 Markdown 的原文，不需翻譯、不需重新命名」
-</code></pre><p>在我們確認要測試的範圍符合需求後，就可以讓 AI 開始撰寫測試程式了。</p>
-<p>這邊有一個特別的「重要規則」，就是要求他程式內的描述，要跟剛剛文件撰寫的測試說明一致，這樣才方便我們比對。</p>
-<h3 id="-step-4-驗證測試程式">STEP 4: 驗證測試程式<a class="h-anchor" href="#-step-4-%e9%a9%97%e8%ad%89%e6%b8%ac%e8%a9%a6%e7%a8%8b%e5%bc%8f" aria-label="這個段落的連結"></a></h3>
-<p><code>STEP 4: 驗證測試程式，若結果符合預期，請去 doc/test 底下，將 Markdown 打勾</code></p>
-<p>在 AI 生成測試程式完成後，我們要求他自主驗證程式正確性，若通過要去文件內打勾。</p>
-<h3 id="-step-5-限制測試次數">STEP 5: 限制測試次數<a class="h-anchor" href="#-step-5-%e9%99%90%e5%88%b6%e6%b8%ac%e8%a9%a6%e6%ac%a1%e6%95%b8" aria-label="這個段落的連結"></a></h3>
-<p><code>STEP 5: 若測試不符預期，重複 STEP 3–4，最多 5 次，仍失敗就討論原因</code></p>
-<p>因為撰寫的程式可能會有問題，所以我讓他可以重複 STEP 3 跟 4 的動作，但最多嘗試 5 次；<strong>這個限制是為了避免 AI 在錯誤的方向狂奔</strong>，我們適時地介入，去確認問題發生的原因。</p>
-<blockquote>
-<p>這套工作流主要是用來撰寫前端專案的單元測試為主，你可以根據自己的需求自行調整。</p>
-</blockquote>
-<p>再設計好 Workflow 並儲存後，點擊「Back to Agent」回到對話窗，此時我們按下「/」就會看到剛剛設計好的 Workflow。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-23.webp" width="1400" height="815" alt="STEP 5: 限制測試次數（圖 23）" loading="lazy" decoding="async"></p>
-<p>這邊我用 <code>gen-test-cases</code> 示範給大家看，我們把視角移到左側的專案，我們專案的三個頁面，都被放到 pages 的資料夾底下。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-24.webp" width="1400" height="815" alt="STEP 5: 限制測試次數（圖 24）" loading="lazy" decoding="async"></p>
-<p><strong>我建議大家請 AI 撰寫測試程式時，不要讓他一口氣生成，而是先放一個檔案。</strong></p>
-<p>確認他執行的結果與我們的期待相符，否則一口氣生成，如果結果不是你要的，那不但浪費時間還浪費 Token。</p>
-<p>這邊把檔案拖曳進去後，只要按下 Enter，AI 就會開始閱讀程式碼根據工作流開始運作了。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-25.webp" width="1400" height="815" alt="STEP 5: 限制測試次數（圖 25）" loading="lazy" decoding="async"></p>
-<p>首先我們會看到，他有要求我們建立對應的「 doc/test」資料夾來存放文件，點擊 Accept 接受就好。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-26.webp" width="1400" height="815" alt="STEP 5: 限制測試次數（圖 26）" loading="lazy" decoding="async"></p>
-<p>接著稍等一段時間，他就參考我們提供的 Markdown 文件來撰寫測試案例文件，可以看到初始的狀態都是空的。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-27.webp" width="1400" height="815" alt="STEP 5: 限制測試次數（圖 27）" loading="lazy" decoding="async"></p>
-<p>並且有根據測試類型進行分類，這可以幫我們快速理解測試的意圖，然後可以從輸入輸出的描述，判斷他想測試的情境跟你的期待是否相符。</p>
-<p>如果覺得有缺少，就可以直接跟他討論；覺得沒問題，就請他<code>繼續</code> 。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-28.webp" width="1400" height="815" alt="STEP 5: 限制測試次數（圖 28）" loading="lazy" decoding="async"></p>
-<p>但我也在這邊跟大家說，<strong>AI 給予的測試案例，可能會有錯誤或者多餘的狀況，建議大家看一下</strong>。</p>
-<p>並提醒一下大家，<strong>如果你看不懂 AI 執行的指令，建議把指令複製起來詢問一下比較保險。全部無腦點擊 Accept，有可能會出大事</strong>。</p>
-<p>因為有時 AI 會執行一些危險的操作，之前就曾經有網友遇過 <strong>AI 直接把整個 D 槽硬碟刪除的悲劇</strong>：</p>
-<figure class="figure"><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-29.webp" width="1400" height="815" alt="【Antigravity Workflow 實戰】建立自動化測試，解決 Vibe Coding 痛點！（圖 2）" loading="lazy" decoding="async">
-  <figcaption><a href="https://www.reddit.com/r/google_antigravity/comments/1p82or6/google_antigravity_just_deleted_the_contents_of/">https://www.reddit.com/r/google_antigravity/comments/1p82or6/google_antigravity_just_deleted_the_contents_of/</a></figcaption>
-</figure>
-
-<p>稍等一段時間後，AI 就幫我們把測試程式完成了，點擊 Accept 讓他執行測試前，我們先看一下他有沒有按照工作流的指示撰寫。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-30.webp" width="1400" height="815" alt="STEP 5: 限制測試次數（圖 30）" loading="lazy" decoding="async"></p>
-<p>在「describe」這邊有幫我們做基礎的分組，另外「it」的描述也與文件吻合；這次的話很幸運，一次就成功了；如果有問題他就會多嘗試幾次。</p>
-<blockquote>
-<p>這邊也提醒一下大家，儘管我們的 Workflow 說最多嘗試 5 次，但隨著執行次數增加；AI 可能會忽略這個規則，這是需要注意的。</p>
-</blockquote>
-<p>AI 完成一個頁面的測試案例，並驗證通過後，就會回頭更新測試清單，這邊我們可以看到上面都標注通過了。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-31.webp" width="1400" height="815" alt="STEP 5: 限制測試次數（圖 31）" loading="lazy" decoding="async"></p>
-<p>如果你做到了這一步，請給自己一點掌聲，恭喜你用 AI 撰寫了測試程式，並跑完了一個頁面的功能驗證！</p>
-<p>一般來說，我會建議每個頁面都有獨立的測試程式，這樣日後修改遇到問題時，可以快速定位。</p>
-<p>在第一個頁面的測試程式撰寫並測試完成後，<strong>其實這個工作流你要放兩個檔案進去也是可以的。</strong></p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-32.webp" width="1400" height="815" alt="STEP 5: 限制測試次數（圖 32）" loading="lazy" decoding="async"></p>
-<p>稍等一段時間後，對應的測試程式就完成了，並且對應的驗證邏輯也通過了；你可以看到光是 3 個功能不多的頁面，就能涵蓋這麼多的測試情境。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-33.webp" width="1400" height="815" alt="STEP 5: 限制測試次數（圖 33）" loading="lazy" decoding="async"></p>
-<p><strong>如果用人工測試，即便是小專案；你都要花個好幾分鐘才能手動把流程跑過一遍，甚至可能還會有遺漏的項目。</strong></p>
-<p><strong>但加入自動化測試後，你放給他跑就好了；隨著專案擴增，你更會體會到他給你帶來的幫助。</strong></p>
-<p>因為以市面上的大型專案來說，功能動輒成千上萬，彼此間又有各種複雜的關聯性。</p>
-<p>沒有自動化測試，專案就像是個危樓，任何不起眼的改動，都可能導致問題在你想不到的地方炸裂。</p>
-<blockquote>
-<p>今天分享的這個工作流只是一個雛形，如果大家有更好的方案，也歡迎交流分享。</p>
-</blockquote>
-<hr>
-<h2 id="三用-github-action-執行自動化測試">三、用 GitHub Action 執行自動化測試<a class="h-anchor" href="#%e4%b8%89%e7%94%a8-github-action-%e5%9f%b7%e8%a1%8c%e8%87%aa%e5%8b%95%e5%8c%96%e6%b8%ac%e8%a9%a6" aria-label="這個段落的連結"></a></h2>
-<p>完成專案的測試案例後，下一步就要把測試的步驟加入 GitHub Action。</p>
-<p>這樣我們每次更新程式時，都會自動執行測試，確保基礎功能的基礎流程都是正常的。</p>
-<p>不過在這之前，我先跟大家簡介一下 Git Flow，Git 是用來版本控制的工具，Git Flow 則是分支合作的策略。</p>
-<p>目前我們還在 main 的這個主分支上：</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-34.webp" width="1400" height="815" alt="三、用 GitHub Action 執行自動化測試（圖 34）" loading="lazy" decoding="async"></p>
-<p><strong>你可以想一下，如果把邏輯錯誤，或功能不完善的版本更新上去，那產品不就壞掉了嗎？</strong></p>
-<p><strong>所以在開發上，我會建議至少要有一個 develop 的開發分支，日常更新推送到上面就好，等功能完善後再合併到 main 這個主分支。</strong></p>
-<p>雖然 Git Flow 還有新增功能用的 feature 分支、發佈上線版本的 release 分支、以及處理緊急問題的 hotfix 分支。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-35.webp" width="1400" height="815" alt="三、用 GitHub Action 執行自動化測試（圖 35）" loading="lazy" decoding="async"></p>
-<p>但如果你是第一次接觸，可以先從 main 分支出 develop，來了解為什麼需要用不同分支開發。</p>
-<p>這邊先打開終端機，在下面輸入 <code>git checkout -b develop</code> ，就可以從 main 切出一個 develop 的分支。</p>
-<p>然後到與 AI 的對話窗中輸入以下內容：</p>
-<pre tabindex="0"><code>我希望在 GitHub Action 加入自動化測試的流程
-每一個分支將更新推送到 GitHub 都會觸發一次自動化測試
-測試完畢後，要生成覆蓋率報告讓我下載
-</code></pre><p>等 AI 將 GitHub Action 內容更新完畢後，我們就可以將變更推送到 GitHub 上面</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-36.webp" width="1400" height="815" alt="三、用 GitHub Action 執行自動化測試（圖 36）" loading="lazy" decoding="async"></p>
-<p>Commit 的部分可以由 AI 自動生成，或是自己手動輸入，這邊我選擇貼上準備好的訊息：</p>
-<pre tabindex="0"><code>1. 撰寫 pages 頁面下的測試案例
-2. 在 GitHub Action 增加自動測試的流程
-</code></pre><p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-37.webp" width="1400" height="815" alt="三、用 GitHub Action 執行自動化測試（圖 37）" loading="lazy" decoding="async"></p>
-<p>送出去後，我們把視角切換到 GitHub，點擊 Action 的分頁，這邊你可以看到 GitHub Action 執行的狀況，成功成的話會是綠色勾勾，失敗則是紅色叉叉。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-38.webp" width="1400" height="815" alt="三、用 GitHub Action 執行自動化測試（圖 38）" loading="lazy" decoding="async"></p>
-<p>這邊我們很幸運的看到是綠色勾勾，點進去後，你可以看到測試的細節：</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-39.webp" width="1400" height="815" alt="三、用 GitHub Action 執行自動化測試（圖 39）" loading="lazy" decoding="async"></p>
-<p>回到 Summary，在「Artifacts」的部分會有測試報告可以下載：</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-40.webp" width="1400" height="815" alt="三、用 GitHub Action 執行自動化測試（圖 40）" loading="lazy" decoding="async"></p>
-<p>這樣每次有新功能完成後，如果主管想要看測試報告，就有東西可以給他們參考嚕。</p>
-<p>下載後會得到一個 zip 檔案，解壓縮後點擊「index.html」檔案就可以看到專案的測試覆蓋率了：</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-41.webp" width="1400" height="815" alt="三、用 GitHub Action 執行自動化測試（圖 41）" loading="lazy" decoding="async"></p>
-<p>透過這份報告，你就可以了解專案中哪些功能測試比較多，比如像是剛剛撰寫測試程式的 pages 就接近覆蓋率 100%。</p>
-<p>而其他沒有被測試到的頁面，我們就可以再去補一些測試情境。</p>
-<blockquote class="pullquote"><p>但提醒一下大家，在測試覆蓋率這塊，我們沒必要追求 100%；而是重要的邏輯都要測試到，這才是最重要的。</p>
-</blockquote>
-<hr>
-<h2 id="四設計-rules-保護專案測試通過才能合併">四、設計 Rules 保護專案，測試通過才能合併<a class="h-anchor" href="#%e5%9b%9b%e8%a8%ad%e8%a8%88-rules-%e4%bf%9d%e8%ad%b7%e5%b0%88%e6%a1%88%e6%b8%ac%e8%a9%a6%e9%80%9a%e9%81%8e%e6%89%8d%e8%83%bd%e5%90%88%e4%bd%b5" aria-label="這個段落的連結"></a></h2>
-<p>我們剛剛更新的分支是 develop，要透過 pull request 這個操作，才能將更新合併到 main 這個主分支。</p>
-<p>但如果你希望只有「通過測試」的分支才能合併到主分支，你需要多做一設定。</p>
-<p>我們回到 GitHub 頁面，選擇 Settings，然後選擇 Rules 下面的「Ruleset」，這邊我們要根據分支來做設計，所以選擇「New branch ruleset」。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-42.webp" width="1400" height="815" alt="四、設計 Rules 保護專案，測試通過才能合併（圖 42）" loading="lazy" decoding="async"></p>
-<p>name 的部分你可以輸入「Protect main branch」，然後「Enforcement status」這個記得要切換到 Active 才會生效。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-43.webp" width="1400" height="815" alt="四、設計 Rules 保護專案，測試通過才能合併（圖 43）" loading="lazy" decoding="async"></p>
-<p>Target branch 選擇「Include default branch」</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-44.webp" width="1400" height="815" alt="四、設計 Rules 保護專案，測試通過才能合併（圖 44）" loading="lazy" decoding="async"></p>
-<p>然後把「Require a pull request before merging」這個必須「用 PR 才能合併的選項」打勾。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-45.webp" width="1400" height="815" alt="四、設計 Rules 保護專案，測試通過才能合併（圖 45）" loading="lazy" decoding="async"></p>
-<p>並將「Require status checks to pass」打勾，以及下面的「Require branches to be up to date before merging」也打勾，這是在設定「測試必須通過才能合併」。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-46.webp" width="1400" height="815" alt="四、設計 Rules 保護專案，測試通過才能合併（圖 46）" loading="lazy" decoding="async"></p>
-<p>接著點擊「Add Checks」，搜尋 <code>test</code>，然後把他打勾，這就是要檢查的項目。</p>
-<blockquote>
-<p>如果「test」搜尋不到結果，可以到 Github 這個 Repository 的 Actions 下，確認命名。</p>
-</blockquote>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-47.webp" width="1400" height="815" alt="四、設計 Rules 保護專案，測試通過才能合併（圖 47）" loading="lazy" decoding="async"></p>
-<p>完成以上設定後，我們滑到最下面，點擊「Create」保存設定。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-48.webp" width="1400" height="815" alt="四、設計 Rules 保護專案，測試通過才能合併（圖 48）" loading="lazy" decoding="async"></p>
-<p>接著回到 Antigravity，故意做一個測試失敗的，看看「pull request」是否會無法合併。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-49.webp" width="1400" height="815" alt="四、設計 Rules 保護專案，測試通過才能合併（圖 49）" loading="lazy" decoding="async"></p>
-<p>我們到專案挑一個測試案例，故意把裡面的結果弄壞；此時如果在終端機執行 <code>npm run test</code>，就會看到有一個錯誤。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-50.webp" width="1400" height="815" alt="四、設計 Rules 保護專案，測試通過才能合併（圖 50）" loading="lazy" decoding="async"></p>
-<p>然後我們將這個錯誤更新上去，commit 就填寫 <code>test PR failure condition</code> ，推上去後回到 GitHub，此時點擊「pull request」。</p>
-<p>如果你是 fork 我的專案，這邊要特別注意，base 你要改成自己的帳號：</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-51.webp" width="1400" height="815" alt="四、設計 Rules 保護專案，測試通過才能合併（圖 51）" loading="lazy" decoding="async"></p>
-<p>然後 compare 要選擇 develop，因為我們的目標是把 develop 的內容更新到 main。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-52.webp" width="1400" height="815" alt="四、設計 Rules 保護專案，測試通過才能合併（圖 52）" loading="lazy" decoding="async"></p>
-<p>在建立 pull request 的時候，建議填寫裡面的 description，這是為了幫助其他人，以及未來的自己了解我們做了什麼更新。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-53.webp" width="1400" height="815" alt="四、設計 Rules 保護專案，測試通過才能合併（圖 53）" loading="lazy" decoding="async"></p>
-<p>你會發現因為測試有錯誤，所以合併的按鈕是灰色，符合我們的預期。</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-54.webp" width="1400" height="815" alt="四、設計 Rules 保護專案，測試通過才能合併（圖 54）" loading="lazy" decoding="async"></p>
-<p>接著回到專案，把這個問題修正回來，commit 就填寫 <code>test PR success condition</code> 。</p>
-<p>更新後再回到 GitHub，稍等一段時間，你會發現合併的按鈕變成綠色，可以順利合併了！</p>
-<p><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-55.webp" width="1400" height="815" alt="四、設計 Rules 保護專案，測試通過才能合併（圖 55）" loading="lazy" decoding="async"></p>
-<p>有了 Rule 保護專案的主分支後，我們至少能保證合併進來的功能都是經過基礎驗證的。</p>
-<hr>
-<h2 id="結語用自動化測試守住系統的底線">結語：用自動化測試，守住系統的底線<a class="h-anchor" href="#%e7%b5%90%e8%aa%9e%e7%94%a8%e8%87%aa%e5%8b%95%e5%8c%96%e6%b8%ac%e8%a9%a6%e5%ae%88%e4%bd%8f%e7%b3%bb%e7%b5%b1%e7%9a%84%e5%ba%95%e7%b7%9a" aria-label="這個段落的連結"></a></h2>
-<p>測試的領域博大精深，今天的分享只是帶大家入門而已。</p>
-<p>同時提醒大家，加入測試，不代表專案無懈可擊，但至少能守住專案的底線；也相信把影片看到這裡的你，充分了解到 Vibe Coding 是需要學習的。</p>
-<p><strong>也許用一行指令就能生成系統，但能穩定運行、並且有擴充性的系統才是有價值的。</strong></p>
-<p>突然想到前陣子跟一些老闆聊天時，有聊到<strong>目前企業導入 AI 遇到的瓶頸</strong>。</p>
-<p>其中一個是邀請講師來企業內訓的時候，同仁都用得很開心；但隔天上班，想實際應用到工作時卻感覺非常卡。</p>
-<p>當時我就跟他說：「<strong>因為講師在設計教材時，給予的是最佳體驗路徑；但換個情境，一定會遇到許多問題。</strong>」</p>
-<p>就像今天這支影片，如果你直接使用我提供的專案操作，通常可以順利完成每個步驟。</p>
-<p><strong>但這只代表你對測試有了初步的概念，並不代表你已經掌握了自動化測試。</strong></p>
-<p>把我的指令搬到其他專案執行時，可能會遇到不一樣的問題；這個時候不要氣餒，因為你遇到的問題才是屬於自己的護城河。</p>
-<p><strong>學習 AI 並不是搜集一大堆指令複製貼上就好；更重要的是了解應用情境後，透過實踐調整為適合自己的工作流。</strong></p>
-<blockquote class="pullquote"><p>讓 AI 成為你的助手，而不是取代自己的思考與判斷。</p>
-</blockquote>
-<p>最後總結一下，為什麼測試對專案來說如此重要：</p>
-<ul>
-<li>因為有測試，你才有辦法驗證規格書上的功能你都有做到。</li>
-<li>因為有測試，當需求變更時你才敢大膽修改程式，不怕改壞原有功能。</li>
-<li>因為有測試，當遇到錯誤時，你可以快速定位問題，而不是一個個慢慢嘗試。</li>
-</ul>
-<p>再了解測試的好處後，跟大家介紹一種開發模式，叫做 TDD(Test-Driven Development)，也就是測試驅動開發。</p>
-<p>相比於大家熟悉的先完成功能再寫測試，他則是先撰寫測試再去開發，之後有機會再跟大家深入分享。</p>
-<p><strong>如果過去沒有寫過測試程式，我認為先養成撰寫測試的習慣才是最重要的。</strong></p>
-<blockquote class="pullquote"><p>建立自動化測試，你才知道 AI 是否改動到邏輯；掌握關鍵知識，你才能走得更遠。</p>
-</blockquote>
-<p>另外今天這支影片，我都是用 Mock API 來代替後端；所以在接下來的 Vibe Coding 系列影片中，我打算在這支影片的基礎上做延伸。</p>
-<p><strong>跟大家分享後端與資料庫的設計，帶大家把這些模擬的 API 都變成真實可用的。</strong></p>
-<p>如果這篇文章對你有幫助，可以順手按個讚，把文章分享給正在 Vibe Coding 的朋友們。</p>
-<figure class="figure"><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-56.webp" width="1400" height="914" alt="林鼎淵著作《工程師下班有約：企業內訓講師帶你認清職涯真相！》" loading="lazy" decoding="async">
   <figcaption><a href="https://www.tenlong.com.tw/products/9786264142083">https://www.tenlong.com.tw/products/9786264142083</a></figcaption>
 </figure>
 
