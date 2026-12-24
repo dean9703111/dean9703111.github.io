@@ -8,6 +8,639 @@
     <generator>Hugo</generator>
     <language>zh-tw</language>
     <copyright>© 2020–2026 林鼎淵 Dean Lin</copyright>
+    <lastBuildDate>Fri, 11 Dec 2026 10:00:00 +0800</lastBuildDate>
     <atom:link href="https://deanlin.net/tags/rtx-spark/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>RTX Spark 筆電能做到哪些事？我斷網後讓 ASUS ProArt P16 用本地 AI 看合約、讀發票、畫出每一章的示意圖</title>
+      <link>https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/</link>
+      <pubDate>Fri, 11 Dec 2026 10:00:00 +0800</pubDate>
+      <guid>https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/</guid>
+      <dc:creator>林鼎淵</dc:creator>
+      <category>AI 實戰</category>
+      <description>ASUS ProArt P16 搭載 NVIDIA RTX Spark 與最高 128GB 統一記憶體。我實測四顆本機語言模型的速度，讓它看圖片、讀單據、辨識影片、關掉 Wi-Fi 整理合約，再讓 Hermes 指揮內建的 MuseTree 畫出每一章的示意圖、做成影片；文章也整理了實際用到的提示詞與實測數據。</description>
+      <media:content url="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/asus-proart-p16-rtx-spark-og_hu_40618b8a611a5a0d.jpg" medium="image" type="image/jpeg" width="1200" height="630" />
+      <content:encoded><![CDATA[<figure class="figure"><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/cover_hu_5ca159d649eadb03.jpg" width="1440" height="810" alt="RTX Spark 超級晶片，斷網也能跑 AI｜ASUS ProArt P16 實測" fetchpriority="high" decoding="async">
+  <figcaption><a href="https://youtu.be/pOGkF_QGzfY">https://youtu.be/pOGkF_QGzfY</a></figcaption>
+</figure>
+
+<p>原本只能在雲端跑的 AI 大模型，現在可以整個放進一台筆電裡！</p>
+<p>今天跟大家分享 ASUS 最新推出的 ProArt P16，裡面有一顆 <strong>NVIDIA RTX Spark</strong> 超級晶片：它把 <strong>CPU 和負責 AI 與繪圖運算的 GPU 整合成同一顆晶片</strong>，再搭配最高 <strong>128GB 的統一記憶體</strong>，大模型算得動、也放得下。</p>
+<p>對我來說，這代表機密資料終於不用再上傳了。過去要請 AI 處理合約、財報、客戶名單，我都會先做<strong>去識別化</strong>。</p>
+<p>把姓名、公司名稱、統一編號換成代號，交給雲端 AI 處理完，再一個個換回來。一來一往很花時間，檔案一多還很容易漏掉；有時候換到最後，連我自己都忘記「甲公司」到底是哪一家。</p>
+<p>為了這件事，我甚至還做了一套<a href="https://deanlin.net/blog/202610/ai-traps-ep3-data-anonymization/">去識別化工具</a>。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/deid-tool_hu_bef2be9e7889d54f.jpg" width="1148" height="682" alt="我自己做的去識別化工具：把姓名、公司、統一編號換成代號" loading="lazy" decoding="async"></p>
+<p>但如果 AI 就在這台筆電裡，<strong>這些步驟根本不用做</strong>。</p>
+<p>這次實測，我關掉 Wi-Fi，把一份外包合約交給本機的 AI，它一樣讀完整份合約、挑出五條對接案方不利的條款，而<strong>這份合約從頭到尾都沒有離開過我的筆電</strong>。</p>
+<p>所以這篇想透過完整的實測，弄清楚一件事：</p>
+<blockquote class="pullquote"><p><strong>RTX Spark 筆電，到底能做到哪些事？</strong></p>
+</blockquote>
+<p>先說結論，能把大模型放進筆電裡跑，帶來了三個最直接的好處：</p>
+<ul>
+<li><strong>資料不出門</strong> 模型就在自己的電腦裡跑，合約、財報都不用上傳</li>
+<li><strong>用多少都不用算錢</strong> 雲端 AI 多半是訂閱制或按量計費，在本機想跑幾次都可以</li>
+<li><strong>跑得動更聰明的模型</strong> 前兩件事小模型也做得到，但能力不夠強，工作最後還是得丟回雲端；RTX Spark 的關鍵差異，就是在本機也跑得動真正實用的大模型</li>
+</ul>
+<p>這篇會依序分享：</p>
+<ol>
+<li><strong>RTX Spark</strong>：一顆晶片加上 128GB 統一記憶體，放得下多大的模型</li>
+<li><strong>裝環境、挑模型</strong>：請 Claude 協助安裝環境，搭配 Hermes Agent 實戰</li>
+<li><strong>實測</strong>：讓本機 AI 看圖片、讀單據、看影片，再關掉 Wi-Fi 整理合約</li>
+<li><strong>MuseTree</strong>：用筆電內建的 AI 生成工具生圖、改圖、做影片</li>
+<li><strong>交給 AI 指揮</strong>：讓本機模型透過 Skill 操作 MuseTree，畫出每一章的示意圖</li>
+<li><strong>放整夜跑</strong>：把大量工作交代清楚，早上再驗收</li>
+</ol>
+<p>每一段用到的提示詞和實測數據，都整理在文章裡；測試用的照片、單據、影片和合約也都可以直接下載，想自己跟著做一遍也沒問題。</p>
+<blockquote>
+<p>想先看實際操作的畫面，可以觀看 YT 喔 👉</p>
+</blockquote>
+<div class="yt" data-yt="pOGkF_QGzfY" data-title="一顆超級晶片，能跑動 1770 億參數的大模型？RTX Spark 筆電實測｜ASUS ProArt P16（128 GB）">
+  <a class="yt-link" href="https://www.youtube.com/watch?v=pOGkF_QGzfY" target="_blank" rel="noopener" aria-label="播放影片：一顆超級晶片，能跑動 1770 億參數的大模型？RTX Spark 筆電實測｜ASUS ProArt P16（128 GB）">
+    <img src="https://i.ytimg.com/vi/pOGkF_QGzfY/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+    <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6L19 12z"/></svg></span>
+    <span class="yt-title">一顆超級晶片，能跑動 1770 億參數的大模型？RTX Spark 筆電實測｜ASUS ProArt P16（128 GB）</span>
+  </a>
+</div>
+
+<hr>
+<h2 class="h-nomark" id="-一台只有-177-公斤的-ai-行動工作站">① 一台只有 1.77 公斤的 AI 行動工作站<a class="h-anchor" href="#-%e4%b8%80%e5%8f%b0%e5%8f%aa%e6%9c%89-177-%e5%85%ac%e6%96%a4%e7%9a%84-ai-%e8%a1%8c%e5%8b%95%e5%b7%a5%e4%bd%9c%e7%ab%99" aria-label="這個段落的連結"></a></h2>
+<p>ProArt P16 是 <strong>16 吋</strong>筆電，重量 <strong>1.77 公斤</strong>起，最薄的地方只有 <strong>12.9 毫米</strong>。有曜夜黑與皓月銀兩色可選；如果想要小一點的尺寸，也有 14 吋的 ProArt P14。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/p16-colors_hu_9b124cfde9f114f4.jpg" width="1440" height="666" alt="有曜夜黑、皓月銀兩個顏色，另外還有 14 吋的 ProArt P14" loading="lazy" decoding="async"></p>
+<blockquote>
+<p>過去想到「跑大模型」，腦中浮現的不是機房，就是桌子底下那台主機。現在同樣的算力可以直接收進背包，去客戶公司、進教室上課都能帶著走。</p>
+</blockquote>
+<p>我覺得很棒的設計：</p>
+<ul>
+<li><strong>螢幕</strong>：16 吋 4K ASUS Lumina Pro OLED（3840×2400），色域 100% DCI-P3、1,600 nits HDR 峰值亮度、更新率 120Hz，還<strong>支援觸控</strong></li>
+<li><strong>連接埠</strong>：三個 USB4 Type-C、一個 USB Type-A、HDMI 2.1，加上 SD Express 讀卡機；拍片的記憶卡直接插就能讀，<strong>不用再多帶轉接器</strong></li>
+<li><strong>電池</strong>：99.9Wh，剛好是<strong>可以帶上飛機</strong>的容量上限</li>
+<li><strong>耐用度</strong>：通過 MIL-STD-810H 軍規測試；對一台每天要帶出門的工作機來說，<strong>用起來安心</strong>很多</li>
+</ul>
+<hr>
+<h2 class="h-nomark" id="-rtx-spark-是什麼一顆晶片把大模型放進筆電">② RTX Spark 是什麼？一顆晶片，把大模型放進筆電<a class="h-anchor" href="#-rtx-spark-%e6%98%af%e4%bb%80%e9%ba%bc%e4%b8%80%e9%a1%86%e6%99%b6%e7%89%87%e6%8a%8a%e5%a4%a7%e6%a8%a1%e5%9e%8b%e6%94%be%e9%80%b2%e7%ad%86%e9%9b%bb" aria-label="這個段落的連結"></a></h2>
+<p>一般的高效能筆電，CPU 和獨立顯示卡是兩個分開的零件；ProArt P16 搭載的 NVIDIA RTX Spark，則是把它們整合成一顆晶片：</p>
+<ul class="stats">
+<li><strong>20</strong> CPU 核心，負責一般運算</li>
+<li><strong>6,144</strong> CUDA 核心，GPU 負責 AI 與繪圖</li>
+<li><strong>1 PFLOPS</strong> FP4 AI 算力</li>
+<li><strong>128 GB</strong> 統一記憶體，CPU、GPU 共用</li>
+</ul>
+<p>核心可以想成一起工作的人手，人手越多，同一時間能算的東西就越多；PFLOPS 則是算力單位，1 PFLOPS 就是<strong>每秒可以做一千兆次運算</strong>，數字越大，AI 算得越快。實際跑起來有多快，後面有我的實測數據。</p>
+<h3 id="-在-wsl2-裡一樣抓得到這顆-gpu">在 WSL2 裡，一樣抓得到這顆 GPU<a class="h-anchor" href="#-%e5%9c%a8-wsl2-%e8%a3%a1%e4%b8%80%e6%a8%a3%e6%8a%93%e5%be%97%e5%88%b0%e9%80%99%e9%a1%86-gpu" aria-label="這個段落的連結"></a></h3>
+<p>多數開源 AI 工具與框架都是為 Linux 打造的；這台筆電<code>完整相容 CUDA 生態系</code>，直接在 WSL2 環境下就能調度 RTX Spark 算力。</p>
+<p>想自己確認的話，在 PowerShell 輸入這兩行就可以：</p>
+<pre tabindex="0"><code>wsl -l -v
+wsl -e sh -c &#34;nvidia-smi&#34;
+</code></pre><p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/wsl-nvidia-smi_hu_42aa919066ccc5e.jpg" width="1147" height="681" alt="在 WSL2 裡執行 nvidia-smi，一樣抓得到 NVIDIA RTX Spark" loading="lazy" decoding="async"></p>
+<blockquote>
+<p>這樣就不用另外準備一台 Linux 主機，從開發到日常使用，一台筆電就能搞定。</p>
+</blockquote>
+<h3 id="-最高-128gb-統一記憶體">最高 128GB 統一記憶體<a class="h-anchor" href="#-%e6%9c%80%e9%ab%98-128gb-%e7%b5%b1%e4%b8%80%e8%a8%98%e6%86%b6%e9%ab%94" aria-label="這個段落的連結"></a></h3>
+<p>由於 CPU 和 GPU 整合在同一顆晶片上，兩者可以<strong>共用最高 128GB 的統一記憶體</strong>。</p>
+<p>模型越聰明，體積也越大；但一般筆電的獨立顯示卡，記憶體通常只有 8 到 16GB，稍微大一點的模型就裝不下，在這台筆電上卻放得下。</p>
+<p>官方標示最高可載入 1,200 億參數的模型，但我實際測試時，最大甚至載入過一顆 1,770 億參數、檔案高達 87GB 的模型。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/model-177b_hu_e8120af944b9419a.jpg" width="1144" height="680" alt="我實際載入過最大的模型：1,770 億參數的 Qwen3.8 Flash Next" loading="lazy" decoding="async"></p>
+<blockquote class="note"><p>128GB 並不是全部都能給 GPU 用。我實測下來，GPU 最多大約能用到 110GB，其餘要留給 Windows 維持基本運作，所以挑模型時可以先用 110GB 當上限。</p>
+</blockquote>
+<h3 id="-記憶體-16gb32gb128gb-差在哪裡">記憶體 16GB、32GB、128GB 差在哪裡？<a class="h-anchor" href="#-%e8%a8%98%e6%86%b6%e9%ab%94-16gb32gb128gb-%e5%b7%ae%e5%9c%a8%e5%93%aa%e8%a3%a1" aria-label="這個段落的連結"></a></h3>
+<p>那記憶體小一點的電腦就不能跑嗎？其實還是可以，只是能做的事不一樣：</p>
+<table class="stack">
+  <thead>
+      <tr>
+          <th>記憶體</th>
+          <th>跑得動的模型</th>
+          <th>適合做的事</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>16GB</td>
+          <td>輕量模型</td>
+          <td>改寫、翻譯、摘要這類簡單文案</td>
+      </tr>
+      <tr>
+          <td>32GB</td>
+          <td>270 億參數（27B）這個等級</td>
+          <td>私人文件問答，勉強撐得住</td>
+      </tr>
+      <tr>
+          <td>128GB</td>
+          <td>1770 億的大模型 + 影音模型也放得下</td>
+          <td>文字、生圖、生成影片的模型同時待命</td>
+      </tr>
+  </tbody>
+</table>
+<p>到 128GB 會產生質變，差別在三個地方：</p>
+<ol>
+<li><strong>放得下更大的模型</strong>：像是 87GB 的那一顆</li>
+<li><strong>一次讀得更多</strong>：AI 一次能讀進來的內容可以開到最大</li>
+<li><strong>同時放得下多種模型</strong>：文字、生圖、生影片這三種模型可以同時放進來</li>
+</ol>
+<hr>
+<h2 class="h-nomark" id="-不知道怎麼做就先問-claude">③ 不知道怎麼做，就先問 Claude<a class="h-anchor" href="#-%e4%b8%8d%e7%9f%a5%e9%81%93%e6%80%8e%e9%ba%bc%e5%81%9a%e5%b0%b1%e5%85%88%e5%95%8f-claude" aria-label="這個段落的連結"></a></h2>
+<p>本機的 AI 模型怎麼選、怎麼裝、怎麼測，其實一開始我也不清楚，這也是我第一次使用 RTX Spark 筆電。</p>
+<p>不過我的第一步不是自己慢慢查資料，而是請雲端 AI 幫忙。我用的是桌面版 Claude Code，可以把它想成會直接在你電腦上動手的 AI Agent。</p>
+<h3 id="-請-claude-code-檢查環境列出清單安裝與測試">請 Claude Code 檢查環境、列出清單、安裝與測試<a class="h-anchor" href="#-%e8%ab%8b-claude-code-%e6%aa%a2%e6%9f%a5%e7%92%b0%e5%a2%83%e5%88%97%e5%87%ba%e6%b8%85%e5%96%ae%e5%ae%89%e8%a3%9d%e8%88%87%e6%b8%ac%e8%a9%a6" aria-label="這個段落的連結"></a></h3>
+<p>我分成三步請它幫忙，前兩步都先講好「先不要安裝任何東西」：</p>
+<ol class="howto">
+<li>
+<p><strong>檢查環境</strong>：先請它看看這台筆電的硬體，再用白話告訴我，拿來跑本機 AI 模型是什麼等級</p>
+<pre tabindex="0"><code>請檢查這台電腦的硬體：CPU、記憶體、顯示卡、硬碟剩餘空間。
+記憶體請查實體總共有多少；如果是 CPU 和顯示卡共用，請講清楚總量、兩邊各分到多少，以及顯示卡最多能再向系統借多少。
+用白話告訴我，這樣的規格拿來跑本機 AI 模型是什麼等級。
+先不要安裝任何東西。
+</code></pre><p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/claude-code-check_hu_47d99ddeaea23e83.jpg" width="1211" height="634" alt="先請 Claude Code 檢查這台筆電的環境" loading="lazy" decoding="async"></p>
+</li>
+<li>
+<p><strong>列出清單</strong>：把自己的需求交給它，請它先列出工具組合，以及各自負責的任務</p>
+<pre tabindex="0"><code>請依照剛剛的硬體規格給我建議：
+本機模型怎麼搭配：最近有哪些適合這台、檔案多大、要注意哪些設定
+另外操作介面我打算使用 Hermes
+用白話說明，最後整理成一張安裝清單給我確認。先不要安裝任何東西。
+</code></pre><p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/claude-code-plan_hu_9308de3bc539ec9f.jpg" width="1199" height="682" alt="請它列出工具組合和各自負責的任務" loading="lazy" decoding="async"></p>
+</li>
+<li>
+<p><strong>安裝與測試</strong>：確認之後，缺什麼就請它幫我裝，裝完再實際測試一輪</p>
+<pre tabindex="0"><code>清單裡還沒裝的請幫我裝，每一樣安裝前先給我看指令，等我同意再執行。
+已經裝好的不要動，不要刪任何檔案，也不要改設定。
+都裝好之後請實際測試一輪：讓 Hermes 用安裝好的本機模型回一句話。
+</code></pre><p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/claude-code-install_hu_dfe89204fbd372b1.jpg" width="1211" height="677" alt="確認之後，缺什麼就請它幫我裝" loading="lazy" decoding="async"></p>
+</li>
+</ol>
+<p><strong>過去安裝與驗證環境往往是最痛苦的過程，但現在交給 AI 就能直接幫我們做完。</strong></p>
+<blockquote>
+<p>AI 每次給的建議不一定相同（像畫面上這一次，它建議用 Ollama 來執行模型），以它依照你的電腦列出的清單為準。</p>
+</blockquote>
+<p>這次主要會用到三個部分：</p>
+<ul>
+<li><strong><a href="https://hermes-agent.nousresearch.com/">Hermes Agent</a></strong>：Nous Research 開發的開源 AI Agent，在 Microsoft Store 就能直接安裝</li>
+<li><strong>本機語言模型</strong>：Hermes 需要一顆語言模型當大腦。在設定裡，模型旁邊有標示「識圖」的，代表它看得懂圖片；這次要讓它看圖片、看影片，所以得挑有這個標示的模型。我主要使用的是 NVIDIA 的 Nemotron</li>
+<li><strong>asus-musetree 這個 Skill</strong>：讓 Hermes 知道怎麼操作 ASUS 的生成工具，第 ⑥ 章會用到</li>
+</ul>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/hermes-store_hu_493910a46b852eb1.jpg" width="1147" height="681" alt="Hermes Agent 是 Nous Research 開發的開源專案" loading="lazy" decoding="async"></p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/hermes-models-vision_hu_54772763f70b9d59.jpg" width="1145" height="679" alt="模型旁邊標「識圖」的，才看得懂圖片" loading="lazy" decoding="async"></p>
+<h3 id="-資料不離開筆電但授權還是要留意">資料不離開筆電，但授權還是要留意<a class="h-anchor" href="#-%e8%b3%87%e6%96%99%e4%b8%8d%e9%9b%a2%e9%96%8b%e7%ad%86%e9%9b%bb%e4%bd%86%e6%8e%88%e6%ac%8a%e9%82%84%e6%98%af%e8%a6%81%e7%95%99%e6%84%8f" aria-label="這個段落的連結"></a></h3>
+<p>地端 AI 最大的好處，就是你的<strong>資料從頭到尾都沒有離開這台筆電</strong>。</p>
+<p>不過也提醒一下大家：就算 AI 是在本機運轉，<strong>一樣要留意檔案與資料的存取授權，因為它確實能直接操作你電腦裡的檔案和程式</strong>。</p>
+<h3 id="-挑模型速度看的不是模型有多大">挑模型：速度看的不是模型有多大<a class="h-anchor" href="#-%e6%8c%91%e6%a8%a1%e5%9e%8b%e9%80%9f%e5%ba%a6%e7%9c%8b%e7%9a%84%e4%b8%8d%e6%98%af%e6%a8%a1%e5%9e%8b%e6%9c%89%e5%a4%9a%e5%a4%a7" aria-label="這個段落的連結"></a></h3>
+<p>我在這台筆電上實測了四顆語言模型，用同一個題目讓它們輪流跑。</p>
+<p>下面的速度單位是每秒輸出幾個 token，每秒 10 個左右差不多是我們閱讀的速度，60 個以上體感就接近雲端：</p>
+<figure class="bars">
+<table>
+<thead><tr><th>模型</th><th>總參數量</th><th class="bars-col">每秒輸出的 token 數</th></tr></thead>
+<tbody>
+<tr><td>Qwen3.6 35B-A3B</td><td>350 億</td><td class="bars-cell"><i class="bars-line" style="--p:0.1408" data-label="閱讀速度（10）" aria-hidden="true"></i><i class="bars-line" style="--p:0.8451" data-label="接近雲端（60）" aria-hidden="true"></i><span class="bars-bar" style="--v:1.0000" aria-hidden="true"></span><span class="bars-val" style="--v:1.0000"><b>71</b></span></td></tr>
+<tr><td>Nemotron 3.5 Bolt 74B-A9B</td><td>740 億</td><td class="bars-cell"><i class="bars-line" style="--p:0.1408" data-label="閱讀速度（10）" aria-hidden="true"></i><i class="bars-line" style="--p:0.8451" data-label="接近雲端（60）" aria-hidden="true"></i><span class="bars-bar" style="--v:0.5634" aria-hidden="true"></span><span class="bars-val" style="--v:0.5634"><b>40</b></span></td></tr>
+<tr><td>Qwen3.8 Flash Next</td><td>1,770 億</td><td class="bars-cell"><i class="bars-line" style="--p:0.1408" data-label="閱讀速度（10）" aria-hidden="true"></i><i class="bars-line" style="--p:0.8451" data-label="接近雲端（60）" aria-hidden="true"></i><span class="bars-bar" style="--v:0.3944" aria-hidden="true"></span><span class="bars-val" style="--v:0.3944"><b>28</b></span></td></tr>
+<tr><td>Qwen3.8 27B</td><td>270 億</td><td class="bars-cell"><i class="bars-line" style="--p:0.1408" data-label="閱讀速度（10）" aria-hidden="true"></i><i class="bars-line" style="--p:0.8451" data-label="接近雲端（60）" aria-hidden="true"></i><span class="bars-bar" style="--v:0.2113" aria-hidden="true"></span><span class="bars-val" style="--v:0.2113"><b>15</b></span></td></tr>
+</tbody>
+</table>
+</figure>
+<p>看這張表你可能會覺得有點反直覺，因為<strong>參數量最小的那顆（27B）速度反而最慢，比它大上好幾倍的 74B、甚至 1,770 億參數模型都跑得比它快。</strong></p>
+<p>關鍵就在名稱後面的「A9B」。</p>
+<p>以 Nemotron 的 74B-A9B 為例，74B 指的是總參數量（740 億）；A9B 則代表它每輸出一個字，實際只會動用其中大約 90 億個參數。<strong>總參數越多，模型通常越聰明，也越佔記憶體。</strong></p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/nemotron-full-name_hu_f389cad1afdccf48.jpg" width="1147" height="679" alt="對話框右下角看得到模型的全名：74B 是它全部的參數" loading="lazy" decoding="async"></p>
+<p>可以把它想成模型裡有很多組專家，每次只請其中幾組出來回答；就像公司開會，真正需要開口的其實就那幾個人。</p>
+<p>速度最快的 35B-A3B，每個字實際只動用 30 億參數；而最慢的 27B 沒有這樣分組，代表每輸出一個字，270 億參數全部都得算過一遍。</p>
+<blockquote class="pullquote"><p><strong>速度看的不是模型有多大，而是每個字要動用多少參數。</strong></p>
+</blockquote>
+<h3 id="-越大的模型不一定比較準">越大的模型，不一定比較準<a class="h-anchor" href="#-%e8%b6%8a%e5%a4%a7%e7%9a%84%e6%a8%a1%e5%9e%8b%e4%b8%8d%e4%b8%80%e5%ae%9a%e6%af%94%e8%bc%83%e6%ba%96" aria-label="這個段落的連結"></a></h3>
+<p>準確率也一樣，模型越大不一定越準。我自己整理出三個原因：</p>
+<ol>
+<li><strong>每顆模型的專長不一樣</strong>：有的擅長寫程式，有的擅長看圖，有的擅長照著步驟把事情做完</li>
+<li><strong>模型為了放進記憶體都被壓縮過</strong>：就像把照片存成比較小的檔案，雖然省空間，但細節難免會少一些</li>
+<li><strong>每顆模型能處理的上下文長度不同</strong>：比如 Nvidia Nemotron 3.5 能處理 256K，而近期推出的 Qwen4 已經能處理 1024K(<a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">參考 huggingface</a>)</li>
+</ol>
+<p>所以挑模型很像在挑同事：不是學歷最高的就最適合，要看你交給他的是什麼工作。</p>
+<blockquote class="key"><p><strong>挑模型的三個重點</strong></p>
+<ul>
+<li>速度看的是每個字實際動用多少參數（名稱裡的 A3B、A9B），不是總參數量</li>
+<li>越大不一定越準，要看它的專長，以及一次交給它多少內容</li>
+<li>先用體積小、速度快的模型把流程跑通，品質不夠再往上換</li>
+</ul>
+</blockquote>
+<hr>
+<h2 class="h-nomark" id="-本機-ai-實測看圖片讀單據看影片再斷網讀合約">④ 本機 AI 實測：看圖片、讀單據、看影片，再斷網讀合約<a class="h-anchor" href="#-%e6%9c%ac%e6%a9%9f-ai-%e5%af%a6%e6%b8%ac%e7%9c%8b%e5%9c%96%e7%89%87%e8%ae%80%e5%96%ae%e6%93%9a%e7%9c%8b%e5%bd%b1%e7%89%87%e5%86%8d%e6%96%b7%e7%b6%b2%e8%ae%80%e5%90%88%e7%b4%84" aria-label="這個段落的連結"></a></h2>
+<p>環境裝好、模型也選好之後，我先測試它是不是真的「看得懂」。下面是我實測結果，每一項的提示詞和參考範例在後面會提供：</p>
+<table class="stack">
+  <thead>
+      <tr>
+          <th>測試</th>
+          <th>結果</th>
+          <th>學到的事</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>兩張水果照片</strong></td>
+          <td>分開擺的全對；疊進碗裡的 5 顆蘋果只數到 4 顆</td>
+          <td>要算數量，東西分開擺</td>
+      </tr>
+      <tr>
+          <td><strong>四種單據</strong></td>
+          <td>日期、金額、品項全對；計程車收據的統一編號放錯欄位</td>
+          <td>字讀對，不代表欄位放對</td>
+      </tr>
+      <tr>
+          <td><strong>24 張單據轉 CSV</strong></td>
+          <td>168 個欄位全部正確，金額加總一致</td>
+          <td>規則講得越明確，結果越穩定</td>
+      </tr>
+      <tr>
+          <td><strong>三段短</strong>片</td>
+          <td>自己用 ffmpeg 截圖判讀，三段的場景都說對了</td>
+          <td>適合整理場景和重點</td>
+      </tr>
+      <tr>
+          <td><strong>斷網整理合約</strong></td>
+          <td>沒有網路，一樣挑出五條不利條款</td>
+          <td>資料不出門，不用去識別化</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="-看圖片">看圖片<a class="h-anchor" href="#-%e7%9c%8b%e5%9c%96%e7%89%87" aria-label="這個段落的連結"></a></h3>
+<p>我準備了兩張水果照片，問它同一個問題：「畫面裡有什麼、各有幾個。」</p>
+<a class="dl" href="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/downloads/fruit-photos.zip" download="水果照片.zip"><span class="dl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7.2 10.6 12 15.4l4.8-4.8"/><path d="M5 19.5h14"/></svg></span><span class="dl-body"><span class="dl-title">下載測試素材：兩張水果照片</span><span class="dl-meta">ZIP · 273 KB</span></span></a>
+<pre tabindex="0"><code>請用繁體中文回答：這張圖片裡有什麼？把看到的東西和數量一項一項列出來。
+</code></pre><p>第一張的水果一顆顆分開擺放，蘋果 3 顆、香蕉 3 根、橘子 2 顆、葡萄 1 串，它四項全對。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/vision-fruit-1_hu_b18aebe42a424175.jpg" width="1147" height="681" alt="第一張水果分開擺，四種水果的數量全部答對" loading="lazy" decoding="async"></p>
+<p>第二張把水果疊進碗裡，香蕉、橘子、葡萄都答對了，但蘋果實際有 5 顆，它只數到 4 顆；被壓在後面的那一顆沒有算進去，它也不會主動提醒「可能有被擋住的」。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/vision-fruit-2_hu_439f60f004d768c3.jpg" width="1147" height="681" alt="第二張把水果疊進碗裡，5 顆蘋果只數到 4 顆" loading="lazy" decoding="async"></p>
+<p>這個小測試讓我們看出兩件事：</p>
+<ol>
+<li>要算數量的照片，把東西分開擺放，準確率會更高</li>
+<li>AI 的答案還是有可能出錯，不能無條件相信</li>
+</ol>
+<h3 id="-看文字">看文字<a class="h-anchor" href="#-%e7%9c%8b%e6%96%87%e5%ad%97" aria-label="這個段落的連結"></a></h3>
+<p>我準備了<strong>電子發票、收銀機發票、手寫收據、計程車收據</strong>各一張（都是虛構單據），請它讀出日期、號碼、賣方、統一編號、品項和總金額。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/receipts-four-types_hu_7e5ab5d74d82b11c.jpg" width="1304" height="606" alt="四種常見的單據：電子發票、收銀機發票、手寫收據、計程車收據" loading="lazy" decoding="async"></p>
+<a class="dl" href="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/downloads/receipts-4.zip" download="四種單據.zip"><span class="dl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7.2 10.6 12 15.4l4.8-4.8"/><path d="M5 19.5h14"/></svg></span><span class="dl-body"><span class="dl-title">下載測試素材：四種單據</span><span class="dl-meta">ZIP · 585 KB</span></span></a>
+<pre tabindex="0"><code>把上面的日期、號碼、賣方名稱、賣方統一編號、每一個品項（品名、數量、金額）和總金額讀出來。看不清楚的欄位寫「看不清楚」，不要猜。
+</code></pre><p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/receipts-prompt_hu_75206dff11739006.jpg" width="1147" height="681" alt="附上四張單據，並提醒它看不清楚就寫「看不清楚」" loading="lazy" decoding="async"></p>
+<p>從結果來說，四張單據的日期、金額和品項都讀對了，連手寫收據上的國字大寫金額也辨識得出來。但計程車收據那一張，它把統一編號當成了號碼。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/receipts-result_hu_73b600d7ebd998ca.jpg" width="1226" height="682" alt="計程車收據的統一編號，被它當成了號碼：字讀對了，欄位放錯了" loading="lazy" decoding="async"></p>
+<blockquote>
+<p>字讀對了，不代表欄位放對了。</p>
+</blockquote>
+<p>剛剛是一張一張問，但一間公司<strong>一個月可能有上千張發票和收據要打進表格</strong>；這種工作不難，卻非常花時間，而且上面全都是公司的交易資料。</p>
+<p>所以我準備了 24 張單據，請它逐張判讀，最後整理成一份 CSV。</p>
+<a class="dl" href="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/downloads/receipts-24.zip" download="24張單據.zip"><span class="dl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7.2 10.6 12 15.4l4.8-4.8"/><path d="M5 19.5h14"/></svg></span><span class="dl-body"><span class="dl-title">下載測試素材：24 張單據（附標準答案）</span><span class="dl-meta">ZIP · 3.6 MB</span></span></a>
+<p>這次我不讓它自由發揮，直接把要填的八個欄位規定清楚：</p>
+<pre tabindex="0"><code>&lt;放單據照片的資料夾路徑&gt;
+這個資料夾裡有收據和發票的照片。
+請一張一張讀，每一張只填這 8 個欄位：日期（西元年-月-日）、號碼、賣方名稱、賣方統一編號、買方統一編號（沒有就留空）、品項有幾項、總金額、來源照片
+看不清楚的欄位留空，不要猜，但逗號要留著，每一列都剛好八欄。
+全部讀完之後存成一份 CSV(UTF-8 with BOM)，第一列是欄位名稱，並告訴我金額加總。
+</code></pre><p>稍等一段時間就跑完了，168 個欄位全部正確，金額加總也一模一樣；剛剛放錯位置的統一編號，這次 24 張都填進了對的欄位。</p>
+<p>所以<strong>把規則交代得越明確，執行的穩定性就會越高</strong>。</p>
+<blockquote class="note"><p>24 張全對，不代表 2,400 張也會全對，人工驗證還是不能少：AI 接手的是繁瑣的重複工作，最後把關的責任還是在我們身上。</p>
+</blockquote>
+<h3 id="-看影片">看影片<a class="h-anchor" href="#-%e7%9c%8b%e5%bd%b1%e7%89%87" aria-label="這個段落的連結"></a></h3>
+<p>語言模型沒辦法直接看影片檔，做法是每隔一小段時間截一張圖，再把截圖交給它判讀。</p>
+<p>我準備了三段短片：<strong>客廳裡的貓、下雨的街道，還有廚房裡炒菜的廚師</strong>。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/video-three-clips_hu_20774ec32685b9c1.jpg" width="1318" height="605" alt="三段測試短片：客廳的貓、下雨的街道、炒菜的廚師" loading="lazy" decoding="async"></p>
+<a class="dl" href="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/downloads/videos.zip" download="三段短片.zip"><span class="dl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7.2 10.6 12 15.4l4.8-4.8"/><path d="M5 19.5h14"/></svg></span><span class="dl-body"><span class="dl-title">下載測試素材：三段短片</span><span class="dl-meta">ZIP · 11.5 MB</span></span></a>
+<p>第一段我直接把影片丟進對話框，請它自己想辦法看：</p>
+<pre tabindex="0"><code>請你自己想辦法看這支影片，然後用繁體中文、兩三句話告訴我影片裡發生了什麼事，並說明你是怎麼看的。
+</code></pre><p>它自己呼叫 ffmpeg 這個工具截了幾張畫面，一張張看完後，再推論出影片的內容。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/video-ffmpeg-frames_hu_6add03197d3c810a.jpg" width="1147" height="681" alt="它自己用 ffmpeg 截了 5 張畫面，一張張看完再推理" loading="lazy" decoding="async"></p>
+<p>它的回答是：「一隻橘色的虎斑貓坐在地板上，先是抬頭張望，接著低頭嗅聞地板，最後躺下打滾。」</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/video-cat-answer_hu_5edda0ac28892bff.jpg" width="1148" height="681" alt="它辨識出一隻橘色的虎斑貓，還說明自己是怎麼看的" loading="lazy" decoding="async"></p>
+<p>確認這套做法可行後，我再把另外兩段影片交給它：</p>
+<pre tabindex="0"><code>再分別分析這兩支影片，請用兩三句話說明影片的場景，以及畫面裡發生了什麼事。
+</code></pre><p>因為 AI 已經知道處理方式，這次很快就完成任務：「一段辨識出雨夜的路口、霓虹招牌和撐傘過馬路的人群；另一段則是廚師在爐前翻炒青菜，連後方的同事也看到了。」</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/video-rain-wok-answer_hu_c5e00f0a5551bb32.jpg" width="1148" height="681" alt="另外兩段影片的場景它都寫出來了，連廚房後面的另一位人員也看到了" loading="lazy" decoding="async"></p>
+<h3 id="-關掉-wi-fi讓它整理一份合約">關掉 Wi-Fi，讓它整理一份合約<a class="h-anchor" href="#-%e9%97%9c%e6%8e%89-wi-fi%e8%ae%93%e5%ae%83%e6%95%b4%e7%90%86%e4%b8%80%e4%bb%bd%e5%90%88%e7%b4%84" aria-label="這個段落的連結"></a></h3>
+<p>最後回到開場的核心問題：「資料是不是真的完全鎖在這台電腦裡？」</p>
+<p>我點開右下角的網路圖示，把 Wi-Fi 關掉。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/offline-wifi-off_hu_e952344f4bc9a92b.jpg" width="1090" height="681" alt="點右下角的網路圖示，把 Wi-Fi 關掉" loading="lazy" decoding="async"></p>
+<p>接著把一份網站外包合約的 Word 檔交給它（虛構範例），請它<strong>整理重點，並標出對接案方不利的條款</strong>。</p>
+<a class="dl" href="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/downloads/website-contract.docx" download="網站建置委外合約.docx"><span class="dl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7.2 10.6 12 15.4l4.8-4.8"/><path d="M5 19.5h14"/></svg></span><span class="dl-body"><span class="dl-title">下載測試素材：網站外包合約</span><span class="dl-meta">DOCX · 13 KB</span></span></a>
+<pre tabindex="0"><code>這是一份網站外包合約，我是乙方（接案方）。請讀完整份合約，用繁體中文幫我：
+① 用三點整理這份合約的重點
+② 標出對乙方比較不利的條款，寫出條號和原因
+</code></pre><p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/offline-contract-prompt_hu_9c6d0aee7974de6e.jpg" width="1090" height="681" alt="附上合約的 Word 檔，請它整理重點、標出不利的條款" loading="lazy" decoding="async"></p>
+<p>稍等一會兒，在完全沒有網路的情況下，它一樣把整份合約讀完，重點也整理好了。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/offline-no-network_hu_96c4164c8c853304.jpg" width="1090" height="680" alt="右下角顯示沒有網路，它一樣把整份合約讀完" loading="lazy" decoding="async"></p>
+<p>不利的條款，它挑出了五條：</p>
+<ul>
+<li><strong>設計修改</strong>：甲方可以隨時要求修改，乙方不能拒絕，而且不另外計費</li>
+<li><strong>著作權</strong>：全部歸甲方所有，連作品集都不能放</li>
+<li><strong>尾款</strong>：30% 的尾款，要等驗收合格後 90 天內才付清</li>
+<li><strong>交付期限</strong>：逾期一天扣總價的 5%，它還順手算了一下，逾期 10 天就扣掉一半</li>
+<li><strong>管轄法院</strong>：指定的法院不在接案方所在的縣市</li>
+</ul>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/offline-contract-result_hu_c781493888d79e3a.jpg" width="1090" height="681" alt="不利的條款它挑出了五條，連逾期 10 天會扣掉一半都算出來了" loading="lazy" decoding="async"></p>
+<p>這些容易踩雷的細節，它都幫我們挑出來了，而且整個過程都不需要網路；就算出差在飛機上，或是在客戶現場連不上網路，一樣能照常處理。</p>
+<blockquote class="pullquote"><p><strong>資料從頭到尾沒有離開筆電，自然也就不用去識別化。</strong></p>
+</blockquote>
+<hr>
+<h2 class="h-nomark" id="-musetree生圖改圖做成影片都在本機">⑤ MuseTree：生圖、改圖、做成影片，都在本機<a class="h-anchor" href="#-musetree%e7%94%9f%e5%9c%96%e6%94%b9%e5%9c%96%e5%81%9a%e6%88%90%e5%bd%b1%e7%89%87%e9%83%bd%e5%9c%a8%e6%9c%ac%e6%a9%9f" aria-label="這個段落的連結"></a></h2>
+<p>簡報要配圖、提案要示意圖，如果用雲端服務生成，不但要上傳素材，還要一直扣點數。</p>
+<p>而這台筆電內建了一款 AI 生成工具，叫做 MuseTree。它用 FLUX 生成圖片，再用 Wan 把圖片做成影片，這兩個模型都直接放在這台筆電裡。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/musetree-tabs_hu_79387e069df81765.jpg" width="1273" height="557" alt="MuseTree 上面的四個分頁，剛好對應創作的四個階段" loading="lazy" decoding="async"></p>
+<h3 id="-靈感地圖用來發想">靈感地圖：用來發想<a class="h-anchor" href="#-%e9%9d%88%e6%84%9f%e5%9c%b0%e5%9c%96%e7%94%a8%e4%be%86%e7%99%bc%e6%83%b3" aria-label="這個段落的連結"></a></h3>
+<p>做法很簡單：從最單純的主體開始，一次只加一樣元素。</p>
+<ol class="howto">
+<li>
+<p><strong>生出第一張圖</strong>：在輸入框貼上下方提示詞，讓 MuseTree 生成一顆白色馬克杯的圖片球。</p>
+<pre tabindex="0"><code>a plain white ceramic coffee mug on a light grey background, product photo, soft studio light
+</code></pre></li>
+<li>
+<p><strong>一次加一樣東西</strong>：點一下馬克杯的圖片球，右側會出現一個「＋」；按下去展開輸入框，貼上一句話後，再按輸入框右邊的按鈕送出</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/musetree-map-add_hu_1e40f6515d664651.jpg" width="1400" height="788" alt="點圖片球右邊的「＋」，貼上一句話：加上深綠色的山形標誌" loading="lazy" decoding="async"></p>
+<p>不到半分鐘，地圖上會多一顆記錄提示詞的球，再延伸出印了山形標誌的同一個杯子。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/musetree-map-logo_hu_1c56cd45942cb175.jpg" width="1400" height="788" alt="地圖上長出一顆新的圖片球：同一個杯子，多了山形標誌" loading="lazy" decoding="async"></p>
+</li>
+<li>
+<p><strong>重複同樣的動作</strong>：點最新長出來的那顆圖片球 → 按「＋」→ 貼下一句。從剛剛的標誌開始，我依序加上木桌和咖啡豆、杯墊和包裝盒、咖啡店背景，最後補上早晨的陽光，五句提示詞整理如下（一次只貼一句）：</p>
+<pre tabindex="0"><code>add a small simple mountain logo printed on the mug in dark green
+place the mug on a wooden table with a few roasted coffee beans scattered beside it
+add a matching round cork coaster under the mug and a small kraft paper gift box next to it
+change the background to a cozy coffee shop counter, softly blurred
+add warm morning sunlight from the left and gentle steam rising from the mug
+</code></pre></li>
+</ol>
+<p>每一步都<strong>只多了我指定的元素</strong>，杯子和標誌從頭到尾都是同一個。隨著步驟往後長，地圖會越來越往右延伸。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/musetree-map-tree_hu_b69f4bae4633ebb2.jpg" width="1400" height="658" alt="每貼一句，地圖就往右長出一顆新的圖片球" loading="lazy" decoding="async"></p>
+<h3 id="-靈感畫布把手繪草稿變成圖">靈感畫布：把手繪草稿變成圖<a class="h-anchor" href="#-%e9%9d%88%e6%84%9f%e7%95%ab%e5%b8%83%e6%8a%8a%e6%89%8b%e7%b9%aa%e8%8d%89%e7%a8%bf%e8%ae%8a%e6%88%90%e5%9c%96" aria-label="這個段落的連結"></a></h3>
+<p>我先畫了一盞蘑菇造型的小夜燈草稿。</p>
+<a class="dl" href="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/downloads/sketch-lamp.png" download="小夜燈草稿.png"><span class="dl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7.2 10.6 12 15.4l4.8-4.8"/><path d="M5 19.5h14"/></svg></span><span class="dl-body"><span class="dl-title">下載測試素材：小夜燈草稿</span><span class="dl-meta">PNG · 33 KB</span></span></a>
+<p>步驟如下：</p>
+<ol class="howto">
+<li>
+<p>點選上方的「靈感畫布」，用左側工具列最下方的「匯入圖片」把草稿放進來（想直接畫也可以），再按上方工具列的打勾確認</p>
+</li>
+<li>
+<p>在右下角的「草稿描述」貼上提示詞，按「生成」</p>
+<pre tabindex="0"><code>a mushroom-shaped bedside night lamp, cute toy style, red cap with white dots, soft silicone material, product photography on a pastel background
+</code></pre><p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/musetree-canvas-sketch_hu_f5846b74de9aa29d.jpg" width="1400" height="832" alt="靈感畫布：草稿放上畫布，右下角的「草稿描述」貼上描述，再按「生成」" loading="lazy" decoding="async"></p>
+</li>
+</ol>
+<p>成品就會出現在「作品集」裡，輪廓完全照著草稿走。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/musetree-canvas-result_hu_d545ba157a1c4ea0.jpg" width="1200" height="956" alt="玩具風的成品：紅色的傘蓋、白色的圓點，輪廓跟左上角的草稿一樣" loading="lazy" decoding="async"></p>
+<blockquote class="tip"><p>它會非常忠實地畫出草稿上的每一筆，連我隨手畫的幾條「發光」線條都出現在成品上，所以草稿上只畫你要保留的東西就好。</p>
+</blockquote>
+<p>如果想換一種風格，有兩種做法。</p>
+<p><strong>第一種是挑內建風格</strong>：在右上角的「設計風格」挑一個，像我選了 Dreamscape 再生成一次，同一盞燈立刻換成夢幻場景</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/musetree-canvas-dreamscape_hu_61297e37debed0b1.jpg" width="1200" height="956" alt="同一張草稿、同一段描述，「設計風格」選 Dreamscape 再生成一次" loading="lazy" decoding="async"></p>
+<p><strong>第二種是直接改寫描述</strong>：除了上面的玩具風，我另外還試了北歐極簡、復古黃銅兩種</p>
+<pre tabindex="0"><code>a mushroom-shaped bedside night lamp, Scandinavian minimalist design, matte white ceramic, warm yellow light glowing through the cap, product photography on a light wooden nightstand
+a mushroom-shaped bedside night lamp, vintage brass stem and amber glass cap, industrial retro style, product photography on a dark walnut table
+</code></pre><p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/musetree-canvas-three-styles_hu_3d1d68025564cafa.jpg" width="1400" height="460" alt="同一張草稿換三段描述：玩具風、北歐極簡、復古黃銅" loading="lazy" decoding="async"></p>
+<h3 id="-靈感工坊只改指定的地方">靈感工坊：只改指定的地方<a class="h-anchor" href="#-%e9%9d%88%e6%84%9f%e5%b7%a5%e5%9d%8a%e5%8f%aa%e6%94%b9%e6%8c%87%e5%ae%9a%e7%9a%84%e5%9c%b0%e6%96%b9" aria-label="這個段落的連結"></a></h3>
+<p>我匯入一張工作桌的圖片，請它在右下角的地板加上一隻貓。</p>
+<a class="dl" href="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/downloads/desk.jpg" download="工作桌.jpg"><span class="dl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7.2 10.6 12 15.4l4.8-4.8"/><path d="M5 19.5h14"/></svg></span><span class="dl-body"><span class="dl-title">下載測試素材：工作桌圖片</span><span class="dl-meta">JPG · 93 KB</span></span></a>
+<p>步驟如下：</p>
+<ol class="howto">
+<li>
+<p>點選上方的「靈感工坊」，按輸入框左下角的「匯入圖片」→ 在跳出的「內容庫」選「從裝置匯入」，挑出要修改的圖片</p>
+</li>
+<li>
+<p>貼上下方提示詞，按「生成」</p>
+<pre tabindex="0"><code>add a grey tabby cat sitting on the wooden floor at the bottom right corner of the picture, keep the desk, the laptop, the lamp, the shelf and everything else exactly the same
+</code></pre></li>
+</ol>
+<p>不到半分鐘就完成了：桌子、筆電、檯燈、書架全都維持原樣，只有右下角地板上多了一隻貓。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/musetree-craft-result_hu_38da69bc5b0223bd.jpg" width="1400" height="832" alt="靈感工坊：右下角的地板上多了一隻貓，桌子、筆電、檯燈和書架都沒有動" loading="lazy" decoding="async"></p>
+<p>接著還能在同一張圖上繼續微調，像我第二次請它加一個貓窩、讓貓躺進去睡覺，其他地方一樣沒動：</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/musetree-craft-cat-bed_hu_c86146ec891c76d1.jpg" width="1400" height="390" alt="第一次加上一隻貓（左），第二次放一個貓窩、讓貓躺進去睡覺（右）" loading="lazy" decoding="async"></p>
+<!-- TODO 待補：「放一個貓窩」這一次沒有介面操作的錄影，筆記裡也沒有留這一句提示詞；上面的對照圖是測試時的成品（data/musetree-demo/out/craft-cat-1.jpg、craft-cat-2.jpg）。要補的話請提供這一句提示詞，或重跑一次截圖 -->
+<blockquote class="key"><p><strong>實測下來的小技巧</strong></p>
+<ol>
+<li>位置講得越具體，改得越準，例如「右下角的地板上」</li>
+<li>除了講清楚要加什麼，也要明確交代「哪些東西不要動」</li>
+</ol>
+</blockquote>
+<h3 id="-靈感片段讓圖片動起來">靈感片段：讓圖片動起來<a class="h-anchor" href="#-%e9%9d%88%e6%84%9f%e7%89%87%e6%ae%b5%e8%ae%93%e5%9c%96%e7%89%87%e5%8b%95%e8%b5%b7%e4%be%86" aria-label="這個段落的連結"></a></h3>
+<p>我匯入一張白馬的圖片，設定一個動作搭配一種運鏡：由左往右奔跑，鏡頭在旁邊跟拍。</p>
+<a class="dl" href="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/downloads/horse.jpg" download="白馬.jpg"><span class="dl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7.2 10.6 12 15.4l4.8-4.8"/><path d="M5 19.5h14"/></svg></span><span class="dl-body"><span class="dl-title">下載測試素材：白馬圖片</span><span class="dl-meta">JPG · 166 KB</span></span></a>
+<p>步驟如下：</p>
+<ol class="howto">
+<li>
+<p>點選上方的「靈感片段」，按輸入框左下角的「匯入圖片」，挑選起始圖片</p>
+</li>
+<li>
+<p>跳出裁切畫面時，請自行調整成合適大小</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/musetree-clip-crop_hu_77f810e9acb579b7.jpg" width="1400" height="788" alt="匯入的時候會先裁切：把框拉到圖片邊緣，再按「匯入圖片」" loading="lazy" decoding="async"></p>
+</li>
+<li>
+<p>貼上下方提示詞，確認尺寸為「16:9」，按「生成」</p>
+<pre tabindex="0"><code>The white horse gallops across the field from left to right, mane and tail streaming, grass and dust kicked up, the camera tracks alongside quickly
+</code></pre><p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/musetree-clip-prompt_hu_42f8a84a6f90f371.jpg" width="1400" height="788" alt="一個動作、一種運鏡：由左往右奔跑，鏡頭在旁邊跟拍" loading="lazy" decoding="async"></p>
+</li>
+</ol>
+<p>不到一分鐘就完成了一段 5 秒的影片，按下左下角播放鍵，馬真的跑起來了。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/musetree-clip-result_hu_e60a17893b8eeef0.jpg" width="1400" height="832" alt="靈感片段：5 秒的影片完成，下面是它的時間軸" loading="lazy" decoding="async"></p>
+<blockquote class="tip"><p>讓動作更有張力的關鍵，不在於把動作寫得多誇張，而是起始圖本身要選「動到一半」的畫面，像這匹原本就正在奔跑的馬。</p>
+</blockquote>
+<p><strong>如果對結果不滿意就再生一次，不用擔心點數用完。</strong></p>
+<p>不過一張一張自己手動操作，重複的步驟還是很多，所以接下來我要讓 AI 自己動手。</p>
+<hr>
+<h2 class="h-nomark" id="-hermes--musetree一段對話從生圖做到影片">⑥ Hermes × MuseTree：一段對話，從生圖做到影片<a class="h-anchor" href="#-hermes--musetree%e4%b8%80%e6%ae%b5%e5%b0%8d%e8%a9%b1%e5%be%9e%e7%94%9f%e5%9c%96%e5%81%9a%e5%88%b0%e5%bd%b1%e7%89%87" aria-label="這個段落的連結"></a></h2>
+<p>這是實測過程我覺得很棒的用法，<strong>不是我去操作 MuseTree，而是請 Hermes 裡的本機模型當指揮</strong>。</p>
+<p>我只要在 Hermes 對話框裡把需求講清楚，從寫描述、生圖到把圖做成影片，全由本機模型接手。</p>
+<h3 id="-開始之前先決定用哪一顆模型來指揮">開始之前：先決定用哪一顆模型來指揮<a class="h-anchor" href="#-%e9%96%8b%e5%a7%8b%e4%b9%8b%e5%89%8d%e5%85%88%e6%b1%ba%e5%ae%9a%e7%94%a8%e5%93%aa%e4%b8%80%e9%a1%86%e6%a8%a1%e5%9e%8b%e4%be%86%e6%8c%87%e6%8f%ae" aria-label="這個段落的連結"></a></h3>
+<p>本機的 AI 工作流，往往不是單靠一個模型就能做完：</p>
+<ul>
+<li><strong>寫文字、看圖片</strong>：語言模型</li>
+<li><strong>生圖、轉影片</strong>：MuseTree</li>
+<li><strong>語音轉文字</strong>：又是另一套工具</li>
+</ul>
+<p>因為它們得同時待在這台筆電裡，事前就要先規劃好記憶體分配。</p>
+<p>儘管這台筆電裝得下 87GB 的模型，但如果要它同時指揮 MuseTree 做影片，空間就會有點吃緊(之前跑到一半時我打開工作管理員，GPU 記憶體已經用到 95／111 GB)。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/memory-87gb-task-manager_hu_bb4ab6a6cfabbd8b.jpg" width="1147" height="678" alt="用 87GB 的模型指揮 MuseTree 做影片，GPU 記憶體 95／111 GB，快到上限" loading="lazy" decoding="async"></p>
+<p>所以我改用 Nemotron，它同樣看得懂圖片，佔用的空間卻小得多。</p>
+<blockquote class="pullquote"><p><strong>重點不是挑最大的，而是讓每個 AI 都放得下、隨時能接手。</strong></p>
+</blockquote>
+<h3 id="-讓它讀懂-musetreeasus-musetree-這個-skill">讓它讀懂 MuseTree：asus-musetree 這個 Skill<a class="h-anchor" href="#-%e8%ae%93%e5%ae%83%e8%ae%80%e6%87%82-musetreeasus-musetree-%e9%80%99%e5%80%8b-skill" aria-label="這個段落的連結"></a></h3>
+<p>模型選好之後，還要讓它知道怎麼操作 MuseTree，這就要靠一個叫 <strong>asus-musetree</strong> 的 Skill。</p>
+<p>Skill 就像工具附帶的使用說明書；有了這份說明書，本機模型就能照著步驟，像個老手一樣操作軟體。</p>
+<p>所以分工是這樣的：</p>
+<ul>
+<li><strong>Hermes Agent ＋ 本機語言模型</strong> 負責寫提示詞，並對 MuseTree 下指令</li>
+<li><strong>asus-musetree Skill</strong> 教它怎麼選介面、開專案、存結果</li>
+<li><strong>MuseTree</strong> 用 FLUX 生成圖片，再用 Wan 把圖片做成影片</li>
+</ul>
+<p>這三樣都在這台筆電上執行，<strong>圖檔和影片不用上傳到雲端，也沒有點數用完的問題</strong>。</p>
+<p>接下來，我就用這套組合來做一個每支影片都用得到的東西：「<strong>章節卡。</strong>」</p>
+<h3 id="-我要做的東西每一章開頭的章節卡">我要做的東西：每一章開頭的章節卡<a class="h-anchor" href="#-%e6%88%91%e8%a6%81%e5%81%9a%e7%9a%84%e6%9d%b1%e8%a5%bf%e6%af%8f%e4%b8%80%e7%ab%a0%e9%96%8b%e9%a0%ad%e7%9a%84%e7%ab%a0%e7%af%80%e5%8d%a1" aria-label="這個段落的連結"></a></h3>
+<p>章節卡就是每個章節開頭出現在畫面上的過場圖。我把它拆成兩個部分：</p>
+<ol>
+<li>外框是固定的，章節編號、名稱、底色的位置都不會變，這部分我先用網頁做成版型，深淺色可以自由切換，方便套用到不同風格的影片</li>
+<li>而每次會改變的，只有右邊那張示意圖</li>
+</ol>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/chapter-card-template_hu_31122aeefd8c6ac3.jpg" width="1210" height="681" alt="章節卡的版型：白色標籤是固定的部分，黃色標籤是每一章要換的示意圖" loading="lazy" decoding="async"></p>
+<blockquote>
+<p>固定的交給版型，會變的交給 AI，這樣成品才會穩定。</p>
+</blockquote>
+<p>我把流程拆成三個步驟：</p>
+<ol class="cols">
+<li><strong>用文字規劃畫面</strong> 先討論每一章要畫什麼，方向不對就在這裡調，改一次不用一分鐘</li>
+<li><strong>每一章生成三張候選</strong> 七個章節、共 21 張，我實測大約七、八分鐘</li>
+<li><strong>挑一張套進版型</strong> 外框固定不動，只換右邊那張示意圖</li>
+</ol>
+<p><strong>會這樣設計，是因為越後面的步驟越花時間</strong>，每一步先確認符合需求再往下走，才不會浪費時間重做。</p>
+<h3 id="-step-1先用文字規劃畫面">STEP 1：先用文字規劃畫面<a class="h-anchor" href="#-step-1%e5%85%88%e7%94%a8%e6%96%87%e5%ad%97%e8%a6%8f%e5%8a%83%e7%95%ab%e9%9d%a2" aria-label="這個段落的連結"></a></h3>
+<p>先開一個新對話，把影片各章節想傳達的意思貼上去，請它幫每一章設計畫面。</p>
+<pre tabindex="0"><code>我正在準備一集節目，主題是「128GB 的筆電，到底能做到哪些事」。
+請幫每一個章節設計一張示意圖。先用文字描述就好，先不要生圖。
+
+七個章節，和每一章想傳達的意思：
+開場｜過去把機密資料交給雲端 AI 之前，要先一筆一筆做去識別化，很花時間
+一｜128GB 的記憶體，放得下原本只能在雲端跑的大模型
+二｜不會裝就先問雲端的 AI，它在旁邊帶，動手的是自己這台筆電
+三｜想畫什麼，在自己的筆電上就畫得出來
+四｜重複的操作交出去，讓本機的 AI 自己做完
+五｜晚上把工作交代清楚，人去睡覺，早上回來驗收
+結語｜整套 AI 工作流都在這一台筆電裡，闔上就能帶著走
+
+每一張的主角都是同一個角色：一個方頭、藍綠色的小機器人，有兩顆發亮的黃色圓眼睛和兩根短天線。
+每一章用一到兩句話描述畫面：主角在哪裡、正在做什麼、光線怎麼樣。
+畫面要一眼就看得懂，不要出現文字和商標。風格是 16:9 的 3D 卡通。
+</code></pre><p>稍等一會兒，各章節的畫面描述就出來了。如果有不滿意的地方，可以直接請它調整。像第一版大部分的場景都是「坐在桌子前面看螢幕」，這樣<strong>生出來的圖片相似度會太高</strong>。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/chapter-card-step1-draft_hu_e55f845a8f6d85fb.jpg" width="1147" height="681" alt="第一版的描述：第二到第四章都是「機器人坐在筆記本電腦前」，生出來的圖會很像" loading="lazy" decoding="async"></p>
+<p>所以我請它每一章只留一個獨立場景和一個動作：</p>
+<pre tabindex="0"><code>方向對，但大部分都是「坐在桌子前面看螢幕」，放在一起會分不出來。
+請重寫：每一章只有一個場景、一個動作，而且每一章都不一樣，用比喻來表達。我先給方向：
+
+開場｜深夜的辦公桌，小機器人被兩大疊文件包圍，拿著黑色麥克筆一行一行塗掉資料
+一｜明亮的大倉庫，小機器人推著推車，車上是一顆發光的大方塊，兩旁是很高的空貨架
+二｜工作室的工作台，小機器人拿螺絲起子鎖一台小機器，旁邊飄著一朵會發光的小雲在指導
+三｜草地上的大樹下，小機器人在畫架前畫畫，樹枝上掛著幾幅畫好的畫
+四｜小機器人坐在沙發上喝茶，旁邊一條輸送帶上，幾隻機械手臂自己把畫框一個一個組好
+五｜清晨的房間，小機器人伸著懶腰從床上起來，書桌上的檔案已經整齊疊好，窗外是日出
+結語｜清晨的頂樓，小機器人背著背包、抱著一台闔上的筆電往前走，背景是日出的城市
+
+一樣每一章用一到兩句話，主角維持同一個小機器人，先不要生圖。
+</code></pre><p>調整完後，每一章都換成不同的場景，像第一章就改成小機器人在大倉庫裡，推著一顆發光的大方塊。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/chapter-card-step1-result_hu_988116969ee21ce8.jpg" width="1400" height="752" alt="重寫後的七章描述：每一章一個場景、一個動作，第一章改成在大倉庫裡推著發光的大方塊" loading="lazy" decoding="async"></p>
+<blockquote>
+<p>因為這個步驟只有純文字，改一次不用一分鐘，方向不對就在這裡先調好，成本最低。</p>
+</blockquote>
+<h3 id="-step-2生成圖片每一章三張候選">STEP 2：生成圖片，每一章三張候選<a class="h-anchor" href="#-step-2%e7%94%9f%e6%88%90%e5%9c%96%e7%89%87%e6%af%8f%e4%b8%80%e7%ab%a0%e4%b8%89%e5%bc%b5%e5%80%99%e9%81%b8" aria-label="這個段落的連結"></a></h3>
+<p>接著在同一個對話貼上第三段提示詞。裡面寫到的 <code>/asus-musetree</code>，在名稱前面加斜線，就是指定 AI 呼叫這個 Skill 的寫法。</p>
+<pre tabindex="0"><code>這一版可以。現在用 /asus-musetree 幫每一個章節各生成 3 張候選圖，讓我自己挑。
+
+照章節的順序，一個章節做一次，每次 3 張、16:9。
+每一次的描述請直接用英文寫，不要用中文。
+都用下面這一句開頭，一個字都不要改，後面再接這一章的場景和動作，最後加上 3D cartoon style：
+a small boxy teal-blue robot with a square head, two round glowing yellow eyes and two short antennae with round tips,
+直接開始生成，做完七個章節，不用另外列執行計畫，也不用等我確認
+完成後分章節列出圖片給我看，並製作一個簡易網頁讓我能夠分章節挑選，然後最後能複製每個章節要的成果
+</code></pre><p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/chapter-card-step2-prompt_hu_f25890e58703260b.jpg" width="1147" height="681" alt="第三段提示詞：用 /asus-musetree 指定 AI 使用這個 Skill" loading="lazy" decoding="async"></p>
+<p>送出之後，它會自己讀說明書，一章一章對 MuseTree 下指令，為每一章生成三張候選圖。</p>
+<blockquote class="tip"><p>主角的描述我直接請它用英文寫，並讓每張圖都用同一句話開頭，這樣生出來的角色一致性會高很多。</p>
+</blockquote>
+<p>稍等一段時間，七個章節、共 21 張候選圖就生成完畢了。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/chapter-card-step2-gallery_hu_55439f7d078196e8.jpg" width="1317" height="584" alt="21 張候選圖，每一張都是同一個藍綠色的小機器人" loading="lazy" decoding="async"></p>
+<h3 id="-step-3挑一張套進版型">STEP 3：挑一張，套進版型<a class="h-anchor" href="#-step-3%e6%8c%91%e4%b8%80%e5%bc%b5%e5%a5%97%e9%80%b2%e7%89%88%e5%9e%8b" aria-label="這個段落的連結"></a></h3>
+<p>接著我從每個章節各挑出一張最滿意的圖片：</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/chapter-card-done_hu_417f1b7c812688c7.jpg" width="1309" height="655" alt="每一章各挑一張：從開場到結語，七張入選" loading="lazy" decoding="async"></p>
+<p>再請它套進我準備好的版型。版型也可以直接下載，解壓縮之後，把資料夾的路徑貼進下面的提示詞：</p>
+<a class="dl" href="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/downloads/chapter-card-template.zip" download="章節卡版型.zip"><span class="dl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7.2 10.6 12 15.4l4.8-4.8"/><path d="M5 19.5h14"/></svg></span><span class="dl-body"><span class="dl-title">下載章節卡版型（card.html、card.css、README.md）</span><span class="dl-meta">ZIP · 7 KB</span></span></a>
+<pre tabindex="0"><code>把我選擇的圖片套用版型
+版型在 &lt;解壓縮後的版型資料夾路徑&gt;，先讀裡面的 README.md，照它的說明做，不要改 card.html 和 card.css。
+（後面接每一章的編號、名稱和一句話的說明）
+</code></pre><p>整支影片的章節卡就這樣完成了。</p>
+<h3 id="-再往下一步把圖做成影片">再往下一步：把圖做成影片<a class="h-anchor" href="#-%e5%86%8d%e5%be%80%e4%b8%8b%e4%b8%80%e6%ad%a5%e6%8a%8a%e5%9c%96%e5%81%9a%e6%88%90%e5%bd%b1%e7%89%87" aria-label="這個段落的連結"></a></h3>
+<p>生完圖片之後，其實還可以再多走一步。在同一個對話裡，我直接請它把第一章倉庫那張圖，做成一段 5 秒的影片：</p>
+<pre tabindex="0"><code>/asus-musetree 請把[第一章]圖做成一段 5 秒的影片，動作的描述直接用英文：The teal robot pushes the glowing cube forward across the warehouse floor, the camera tracks alongside.
+</code></pre><p>稍等一下，影片就出現在對話裡，小機器人推著推車前進的動畫順利完成。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/chapter-card-clip_hu_62f2eef98a173a61.jpg" width="1147" height="676" alt="小機器人推著推車的動畫完成了" loading="lazy" decoding="async"></p>
+<blockquote class="pullquote"><p><strong>我負責把需求講清楚和挑圖，Hermes 負責指揮，MuseTree 負責生成。</strong></p>
+</blockquote>
+<p>讀說明書、下指令、存檔全是它自己完成的，我不用一直盯著螢幕。所以我的習慣是<strong>把工作交代清楚，接著把注意力放到其他需要人腦判斷的事</strong>；忙完回來的時候，圖片都已經生好等我挑了。</p>
+<hr>
+<h2 class="h-nomark" id="-交代完就離開放整夜跑早上再驗收">⑦ 交代完就離開：放整夜跑，早上再驗收<a class="h-anchor" href="#-%e4%ba%a4%e4%bb%a3%e5%ae%8c%e5%b0%b1%e9%9b%a2%e9%96%8b%e6%94%be%e6%95%b4%e5%a4%9c%e8%b7%91%e6%97%a9%e4%b8%8a%e5%86%8d%e9%a9%97%e6%94%b6" aria-label="這個段落的連結"></a></h2>
+<h3 id="-剪片把-ai-剪輯工作流搬回本機">剪片：把 AI 剪輯工作流搬回本機<a class="h-anchor" href="#-%e5%89%aa%e7%89%87%e6%8a%8a-ai-%e5%89%aa%e8%bc%af%e5%b7%a5%e4%bd%9c%e6%b5%81%e6%90%ac%e5%9b%9e%e6%9c%ac%e6%a9%9f" aria-label="這個段落的連結"></a></h3>
+<p>這邊再跟大家分享一個實戰應用。因為剪片一直是我的痛點，所以我設計了一套 <a href="https://deanlin.net/blog/202611/minimax-code-ai-video-editing/">AI 自動剪輯工作流</a>，可以幫忙剪掉 NG、上字幕、加動畫到最後輸出影片。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/auto-edit-workflow_hu_a5174a6dfc468691.jpg" width="1132" height="670" alt="我設計的 AI 自動剪輯工作流：放好素材，用白話文剪影片" loading="lazy" decoding="async"></p>
+<p>它原本是交給雲端 AI 操作，現在把 Hermes 切換成本機模型之後，一樣能跑完這套 AI 剪輯工作流。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/auto-edit-cut-list_hu_cd3feb5162a97f0f.jpg" width="1147" height="681" alt="Hermes 切換成本機模型（Qwen4 35B A3B），一樣跑得動這套剪輯工作流" loading="lazy" decoding="async"></p>
+<p><strong>不管長影片還是短影音都能應付</strong>；把任務交代出去後，我就能放心睡覺或出門辦事，時間安排更有彈性。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/auto-edit-editor_hu_cd18c5dff6e81c87.jpg" width="1147" height="681" alt="本機模型剪好的影片：剪掉 NG、上字幕、加動畫，最後輸出成片" loading="lazy" decoding="async"></p>
+<p>不過 AI 剪完之後，我還是會自己從頭看過一遍，畢竟品質還是得由我們負責。</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/auto-edit-review_hu_7bf3878cd09d7aa9.jpg" width="1148" height="682" alt="AI 剪完之後，我還是會自己從頭看過一遍" loading="lazy" decoding="async"></p>
+<h3 id="-除了剪片我會交給它的四種工作">除了剪片，我會交給它的四種工作<a class="h-anchor" href="#-%e9%99%a4%e4%ba%86%e5%89%aa%e7%89%87%e6%88%91%e6%9c%83%e4%ba%a4%e7%b5%a6%e5%ae%83%e7%9a%84%e5%9b%9b%e7%a8%ae%e5%b7%a5%e4%bd%9c" aria-label="這個段落的連結"></a></h3>
+<ul>
+<li>整理合約和報價單的重點、標出風險</li>
+<li>讀取發票和收據的資訊，轉存成 CSV 檔案</li>
+<li>將會議和訪談的錄音轉成逐字稿</li>
+<li>把未公開的影片素材分類，並模糊敏感資訊</li>
+</ul>
+<p>這些任務都有一個共同點：<strong>不方便上傳到雲端，而且量很大</strong>。</p>
+<p>所以我使用本機模型的節奏，跟雲端 AI 不太一樣。我通常會設定定時任務，或把大批工作一次交代清楚，放整夜讓它跑，隔天早上醒來再驗收。</p>
+<blockquote>
+<p>它加班，我睡覺。</p>
+</blockquote>
+<h3 id="-放整夜之前先做四件事">放整夜之前，先做四件事<a class="h-anchor" href="#-%e6%94%be%e6%95%b4%e5%a4%9c%e4%b9%8b%e5%89%8d%e5%85%88%e5%81%9a%e5%9b%9b%e4%bb%b6%e4%ba%8b" aria-label="這個段落的連結"></a></h3>
+<ol class="howto">
+<li>
+<p>插上電源，將 Windows 的電源模式設為「最佳效能」</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/overnight-power-mode_hu_cfc500ba5c302d.jpg" width="1147" height="681" alt="插上電源，把 Windows 的電源模式設為「最佳效能」" loading="lazy" decoding="async"></p>
+</li>
+<li>
+<p>關掉自動睡眠，把睡眠時間改成「永不」</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/overnight-sleep-never_hu_d8954dc5a21ae0ba.jpg" width="1147" height="682" alt="把睡眠改成「永不」" loading="lazy" decoding="async"></p>
+</li>
+<li>
+<p>關掉螢幕保護程式</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/overnight-screensaver_hu_d893f5a63824d169.jpg" width="1147" height="682" alt="螢幕保護程式選「無」" loading="lazy" decoding="async"></p>
+</li>
+<li>
+<p>按 Fn＋F 切換到「性能模式」</p>
+<p><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/overnight-fn-f_hu_140380aafd80de4a.jpg" width="1147" height="682" alt="按 Fn＋F 切換到「性能模式」" loading="lazy" decoding="async"></p>
+</li>
+</ol>
+<h3 id="-驗收出包了扛的還是自己">驗收：出包了，扛的還是自己<a class="h-anchor" href="#-%e9%a9%97%e6%94%b6%e5%87%ba%e5%8c%85%e4%ba%86%e6%89%9b%e7%9a%84%e9%82%84%e6%98%af%e8%87%aa%e5%b7%b1" aria-label="這個段落的連結"></a></h3>
+<p>最後，也是最重要的一件事：把工作交給 AI，不代表可以完全不用看。</p>
+<p>儘管前面示範的 24 張單據全對，<strong>但當張數更多、準備投入正式使用時，建議一定要搭配檢查機制</strong>，不能只靠運氣，畢竟 AI 出錯的時候，不會主動告訴你。</p>
+<p>所以我在設計流程時，都會加入三個做法：</p>
+<ol>
+<li><strong>把大任務拆分成小任務</strong>：這樣不但能提高 AI 判斷的品質，還可以減少上下文的消耗</li>
+<li><strong>將重複的任務設計成技能（Skill）</strong>：因為每次開新對話 AI 都不會記得之前的脈絡，必須寫下明確規則，告訴它任務執行的 SOP</li>
+<li><strong>用程式設計檢查機制</strong>：比如讀取單據寫入表格之後，哪些欄位不得留空、統一編號是不是剛好 8 碼，這類固定規則透過程式抓錯最穩定</li>
+</ol>
+<p>這樣一來，我要檢查的範圍就從「全部」，縮減成「有問題的那幾張」。畢竟真的出包了，AI 是沒辦法幫我們背黑鍋的。</p>
+<blockquote class="pullquote"><p><strong>把 AI 放進正式工作流，靠的不只是模型夠聰明，還要有一套可靠的流程。</strong></p>
+</blockquote>
+<hr>
+<h2 id="結語誰需要這台筆電">結語：誰需要這台筆電？<a class="h-anchor" href="#%e7%b5%90%e8%aa%9e%e8%aa%b0%e9%9c%80%e8%a6%81%e9%80%99%e5%8f%b0%e7%ad%86%e9%9b%bb" aria-label="這個段落的連結"></a></h2>
+<p>回到一開始的問題：「RTX Spark 筆電，到底能做到哪些事？」這趟實測下來：</p>
+<ol>
+<li>請 Claude 帶我把 Hermes 和本機模型裝好</li>
+<li>讓本機 AI 看圖片、讀單據、辨識影片，在完全斷網的情況下整理完一份合約</li>
+<li>用內建的 MuseTree，在本機完成生圖、改圖和做影片</li>
+<li>讓本機模型自己指揮 MuseTree，畫出我這支影片每一章的示意圖</li>
+<li>流程驗證可行之後，把大量工作放整夜跑，早上醒來再驗收</li>
+</ol>
+<p>這些，全都是在這一台筆電上完成的。</p>
+<p>不過還是要提醒一下大家：雲端和本機 AI 各有擅長的領域。</p>
+<ul>
+<li><strong>交給雲端</strong> 需要最聰明的模型、處理高度複雜的任務</li>
+<li><strong>留在自己的電腦</strong> 私密、量大、適合放著慢慢跑的工作</li>
+</ul>
+<blockquote>
+<p>兩者的關係不是取代，而是分工。</p>
+</blockquote>
+<p>另外，並不是每個人都需要這個等級的筆電。如果你平常只是用網頁版 AI 聊聊天、查資料，一般的筆電就很夠用了；而這台最適合三種人：</p>
+<ol>
+<li>需要處理不能外流的資料（合約、財報、客戶名單、不適合公開的內容）</li>
+<li>想在本機大量生成圖片和影片</li>
+<li>想把整套 AI 工作流搬回自己的電腦，而且需要能帶著走</li>
+</ol>
+<p><strong>AI 是好幫手，但它並非萬能。把模型搬回本機，解決的是資料外流的風險；而內容對不對，最終還是要由人來把關。</strong></p>
+<p>最後跟大家分享一個優惠資訊，ProArt P16 目前有購買登錄活動：</p>
+<ul>
+<li><strong>ASUS ProArt P16</strong>：https://tw.asus.click/b4xgak</li>
+<li><strong>購買登錄活動（到 2027/6/30）</strong>：https://tw.asus.click/540pyf</li>
+</ul>
+<p>好的，今天的分享就到這邊。如果這篇文章有給你啟發與幫助，歡迎分享給需要的朋友，也可以訂閱我的 <a href="https://www.youtube.com/@dlcorner">YouTube 頻道</a>，未來我會分享更多 AI 工具的應用技巧與注意事項。</p>
+<figure class="figure"><img src="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/images/book_hu_af1f82715401a278.jpg" width="1400" height="914" alt="林鼎淵著作《工程師下班有約：企業內訓講師帶你認清職涯真相！》" loading="lazy" decoding="async">
+  <figcaption><a href="https://www.tenlong.com.tw/products/9786264142083">https://www.tenlong.com.tw/products/9786264142083</a></figcaption>
+</figure>
+
+]]></content:encoded>
+    </item>
   </channel>
 </rss>
