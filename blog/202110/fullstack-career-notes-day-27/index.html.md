@@ -270,7 +270,7 @@ Demo 過程發生的意外，對台下的觀眾而言是一種必然，因為他
 
 ### 參考資源
 
-1. [專案 Demo 前的準備、細節、技巧(筆者部落格)](https://medium.com/dean-lin/d202f73d485d)
+1. [專案 Demo 前的準備、細節、技巧(筆者部落格)](https://deanlin.net/blog/202012/project-demo-preparation-tips/)
 
 > 在許多人的幫助下，本系列文章已成功出版，除了添加新的篇章，更完善了每個案例的應對進退；如果對現在的職涯感到迷茫，也許這本書能帶給你不一樣的觀點～
 > **天瓏書局：** [https://www.tenlong.com.tw/products/9786263334571](https://www.tenlong.com.tw/products/9786263334571)

@@ -210,7 +210,7 @@ watch 與 computed 都在觀察「值」的變動：
 
 ### 參考資源：
 
-1. [5 分鐘帶你搞懂 Vue、Vuex、Vuetify、Nuxt.js 之間的關係(筆者部落格)](https://medium.com/dean-lin/875a9c69d3fd)
+1. [5 分鐘帶你搞懂 Vue、Vuex、Vuetify、Nuxt.js 之間的關係(筆者部落格)](https://deanlin.net/blog/202104/vue-vuex-vuetify-nuxt-explained/)
 2. [Vuex 是什麼? 怎麼用?](https://medium.com/itsems-frontend/vue-vuex1-state-mutations-364163b3acac)
 3. [前端框架的功能與優點](https://tw.alphacamp.co/blog/why-use-front-end-Framework)
 

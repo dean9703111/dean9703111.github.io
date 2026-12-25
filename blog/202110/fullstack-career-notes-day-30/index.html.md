@@ -184,7 +184,7 @@
 
 ### 參考資源
 
-1. [薪水談判-Salary Negotiation(筆者部落格)](https://medium.com/dean-lin/fc3abd5fce88)
+1. [薪水談判-Salary Negotiation(筆者部落格)](https://deanlin.net/blog/202011/salary-negotiation/)
 2. [Salary Negotiation: 7 Tips On How To Negotiate A Higher Salary](https://www.youtube.com/watch?v=_PtKv7IXrBI)
 
 > 在許多人的幫助下，本系列文章已成功出版，除了添加新的篇章，更完善了每個案例的應對進退；如果對現在的職涯感到迷茫，也許這本書能帶給你不一樣的觀點～

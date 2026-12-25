@@ -108,7 +108,7 @@ Redis 主要保存的都是熱點資訊，在儲存資料有限的狀態下（�
 - **Redis**
 本篇文章使用 Redis 的 Hash、List type 來儲存資訊。
 
-> 如果完全沒有相關基礎，建議先參考[這篇文章](https://medium.com/dean-lin/8d0b45062f9)來安裝 Redis 以及它的 GUI 工具。
+> 如果完全沒有相關基礎，建議先參考[這篇文章](https://deanlin.net/blog/202108/install-redis-on-macos/)來安裝 Redis 以及它的 GUI 工具。
 
 - **Lua 腳本**
 為了避免超賣，這裡採用 Lua 腳本；在 Redis Server 執行 EVAL 指令時，在結果回傳前只會執行當下 Lua 腳本的邏輯，其他 Client 端的命令須等待直到 EVAL 執行完為止。
@@ -238,8 +238,8 @@ return 0
 
 ### 參考資源
 
-1. [手把手帶你在 MacOS 安裝 Redis ＆Another Redis Desktop Manager(筆者部落格)](https://medium.com/dean-lin/8d0b45062f9)
-2. [用 Node.js + Redis 解決高併發秒殺問題(筆者部落格)](https://medium.com/dean-lin/e814fe26a0f2)
+1. [手把手帶你在 MacOS 安裝 Redis ＆Another Redis Desktop Manager(筆者部落格)](https://deanlin.net/blog/202108/install-redis-on-macos/)
+2. [用 Node.js + Redis 解決高併發秒殺問題(筆者部落格)](https://deanlin.net/blog/202108/nodejs-redis-flash-sale-concurrency/)
 3. [redis 之 sorted sets 類型及操作](https://www.huaweicloud.com/articles/6785018d60d6272a49565cb148d661af.html)
 4. 使用 redis 的有序集合實現排行榜功能
 

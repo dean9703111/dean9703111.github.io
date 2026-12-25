@@ -202,7 +202,7 @@ errors: [
 
 為了減少設計變更，在開始前會先請 UI/UX 設計好 `Wireframe`（[Figma](https://www.figma.com/)），並向使用者說明流程取得共識，直到雙方確認都沒問題後再進入開發階段；為了讓網頁風格一致，前端在設計時會遵循 `Material Design`。
 
-為了提升開發效率，會先思考哪個 `Framework` 較適合這個專案；在依照設計提供的 Protype 完成設計後，會先用[Responsively](https://medium.com/dean-lin/de5f9efe9f4c)這款工具，確認網頁在不同解析度的裝置上是否會跑版。
+為了提升開發效率，會先思考哪個 `Framework` 較適合這個專案；在依照設計提供的 Protype 完成設計後，會先用[Responsively](https://deanlin.net/blog/202103/responsively-rwd-testing-tool/)這款工具，確認網頁在不同解析度的裝置上是否會跑版。
 
 完成前期開發後，會思考如何優化效能，像是用 lazy loading 提升頁面載入速度、減少頁面 Request 數量及 Response 時間，透過這些設計讓使用者有更好的體驗。
 
@@ -210,7 +210,7 @@ errors: [
 
 ### 參考資源
 
-1. [拒當前端黑鍋俠！用「jsonschema」來驗證後端回傳的 json 資料結構(筆者部落格)](https://medium.com/dean-lin/a0940809a394#08eb)
+1. [拒當前端黑鍋俠！用「jsonschema」來驗證後端回傳的 json 資料結構(筆者部落格)](https://deanlin.net/blog/202104/validate-json-with-jsonschema/)
 2. [ajv-validator/ajv](https://github.com/ajv-validator/ajv)
 3. [驗證資料的好幫手 - JSON Schema Validator](https://github.com/Hsueh-Jen/blog/issues/2)
 4. [前端工程師面試問題集](https://h5bp.org/Front-end-Developer-Interview-Questions/translations/chinese-traditional/)

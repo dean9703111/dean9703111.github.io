@@ -221,7 +221,7 @@ SELECT num,version FROM `your_DB`.`happy_items` where id = 1;
 
 ### 參考資源
 
-1. [理解資料庫『悲觀鎖』和『樂觀鎖』的觀念(筆者部落格)](https://medium.com/dean-lin/2cabb858726d#55e3)
+1. [理解資料庫『悲觀鎖』和『樂觀鎖』的觀念(筆者部落格)](https://deanlin.net/blog/202103/pessimistic-vs-optimistic-locking/)
 
 > 在許多人的幫助下，本系列文章已成功出版，除了添加新的篇章，更完善了每個案例的應對進退；如果對現在的職涯感到迷茫，也許這本書能帶給你不一樣的觀點～
 > **天瓏書局：** [https://www.tenlong.com.tw/products/9786263334571](https://www.tenlong.com.tw/products/9786263334571)

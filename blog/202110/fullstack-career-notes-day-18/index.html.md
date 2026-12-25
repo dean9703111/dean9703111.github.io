@@ -162,10 +162,10 @@ Slave 會同步 Master 的資料，這樣除了分散 Server 壓力外，資料�
 
 ### 參考資源
 
-1. [MySQL Master Slave Replication 主從式架構設定教學(筆者部落格)](https://medium.com/dean-lin/16d0a0fa1d04)
-2. [Ubuntu 用 Atlas 實現 MySQL Proxy 讀寫分離(筆者部落格)](https://medium.com/dean-lin/72759b1b1b33)
-3. [用 sysbench 測試 MySQL 性能(筆者部落格)](https://medium.com/dean-lin/ec59acea6052)
-4. [解決 MySQL 主從複製的延遲問題(筆者部落格)](https://medium.com/dean-lin/67c2aec6b021)
+1. [MySQL Master Slave Replication 主從式架構設定教學(筆者部落格)](https://deanlin.net/blog/202103/mysql-master-slave-replication/)
+2. [Ubuntu 用 Atlas 實現 MySQL Proxy 讀寫分離(筆者部落格)](https://deanlin.net/blog/202103/mysql-read-write-splitting-atlas/)
+3. [用 sysbench 測試 MySQL 性能(筆者部落格)](https://deanlin.net/blog/202103/mysql-benchmark-sysbench/)
+4. [解決 MySQL 主從複製的延遲問題(筆者部落格)](https://deanlin.net/blog/202103/mysql-replication-lag/)
 5. [30-26 之資料庫層的擴展 - 分庫分表架構](https://ithelp.ithome.com.tw/articles/10227066)
 6. [MySQL 分區](https://codingnote.cc/zh-tw/p/215115/)
 

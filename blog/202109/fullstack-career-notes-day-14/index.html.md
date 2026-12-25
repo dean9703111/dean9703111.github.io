@@ -239,7 +239,7 @@ REPL（Read Eval Print Loop）是一個用來執行程式語言的虛擬環境�
 
 ### 參考資源：
 
-1. [Node.js 的 Event Loop (事件輪詢)到底在做什麼？(筆者部落格)](https://medium.com/dean-lin/c7129063d0f4)
+1. [Node.js 的 Event Loop (事件輪詢)到底在做什麼？(筆者部落格)](https://deanlin.net/blog/202108/nodejs-event-loop/)
 2. 15 個常見的 Node.js 面試問題及答案
 3. [你有沒有想過，到底 Server 是如何「同時處理多個 requests」的？ - Node.js 篇](https://ithelp.ithome.com.tw/articles/10230126)
 

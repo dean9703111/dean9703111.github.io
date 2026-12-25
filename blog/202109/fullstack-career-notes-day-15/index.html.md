@@ -192,7 +192,7 @@ Create a new Collection > input url > Next
 
 ### 參考資源
 
-1. [讓你的 Postman 更專業(筆者部落格)](https://medium.com/dean-lin/afc5c04742e0)
+1. [讓你的 Postman 更專業(筆者部落格)](https://deanlin.net/blog/202102/postman-mock-server-environments/)
 
 > 在許多人的幫助下，本系列文章已成功出版，除了添加新的篇章，更完善了每個案例的應對進退；如果對現在的職涯感到迷茫，也許這本書能帶給你不一樣的觀點～
 > **天瓏書局：** [https://www.tenlong.com.tw/products/9786263334571](https://www.tenlong.com.tw/products/9786263334571)

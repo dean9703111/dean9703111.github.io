@@ -110,7 +110,7 @@ HTML 由 Server 端編譯出來返回 Client 端，所以 Client 看到的畫面
 
 ### 參考資源
 
-1. [SSR、CSR 名詞理解 & 應用場景(筆者部落格)](https://medium.com/dean-lin/119ca6f5ecc#1a75)
+1. [SSR、CSR 名詞理解 & 應用場景(筆者部落格)](https://deanlin.net/blog/202103/ssr-vs-csr/)
 
 > 在許多人的幫助下，本系列文章已成功出版，除了添加新的篇章，更完善了每個案例的應對進退；如果對現在的職涯感到迷茫，也許這本書能帶給你不一樣的觀點～
 > **天瓏書局：** [https://www.tenlong.com.tw/products/9786263334571](https://www.tenlong.com.tw/products/9786263334571)
