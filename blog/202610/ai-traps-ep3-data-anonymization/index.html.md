@@ -318,6 +318,12 @@ GitHub 連結：[https://github.com/dean9703111/data-deidentification](https://g
 
     A用去識別化時一起產生的 CSV 編碼表還原。我的工具下載時會給兩個檔案：去識別化後的文件和 CSV 編碼表；AI 處理完之後，到「還原」分頁把新檔案和編碼表一起上傳，內容就會換回原本的資料。編碼表能把所有資料還原，一定要好好保存，也不要跟檔案一起丟給 AI，否則去識別化就失去意義。
 
+    Q
+
+### 不想做去識別化，有其他方法可以讓 AI 處理機密資料嗎？
+
+    A可以改用本地 AI：模型直接在自己的電腦裡執行，資料不用上傳，就不需要先把姓名、公司換成代號。我後來實測過關掉 Wi-Fi，讓筆電裡的模型讀完一份外包合約，過程整理在 [ASUS ProArt P16 本地 AI 評測](https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/)。不過能跑多大的模型要看電腦的記憶體，產出一樣要由人把關。
+
 ---
 
 關於作者：林鼎淵（Dean Lin），台灣的生成式 AI 企業內訓講師、外商資安公司軟體專家，也是生成式 AI 創新學院發起人、科技島駐站專家與商周名人堂專欄作家。出版 7 本書（包含全台第一本 ChatGPT 應用專書），兩度獲得 iThome 鐵人賽佳作，累積上百場授課與顧問經驗，授課主題涵蓋 ChatGPT、Claude、Claude Code、Gemini、Google Antigravity、Codex 與 AI 自動化。（https://deanlin.net/about/）

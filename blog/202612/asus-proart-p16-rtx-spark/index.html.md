@@ -7,7 +7,7 @@
 - 標籤：ASUS、ProArt P16、RTX Spark、地端 AI、AI Agent、Hermes Agent、MuseTree、Claude Code
 - 摘要：ASUS ProArt P16 搭載 NVIDIA RTX Spark 與最高 128GB 統一記憶體。我實測四顆本機語言模型的速度，讓它看圖片、讀單據、辨識影片、關掉 Wi-Fi 整理合約，再讓 Hermes 指揮內建的 MuseTree 畫出每一章的示意圖、做成影片；文章也整理了實際用到的提示詞與實測數據。
 
-[https://youtu.be/pOGkF_QGzfY](https://youtu.be/pOGkF_QGzfY)
+[https://youtu.be/N7CoR4abQtM](https://youtu.be/N7CoR4abQtM)
 
 原本只能在雲端跑的 AI 大模型，現在可以整個放進一台筆電裡！
 
@@ -39,7 +39,7 @@
 - RTX Spark 是什麼把 CPU 和 GPU 整合成同一顆晶片，共用最高 128GB 統一記憶體，ASUS ProArt P16 就搭載這顆晶片
 - 能跑多大的模型官方標示最高 1,200 億參數，我實測載入過 1,770 億參數（87GB）的模型；GPU 實際最多約能用 110GB
 - 有多快35B-A3B 約 71 token/秒、74B-A9B 約 40、1,770 億約 28、27B 約 15；速度看每個字動用多少參數，不是模型總大小
-- 斷網能用嗎關掉 Wi-Fi，本機 AI 一樣讀完整份合約並挑出五條對接案方不利的條款，資料沒有離開筆電
+- 斷網能用嗎關掉 Wi-Fi，本地 AI 一樣讀完整份合約並挑出五條對接案方不利的條款，資料沒有離開筆電
 - 適合誰要處理不能外流的資料、想在本機大量生圖和做影片、想把 AI 工作流搬回自己電腦的人
 
 這篇會依序分享：
@@ -55,7 +55,7 @@
 
 > 想先看實際操作的畫面，可以觀看 YT 喔 👉
 
-[YouTube 影片：一顆超級晶片，能跑動 1770 億參數的大模型？RTX Spark 筆電實測｜ASUS ProArt P16（128 GB）](https://www.youtube.com/watch?v=pOGkF_QGzfY)
+[YouTube 影片：筆電也能跑大模型？一顆超級晶片，讓本地 AI 守住資料隱私｜RTX Spark 筆電實測｜ASUS ProArt P16（128 GB）](https://www.youtube.com/watch?v=N7CoR4abQtM)
 
 ## ① 一台只有 1.77 公斤的 AI 行動工作站
 
@@ -724,8 +724,8 @@ a small boxy teal-blue robot with a square head, two round glowing yellow eyes a
 
 最後跟大家分享一個優惠資訊，ProArt P16 目前有購買登錄活動：
 
-- **ASUS ProArt P16**：https://tw.asus.click/b4xgak
-- **購買登錄活動（到 2027/6/30）**：https://tw.asus.click/540pyf
+- **ASUS ProArt P16**：[https://tw.asus.click/b4xgak](https://tw.asus.click/b4xgak)
+- **購買登錄活動（到 2027/6/30）**：[https://tw.asus.click/540pyf](https://tw.asus.click/540pyf)
 
 好的，今天的分享就到這邊。如果這篇文章有給你啟發與幫助，歡迎分享給需要的朋友，也可以訂閱我的 [YouTube 頻道](https://www.youtube.com/@dlcorner)，未來我會分享更多 AI 工具的應用技巧與注意事項。
 
@@ -735,13 +735,25 @@ a small boxy teal-blue robot with a square head, two round glowing yellow eyes a
 
     Q
 
+### ASUS ProArt P16 評測結論：值得買嗎？適合誰？
+
+    A看用途。我實測後認為它最適合三種人：要處理合約、財報、客戶名單這類不能外流的資料；想在自己的電腦大量生成圖片和影片；想把整套 AI 工作流搬回電腦，而且要能帶著走。如果平常只是用網頁版 AI 聊天、查資料，一般的筆電就很夠用了。
+
+    Q
+
+### 本地 AI 是什麼？跟地端 AI、本機 AI 一樣嗎？
+
+    A用在個人電腦上時，三個說法通常指同一件事：AI 模型直接在自己的電腦裡執行，資料不用上傳到雲端，沒有網路也能用。我用 ASUS ProArt P16 實測，關掉 Wi-Fi 一樣能讀完合約並整理重點。能跑多聰明的模型，主要看記憶體放不放得下。
+
+    Q
+
 ### RTX Spark 是什麼？跟一般的獨立顯卡筆電有什麼不同？
 
     ANVIDIA RTX Spark 是把 CPU 和 GPU 整合成同一顆晶片的處理器，ASUS ProArt P16 搭載的版本有 20 個 CPU 核心、6,144 個 CUDA 核心、1 PFLOPS 的 FP4 AI 算力。最大的差別是 CPU 和 GPU 共用最高 128GB 的統一記憶體；一般筆電的獨立顯示卡記憶體通常只有 8 到 16GB，稍微大一點的模型就裝不下。
 
     Q
 
-### ProArt P16 最大能跑多大的本機 AI 模型？
+### ASUS ProArt P16 最大能跑多大的本地 AI 模型？
 
     A官方標示最高可載入 1,200 億參數的模型。我實測最大載入過 1,770 億參數、檔案 87GB 的 Qwen3.8 Flash Next，每秒約輸出 28 個 token。128GB 並非全部都能給 GPU，實測 GPU 最多大約能用到 110GB，挑模型時可以先用 110GB 當上限。
 
@@ -753,7 +765,7 @@ a small boxy teal-blue robot with a square head, two round glowing yellow eyes a
 
     Q
 
-### 完全斷網，本機 AI 真的能讀合約嗎？資料會不會外流？
+### 完全斷網，本地 AI 真的能讀合約嗎？資料會不會外流？
 
     A可以。我實測關掉 Wi-Fi，把一份網站外包合約的 Word 檔交給本機模型，它在沒有網路的情況下讀完整份合約、整理出重點，並挑出五條對接案方不利的條款。整個過程資料沒有離開這台筆電，所以不需要先做去識別化。不過本機 AI 一樣能直接操作電腦裡的檔案和程式，檔案與資料的存取授權還是要自己留意。
 
@@ -765,7 +777,7 @@ a small boxy teal-blue robot with a square head, two round glowing yellow eyes a
 
     Q
 
-### 本機 AI 能完全取代雲端 AI 嗎？
+### 本地 AI 能完全取代雲端 AI 嗎？
 
     A不能，兩者是分工。需要最聰明的模型、處理高度複雜的任務，適合交給雲端；私密、量大、適合放著慢慢跑的工作，適合留在自己的電腦，例如整理合約、讀取發票轉成 CSV、把會議錄音轉成逐字稿。AI 的產出仍然需要人把關，大量處理時建議搭配檢查機制。
 

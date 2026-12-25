@@ -178,7 +178,7 @@ PrivateGPT 有幾種模式供大家使用：
 
 ### 為什麼要在離線或內網環境建立 AI 知識庫？
 
-    A主要是隱私考量。ChatGPT、NotebookLM、Copilot 雖然強大，但許多公司對於把需求規格書、會議記錄上傳到雲端 AI 平台有資安疑慮，離線或內網的工具能避開這個問題。我在 2024 年實測時發現，效果很大程度取決於選擇的模型，還需要不少人為設計。較新的本機 AI 實測可以參考 [ASUS ProArt P16 的本機 AI 實測](https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/)。
+    A主要是隱私考量。ChatGPT、NotebookLM、Copilot 雖然強大，但許多公司對於把需求規格書、會議記錄上傳到雲端 AI 平台有資安疑慮，離線或內網的工具能避開這個問題。我在 2024 年實測時發現，效果很大程度取決於選擇的模型，還需要不少人為設計。較新的實測可以參考 [ASUS ProArt P16 本地 AI 評測](https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/)。
 
     Q
 
