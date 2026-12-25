@@ -110,6 +110,32 @@
   <figcaption><a href="https://www.books.com.tw/products/0011004216">https://www.books.com.tw/products/0011004216</a></figcaption>
 </figure>
 
+<hr>
+<h2 id="常見問題">常見問題<a class="h-anchor" href="#%e5%b8%b8%e8%a6%8b%e5%95%8f%e9%a1%8c" aria-label="這個段落的連結"></a></h2>
+
+<div class="post-faq">
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">SEO 關鍵字矩陣是什麼？怎麼用 n8n 自動建立？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>SEO 關鍵字矩陣是找出大量關鍵字的一種方法：用 Google Search 取得關鍵字的「相關搜尋字詞」，再整理成關鍵字矩陣。手動做要一直複製貼上，所以我用 n8n 做成自動化流程：讀取 Google Sheet 裡的關鍵字，替每個關鍵字建立一個工作表並查詢相關搜尋字詞，再拿結果做第二層搜尋，最後分組、逐行寫回 Google Sheet。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">n8n 的 SEO 關鍵字矩陣範本要怎麼使用？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>把我放在 GitHub 的範本貼到 n8n 的 Workflow，在 Google Sheet 的「工作表1」第一欄填上關鍵字，再到 set_google_sheet_info 節點貼上試算表網址、替 Google Sheets 節點選好 Credential，按「Test workflow」就會產生關鍵字矩陣。我建議把 n8n 裝在本地，可參考 <a href="https://deanlin.net/blog/202501/n8n-docker-local-setup/">n8n 的 Docker 本地安裝教學</a>。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">n8n 要怎麼連接 Google Sheets？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>要先在 Google Cloud Console 建立 OAuth 憑證。我在 2025 年的步驟：建立專案、啟用 Google Sheets API、發布 OAuth consent screen，再建立 OAuth Client ID，把 Client ID 和 Client secret 貼回 n8n，點「Sign in with Google」授權。Secret 權限很大，千萬不要外洩。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">用 n8n 大量寫入 Google Sheet 要注意什麼？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>要避免太頻繁呼叫 API。我的做法是用迴圈逐行寫入，每寫一行前先等待 2.5 秒，寫入前也先過濾掉無法寫入的值。另外，Loop Over Items 重複執行時會累計之前的資料，查詢結果也可能是空陣列，這兩種情況都要另外加節點處理，流程才不會出錯；重置迴圈的做法可以參考 <a href="https://deanlin.net/blog/202501/n8n-core-nodes/">n8n 重要節點的使用情境</a>。</p>
+</div></div>
+  </details>
+</div>
+
 ]]></content:encoded>
     </item>
     <item>
@@ -136,7 +162,7 @@
 ▋ 用 If Node 來 Reset Loop Over Items 資料
 ▋ 用 $getWorkflowStaticData 儲存資訊
 </code></pre><blockquote>
-<p>n8n 有<a href="https://n8n.io/">雲端</a>與本地（local）的開源版本，基於資訊安全與使用限制，筆者強烈建立在本地（lo<em>cal）建立環境，<a href="https://deanlin.net/blog/202501/n8n-docker-local-setup/">詳細的操作步驟可以參考這篇文章</a>。</em></p>
+<p>n8n 有<a href="https://n8n.io/">雲端</a>與本地（local）的開源版本，基於資訊安全與使用限制，筆者強烈建議在本地（local）建立環境，<a href="https://deanlin.net/blog/202501/n8n-docker-local-setup/">詳細的操作步驟可以參考這篇文章</a>。</p>
 </blockquote>
 <hr>
 <h2 id="-set-node-設定-workflow-共用的變數">Set Node: 設定 Workflow 共用的變數<a class="h-anchor" href="#-set-node-%e8%a8%ad%e5%ae%9a-workflow-%e5%85%b1%e7%94%a8%e7%9a%84%e8%ae%8a%e6%95%b8" aria-label="這個段落的連結"></a></h2>
@@ -244,6 +270,32 @@
 <figure class="figure"><img src="https://deanlin.net/blog/202501/n8n-core-nodes/images/n8n-core-nodes-14.webp" width="1400" height="319" alt="林鼎淵著作《ChatGPT 與 AI 繪圖效率大師（新增 Copilot、Gamma、Runway、Suno）》" loading="lazy" decoding="async">
   <figcaption><a href="https://www.books.com.tw/products/0011004216">https://www.books.com.tw/products/0011004216</a></figcaption>
 </figure>
+
+<hr>
+<h2 id="常見問題">常見問題<a class="h-anchor" href="#%e5%b8%b8%e8%a6%8b%e5%95%8f%e9%a1%8c" aria-label="這個段落的連結"></a></h2>
+
+<div class="post-faq">
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">n8n 是什麼？要用雲端版還是本地版？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>n8n 是一款自動化工具，透過視覺化的操作介面，拖拉節點、設定參數，就能建立屬於自己的工作流（Workflow）。n8n 有雲端版，也有可以在本地（local）執行的開源版本；基於資訊安全與使用限制，我強烈建議在本地建立環境，可以參考 <a href="https://deanlin.net/blog/202501/n8n-docker-local-setup/">n8n 的 Docker 本地安裝教學</a>。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">n8n 新手應該先學哪些節點？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>我建議從六個節點開始：Set 設定工作流共用的固定變數；Loop Over Items 對每一筆資料執行重複任務；HTTP Request 呼叫 API；Wait 在流程中加入延遲，例如批量呼叫 API 時間隔 5 秒；Code 在預設功能無法滿足需求時用程式處理資料；If 做條件判斷，也能用來重置迴圈的資料。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">n8n 的 Loop Over Items 為什麼會重複處理資料？要怎麼重置？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>因為 Loop Over Items 的迴圈不會自動重置，沒清空的資料會被重複處理。我的做法是把 If Node 放在 Loop Over Items 前面，並把 done 連回 If Node，用 <code>$runIndex</code>（執行到第幾次）判斷是否重置；再到 Loop Over Items 的 Options，把 Reset 設成上一個節點是 If Node 時觸發。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">n8n 怎麼取得更早之前節點的結果？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>n8n 預設只會取得上一個節點的結果。想讀更早之前某個節點的資料，在節點欄位裡用 Expression <code>{{ $('節點名稱').item.json.欄位名稱 }}</code>，在 Code Node 裡則用 <code>$node['節點名稱'].json['欄位名稱']</code>。需要跨節點保存、之後還能更新的資料，可以改用 <code>$getWorkflowStaticData('global')</code>。</p>
+</div></div>
+  </details>
+</div>
 
 ]]></content:encoded>
     </item>

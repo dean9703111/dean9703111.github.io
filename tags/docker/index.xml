@@ -49,6 +49,22 @@
 <p>另外如果你想把成果分享給朋友，或作為個人的作品集；我會分享透過 Hostinger 部署上線的步驟。</p>
 <h3 class="h-nomark" id="-上線後要考量的事">⑤ 上線後要考量的事<a class="h-anchor" href="#-%e4%b8%8a%e7%b7%9a%e5%be%8c%e8%a6%81%e8%80%83%e9%87%8f%e7%9a%84%e4%ba%8b" aria-label="這個段落的連結"></a></h3>
 <p>但上線只是考驗的開始，我也會分享系統上線後可能會遭遇的挑戰。</p>
+<details class="fold">
+  <summary>
+    <span class="fold-title"><span class="fold-num">30</span>秒看重點</span>
+    <span class="fold-peek" aria-hidden="true">為什麼要隔離、環境怎麼建、危險模式、需求怎麼寫、部署與取捨</span>
+    <span class="pm" aria-hidden="true"></span>
+  </summary>
+  <div class="fold-body"><ul>
+<li><span class="fold-k">為什麼要隔離</span><span class="fold-v">AI Agent 常跳出權限提醒，沒技術背景很難判斷，誤按同意甚至可能被清空磁碟；在 Docker 容器裡，AI 看不到容器外的資料</span></li>
+<li><span class="fold-k">環境怎麼建</span><span class="fold-v">安裝 Docker Desktop，在編輯器裝 Dev Containers 外掛，Fork 範例專案後選 Reopen in Container；請 AI 列桌面檔案，它會說找不到</span></li>
+<li><span class="fold-k">危險模式</span><span class="fold-v">確認隔離後用 <code>claude --dangerously-skip-permissions</code> 啟動，AI 不再詢問權限；目標要寫精確，否則 Token 消耗很快</span></li>
+<li><span class="fold-k">需求怎麼寫</span><span class="fold-v">至少涵蓋使用情境、技術限制、驗證方式，並給出具體門檻，讓 AI 自己跑測試與修復，最多嘗試 10 次當停損點</span></li>
+<li><span class="fold-k">部署與取捨</span><span class="fold-v">推上 GitHub 後用 Hostinger 的 Web Apps 匯入 Repo 部署；用套件而非官方 API 抓留言，人多可能被封鎖，網頁改版也可能失效</span></li>
+</ul>
+</div>
+</details>
+
 <blockquote>
 <p>完整的 Demo，可以觀看 YT 喔 👉</p>
 <p>對 AI 應用感興趣的朋友，歡迎按下訂閱按鈕，未來我計畫分享一系列 AI 工具的應用教學。</p>
@@ -86,7 +102,7 @@
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.7/install.sh | bash
 </span></span></code></pre></div><p>而 Windows 可以到官網下載最新的「setup.exe」安裝程式。</p>
 <p><a href="https://github.com/coreybutler/nvm-windows/releases">https://github.com/coreybutler/nvm-windows/releases</a></p>
-<p>安裝完成後，重新開啟終端機，並輸入 <code>nvm -v</code> 確認版本，接著再輸入 <code>nvm install &ndash;lts</code> 安裝最新版本的 Node.js，並輸入 <code>node -v</code> 確認有切換到最新版本。</p>
+<p>安裝完成後，重新開啟終端機，並輸入 <code>nvm -v</code> 確認版本，接著再輸入 <code>nvm install --lts</code> 安裝最新版本的 Node.js，並輸入 <code>node -v</code> 確認有切換到最新版本。</p>
 <p><img src="https://deanlin.net/blog/202609/claude-code-docker-hostinger/images/claude-code-docker-hostinger-05.webp" width="1400" height="815" alt="Node.js（圖 5）" loading="lazy" decoding="async"></p>
 <h3 id="-安裝程式碼編輯器-ide">安裝程式碼編輯器 IDE<a class="h-anchor" href="#-%e5%ae%89%e8%a3%9d%e7%a8%8b%e5%bc%8f%e7%a2%bc%e7%b7%a8%e8%bc%af%e5%99%a8-ide" aria-label="這個段落的連結"></a></h3>
 <p>接著我們要安裝一個程式碼編輯器（IDE），我這邊使用的是 <a href="https://cursor.com/zh-Hant/download">Cursor</a>，但如果你想用 VS Code 或 Antigravity 也都可以</p>
@@ -98,7 +114,7 @@
 <h3 id="-下載練習用的專案">下載練習用的專案<a class="h-anchor" href="#-%e4%b8%8b%e8%bc%89%e7%b7%b4%e7%bf%92%e7%94%a8%e7%9a%84%e5%b0%88%e6%a1%88" aria-label="這個段落的連結"></a></h3>
 <p>確認前面的工具都準備完成後，我們要透過 Git 來下載練習用的專案</p>
 <p><a href="https://git-scm.com/install/windows">https://git-scm.com/install/windows</a></p>
-<p>如果你是第一次使用 Git，可以到官網根據自己的系統下載，安裝完成後輸入 <code>git &ndash;version</code> 確認版本。</p>
+<p>如果你是第一次使用 Git，可以到官網根據自己的系統下載，安裝完成後輸入 <code>git --version</code> 確認版本。</p>
 <p>另外輸入下面兩行，可以確認有沒有完成帳號的設定。</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git config --global user.name
 </span></span><span style="display:flex;"><span>git config --global user.email
@@ -138,7 +154,7 @@
 <h2 class="h-nomark" id="-設定系統目標讓-ai-火力全開">② 設定系統目標，讓 AI 火力全開<a class="h-anchor" href="#-%e8%a8%ad%e5%ae%9a%e7%b3%bb%e7%b5%b1%e7%9b%ae%e6%a8%99%e8%ae%93-ai-%e7%81%ab%e5%8a%9b%e5%85%a8%e9%96%8b" aria-label="這個段落的連結"></a></h2>
 <h3 id="-大膽執行危險模式">大膽執行危險模式<a class="h-anchor" href="#-%e5%a4%a7%e8%86%bd%e5%9f%b7%e8%a1%8c%e5%8d%b1%e9%9a%aa%e6%a8%a1%e5%bc%8f" aria-label="這個段落的連結"></a></h3>
 <p>確認 AI 在容器內，碰不到容器外的資料後，我們先用 Control + C 關閉這個對話。</p>
-<p>然後就可以用 <code>claude &ndash;dangerously-skip-permissions</code> 的方式啟動 Claude 了。</p>
+<p>然後就可以用 <code>claude --dangerously-skip-permissions</code> 的方式啟動 Claude 了。</p>
 <p>啟動時，Claude 會跳出警告，要選擇「Yes,I accept」才能繼續。</p>
 <p><img src="https://deanlin.net/blog/202609/claude-code-docker-hostinger/images/claude-code-docker-hostinger-18.webp" width="1400" height="815" alt="大膽執行危險模式（圖 18）" loading="lazy" decoding="async"></p>
 <p>在這個模式下，AI 不會再詢問權限相關問題，可以火力全開。</p>
@@ -308,6 +324,42 @@
   <figcaption><a href="https://www.tenlong.com.tw/products/9786264142083">https://www.tenlong.com.tw/products/9786264142083</a></figcaption>
 </figure>
 
+<hr>
+<h2 id="常見問題">常見問題<a class="h-anchor" href="#%e5%b8%b8%e8%a6%8b%e5%95%8f%e9%a1%8c" aria-label="這個段落的連結"></a></h2>
+
+<div class="post-faq">
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">為什麼要用 Docker 執行 Claude Code？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>因為直接在電腦的終端機執行 Claude Code，AI 有機會動到電腦裡的資料與設定；Docker 會把它的執行環境限制在容器內，AI 看不到容器外的資訊。AI Agent 執行任務時常跳出權限提醒，沒有技術背景很難判斷該不該同意，萬一接受了危險指令，電腦甚至有被清空磁碟的風險。在隔離環境裡，就可以放心讓 AI 自動執行指令。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">怎麼用 Docker 建立 Claude Code 的隔離環境？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>我的做法是安裝 Docker Desktop 和編輯器的 Dev Containers 外掛，Fork 並 Clone 我改自 Claude Code 官方範本的練習專案，按 F1 執行 Dev Containers: Reopen in Container，左下角出現 Container Claude Code Sandbox 就完成了。請 AI 列出桌面檔案，它找不到就代表碰不到容器外的資料。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">Claude Code 的 --dangerously-skip-permissions 是什麼？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>這是讓 Claude Code 不再詢問權限、直接執行指令的啟動方式，啟動時會跳出警告，要選「Yes, I accept」才能繼續。我的做法是先確認 AI 位於 Docker 容器、碰不到容器外的資料，再用 <code>claude --dangerously-skip-permissions</code> 啟動。這個模式下 AI 會火力全開，目標要寫得越精確越好，否則 Token 額度會消耗得非常快。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">讓 AI Agent 自動開發工具時，需求要怎麼寫？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>根據我的經驗，需求至少要涵蓋三個要素：使用情境、技術限制、驗證方式。以 YouTube 留言彙整工具為例，我把情境拆成播放清單、單支影片、頻道三種，指定用 Node.js、不透過 YouTube API，再給三個真實網址和具體門檻，例如單支影片留言至少 400 則。最後要求 AI 跑測試、失敗就修復，最多嘗試 10 次，作為 Token 消耗的停損點。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">在 Docker 容器裡開發的專案，怎麼用 Hostinger 部署上線？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>先把專案推上 GitHub，但在容器裡同步會出錯，要點左下角的 Container Claude Code Sandbox、選 Reopen Folder Locally 再同步。接著在 Hostinger 的 Websites 選 Web Apps、Deploy Web App，匯入 GitHub Repository 後按 Deploy。純前端靜態網頁也可以用 GitHub Pages。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">抓 YouTube 留言不用官方 API，會有什麼風險？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>用現成套件而不是官方 API 抓資料有兩個代價：工具開放給很多人使用時，容易被官方判定為異常而封鎖；套件是參考網頁結構取得資訊，YouTube 改版後如果套件沒更新，程式就抓不到東西。要打造正式產品，我推薦走官方 API；如果只是自己使用、希望 Clone 下來就能直接跑，用套件就夠了。</p>
+</div></div>
+  </details>
+</div>
+
 ]]></content:encoded>
     </item>
     <item>
@@ -336,6 +388,22 @@
 <p>並透過與 OpenSpec 的搭配，讓 AI 幫忙撰寫專案文件，達成用規格驅動開發的目標；<strong>同時解決過去小白不知道如何撰寫規格，以及工程師不想寫文件的痛點。</strong></p>
 <blockquote class="pullquote"><p>在 Claude Code 與 OpenSpec 的幫助下，我們不僅能完成專案從 0 到 1 的建置，更可以做到從 1 到 100 的迭代。</p>
 </blockquote>
+<details class="fold">
+  <summary>
+    <span class="fold-title"><span class="fold-num">30</span>秒看重點</span>
+    <span class="fold-peek" aria-hidden="true">工具組合、規格怎麼產生、實作範例、迭代新功能、我的觀察</span>
+    <span class="pm" aria-hidden="true"></span>
+  </summary>
+  <div class="fold-body"><ul>
+<li><span class="fold-k">工具組合</span><span class="fold-v">Claude Code 負責寫程式，OpenSpec 讓 AI 先寫規格文件；沒有程式基礎的人學會跟 AI 對話的技巧，也能生成涵蓋前後端與資料庫的系統</span></li>
+<li><span class="fold-k">規格怎麼產生</span><span class="fold-v">用白話描述需求，AI 會先提問釐清細節，再寫出 proposal、design、specs、task 等文件，確認後說「開始實作」</span></li>
+<li><span class="fold-k">實作範例</span><span class="fold-v">從一段提示詞出發做出出缺勤管理系統：React、Express、Postgres，資料庫用 Docker 啟動，可以打卡、提示遲到、管理使用者</span></li>
+<li><span class="fold-k">迭代新功能</span><span class="fold-v">開新對話提出需求（例如忘打卡補登），AI 依 OpenSpec 寫變更規格，實作、驗證後歸檔，每完成一件事就 commit</span></li>
+<li><span class="fold-k">我的觀察</span><span class="fold-v">過去做出讓 HR 體驗的 MVP 至少要一個月；幾個月前同樣的指令連啟動都有問題，現在已能生成有資料庫、登入功能的前後端系統</span></li>
+</ul>
+</div>
+</details>
+
 <blockquote>
 <p>完整的 Demo，可以觀看 YT 喔 👉</p>
 <p>對 AI 應用感興趣的朋友，歡迎按下訂閱按鈕，未來我計畫分享一系列 AI 工具的應用教學。</p>
@@ -364,7 +432,7 @@
 </span></span></code></pre></div><p>但如果你是 Windows，就需要<a href="https://github.com/coreybutler/nvm-windows/releases">下載 exe 檔來安裝</a>。</p>
 <p><img src="https://deanlin.net/blog/202603/claude-code-openspec/images/claude-code-openspec-02.webp" width="775" height="614" alt="確認 Node.js 版本（圖 2）" loading="lazy" decoding="async"></p>
 <p>nvm 安裝完成後，要開啟新的終端機，然後輸入 <code>nvm -v</code>，確認有成功安裝。</p>
-<p>接下來輸入 <code>nvm install — lts</code> 來安裝最新版本的 Node.js，安裝完畢後，輸入 <code>node -v</code> 便可檢視剛剛安裝的版本。</p>
+<p>接下來輸入 <code>nvm install --lts</code> 來安裝最新版本的 Node.js，安裝完畢後，輸入 <code>node -v</code> 便可檢視剛剛安裝的版本。</p>
 <p><img src="https://deanlin.net/blog/202603/claude-code-openspec/images/claude-code-openspec-03.webp" width="693" height="207" alt="確認 Node.js 版本（圖 3）" loading="lazy" decoding="async"></p>
 <h3 id="-安裝-openspec">安裝 OpenSpec<a class="h-anchor" href="#-%e5%ae%89%e8%a3%9d-openspec" aria-label="這個段落的連結"></a></h3>
 <p>在 Node.js 安裝完成後，我們要來安裝 OpenSpec，只要在終端機輸入指令，便可以完成全局安裝：</p>
@@ -647,6 +715,42 @@ with details about my project, tech stack, and conventions
 <figure class="figure"><img src="https://deanlin.net/blog/202603/claude-code-openspec/images/claude-code-openspec-38.webp" width="1400" height="914" alt="林鼎淵著作《工程師下班有約：企業內訓講師帶你認清職涯真相！》" loading="lazy" decoding="async">
   <figcaption><a href="https://www.tenlong.com.tw/products/9786264142083">https://www.tenlong.com.tw/products/9786264142083</a></figcaption>
 </figure>
+
+<hr>
+<h2 id="常見問題">常見問題<a class="h-anchor" href="#%e5%b8%b8%e8%a6%8b%e5%95%8f%e9%a1%8c" aria-label="這個段落的連結"></a></h2>
+
+<div class="post-faq">
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">Claude Code 是什麼？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>Claude Code 是用對話方式請 AI 寫程式的開發工具，可以在終端機用指令安裝，也可以在 VS Code、Cursor、Antigravity 等編輯器搜尋 Claude Code 外掛安裝，打開後就是一個跟 AI 溝通的對話視窗。我實測從一段提示詞開始、和它釐清需求後，就生成了涵蓋前後端與資料庫的出缺勤管理系統。我撰文時（2026 年）需要付費帳號才能使用。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">規格驅動開發（Spec-Driven Development）是什麼？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>規格驅動開發（SDD）是先把需求寫成規格文件，確認後再讓 AI 依照規格寫程式的開發方式。日後新增或修改功能時，人和 AI 都有對應的規格可以參考，能減少用 AI 寫程式時同一個功能被重複寫好幾次的問題。搭配 OpenSpec 這類工具，規格可以由 AI 協助撰寫，同時解決新手不會寫規格、工程師不想寫文件的問題。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">OpenSpec 是什麼？要怎麼安裝？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>OpenSpec 是規格驅動開發工具，用白話跟 AI 對話就能建立專案規格。先裝好 Node.js，在終端機輸入 <code>npm install -g @fission-ai/openspec@latest</code>，再到專案資料夾執行 <code>openspec init</code>、選擇要搭配的 AI 工具。之後需求涉及新增、修改功能，AI 會自動調用 OpenSpec 的 Skill，也可以輸入 /opsx 強制觸發。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">OpenSpec 會產生哪些文件？各有什麼用途？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>OpenSpec 規劃功能時會產生四類文件：proposal.md 確認目標是否正確、範圍是否合理；design.md 說明技術挑選的理由，以及可能遇到的風險與處理方案；specs 資料夾依功能分開撰寫細節規格；task.md 是任務清單，完成一項才打勾。功能驗收後跟 AI 說要歸檔，這次的變更會存進歸檔資料夾並註明日期，專案的規格也會同步更新。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">CLAUDE.md 和 OpenSpec 的 config.yaml 差在哪？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>CLAUDE.md 是給 Claude Code「做事」用的，openspec/config.yaml 是給 OpenSpec「規劃」用的。在 Claude Code 輸入 /init 會掃描專案、在根目錄建立 CLAUDE.md，每次對話開始時自動載入，讓 AI 了解專案架構、技術與開發規則；config.yaml 記錄專案的技術與慣例，讓 OpenSpec 的 Skill 觸發時有參考依據。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">專案做好之後，怎麼用 OpenSpec 迭代新功能？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>我的做法是先用 Git 建立版本控制，再開一個新對話提出需求，例如「幫我設計忘打卡的處理方案，讓規則彈性一點，使用 OpenSpec」。AI 會先寫出變更規格，確認符合期待後說「開始實作」；功能涉及後端與資料庫時，完成後請 AI 確認資料庫變更並重啟後端，再自己到網頁驗證，最後說「幫我歸檔」。每完成一件事就 commit 一次，各版本的功能才不會混在一起。</p>
+</div></div>
+  </details>
+</div>
 
 ]]></content:encoded>
     </item>

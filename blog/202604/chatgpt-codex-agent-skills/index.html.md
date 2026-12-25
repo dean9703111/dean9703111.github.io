@@ -2,7 +2,7 @@
 
 - 作者：林鼎淵（Dean Lin）
 - 網址：https://deanlin.net/blog/202604/chatgpt-codex-agent-skills/
-- 發布：2026-04-11
+- 發布：2026-04-11（更新：2026-12-25）
 - 主題：AI 實戰
 - 標籤：OpenAI Codex、ChatGPT、Codex、Agent Skills、Vibe Coding
 - 摘要：前陣子我跟 Cake 合作，在台大分享怎麼把 AI 導入工程師日常的開發工作流。準備過程中，我腦中突然蹦出了一個想法。
@@ -30,6 +30,15 @@
 我會展示兩種操作方式，一種是在終端機輸入指令，另一種則是在程式碼編輯器安裝外掛，透過對話窗操作。
 
 透過實際 Demo 讓大家更直觀的比對兩種使用方式的差異。
+
+    30秒看重點
+    遇到的問題、我的解法、封裝成 Skill、兩種操作方式、自建模板的代價
+
+- 遇到的問題Vibe Coding 生成的講義網頁完成度不錯，但調整細節時，跟 AI 對話隨機性太高，直接改 HTML 又很痛苦
+- 我的解法請 Codex 把網頁逆向成 Markdown 規則並寫好腳本，之後只要編輯 Markdown，網頁就會跟著重新渲染
+- 封裝成 Skill在「.agents」資料夾建立 Agent Skill，給一個主題或一份草稿，AI 就照模板生成風格一致的講義網頁
+- 兩種操作方式在終端機安裝 Codex 輸入指令，或在程式碼編輯器安裝 ChatGPT 外掛用對話窗操作，外掛更適合初學者
+- 自建模板的代價自由度高，但你是唯一的維護者；我迭代多次後，已經用這套模板講了 5 場 Vibe Coding 課程
 
 > 完整的 Demo，可以觀看 YT 喔 👉
 > 對 AI 應用感興趣的朋友，歡迎按下訂閱按鈕，未來我計畫分享一系列 AI 工具的應用教學。
@@ -77,7 +86,7 @@ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
 
 但如果你是 Windows，就需要下載 exe 檔來安裝： [https://github.com/coreybutler/nvm-windows/releases](https://github.com/coreybutler/nvm-windows/releases)
 
-nvm 安裝完成後，點擊上方的「+」開啟新的終端機，然後輸入 `nvm -v`，確認有成功安裝，接下來輸入 `nvm install –lts` 來安裝最新版本的 Node.js。
+nvm 安裝完成後，點擊上方的「+」開啟新的終端機，然後輸入 `nvm -v`，確認有成功安裝，接下來輸入 `nvm install --lts` 來安裝最新版本的 Node.js。
 
 安裝完畢後，輸入 `node -v` 便可檢視現在使用的版本。
 
@@ -410,6 +419,44 @@ references 資料夾放著 Markdown 格式的參考文件，而 scripts 則是�
 好的，今天的分享就到這邊，如果這篇文章對你有幫助，可以順手按個讚，並把文章分享給對 AI 主題感興趣的朋友們。
 
   [https://www.tenlong.com.tw/products/9786264142083](https://www.tenlong.com.tw/products/9786264142083)
+
+## 常見問題
+
+    Q
+
+### ChatGPT Codex 是什麼？可以免費使用嗎？
+
+    AChatGPT Codex 是 OpenAI 的 AI Agent，能在你指定的專案資料夾裡直接生成和修改檔案，例如照著一段提示詞做出完整的講義網頁。它有兩種用法：在終端機輸入指令，或在程式碼編輯器安裝 ChatGPT 外掛、透過對話窗操作。我撰文時（2026 年），用 ChatGPT 免費版就能使用。
+
+    Q
+
+### ChatGPT Codex 怎麼安裝和登入？
+
+    ACodex 需要 Node.js（我建議用 NVM 安裝），接著在終端機輸入 npm i -g @openai/codex，再輸入 codex 登入。登入有三種方式：ChatGPT 帳號（我最推薦）；沒有瀏覽器的虛擬機可用裝置代碼，但要先在 ChatGPT 設定的安全性分頁勾選「啟用 Codex 裝置代碼授權」；或輸入 OpenAI API Key，依用量計價，要設好用量限制。
+
+    Q
+
+### ChatGPT Codex 用終端機和編輯器外掛，差在哪裡？
+
+    A兩者能做的事差不多，外掛介面比較適合初學者。在程式碼編輯器搜尋「chatgpt」安裝外掛後，可以直接切換 GPT 模型、調整思考深度，打開滑鼠符號還能讓 AI 辨識你選中的區域和開啟的檔案；輸入「/」可以開啟 Plan mode、用 Status 查剩餘額度、看到已安裝的指令與 Skills。終端機一樣能用「/」，但需要先熟悉關鍵字。
+
+    Q
+
+### 怎麼在 ChatGPT Codex 裡建立自己的 Skill？
+
+    A我用提示詞請 Codex 在「.agents」資料夾建立 Skill，講清楚參考模板、觸發時機、資料夾結構和執行順序。完成後會產生 SKILL.md，name 是名稱，description 說明觸發時機與預期成果；之後提出建立講義網頁的需求，Codex 就會自動觸發。概念可先看 [Agent Skills 教學](https://deanlin.net/blog/202602/antigravity-agent-skills/)。
+
+    Q
+
+### 為什麼要把 Vibe Coding 做出來的東西，變成可重複使用的 Skill？
+
+    A因為 AI 每次從零生成，結果都充滿隨機性，事後想調整細節很困難：跟 AI 對話修改可能動到不該動的地方，直接改 HTML 又很痛苦。我的做法是先定義模板規則，內容放在好維護的 Markdown，再把整套流程封裝成 Skill，AI 只負責填入內容，產出就會穩定一致。這個思路適用於簡報、文件、網頁等任何重複性的工作。
+
+    Q
+
+### 自己用 AI 做講義模板，和 Gamma、Marp 這類工具有什麼不同？
+
+    A如果只是需要線上簡報工具，Gamma 或 Marp 就夠用，不一定要自建模板。自建的好處是能照自己的需求設計，例如我的講義模板有可收合的側邊欄與進度條、淺色與深色模式、專門設計的 PDF 版面、休息倒數和簡報模式；代價是你就是唯一的維護者，要承擔客製化的複雜度。我迭代多次後，已經用這套模板講了 5 場 Vibe Coding 課程。
 
 ---
 

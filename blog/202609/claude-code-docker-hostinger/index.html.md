@@ -2,7 +2,7 @@
 
 - 作者：林鼎淵（Dean Lin）
 - 網址：https://deanlin.net/blog/202609/claude-code-docker-hostinger/
-- 發布：2026-09-12
+- 發布：2026-09-12（更新：2026-12-25）
 - 主題：AI 實戰
 - 系列：Claude Code 實戰
 - 標籤：Claude Code、AI Agent、Docker、資安、Hostinger
@@ -53,6 +53,15 @@
 ### ⑤ 上線後要考量的事
 
 但上線只是考驗的開始，我也會分享系統上線後可能會遭遇的挑戰。
+
+    30秒看重點
+    為什麼要隔離、環境怎麼建、危險模式、需求怎麼寫、部署與取捨
+
+- 為什麼要隔離AI Agent 常跳出權限提醒，沒技術背景很難判斷，誤按同意甚至可能被清空磁碟；在 Docker 容器裡，AI 看不到容器外的資料
+- 環境怎麼建安裝 Docker Desktop，在編輯器裝 Dev Containers 外掛，Fork 範例專案後選 Reopen in Container；請 AI 列桌面檔案，它會說找不到
+- 危險模式確認隔離後用 `claude --dangerously-skip-permissions` 啟動，AI 不再詢問權限；目標要寫精確，否則 Token 消耗很快
+- 需求怎麼寫至少涵蓋使用情境、技術限制、驗證方式，並給出具體門檻，讓 AI 自己跑測試與修復，最多嘗試 10 次當停損點
+- 部署與取捨推上 GitHub 後用 Hostinger 的 Web Apps 匯入 Repo 部署；用套件而非官方 API 抓留言，人多可能被封鎖，網頁改版也可能失效
 
 > 完整的 Demo，可以觀看 YT 喔 👉
 > 對 AI 應用感興趣的朋友，歡迎按下訂閱按鈕，未來我計畫分享一系列 AI 工具的應用教學。
@@ -112,7 +121,7 @@ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.7/install.sh | bash
 
 [https://github.com/coreybutler/nvm-windows/releases](https://github.com/coreybutler/nvm-windows/releases)
 
-安裝完成後，重新開啟終端機，並輸入 `nvm -v` 確認版本，接著再輸入 `nvm install –lts` 安裝最新版本的 Node.js，並輸入 `node -v` 確認有切換到最新版本。
+安裝完成後，重新開啟終端機，並輸入 `nvm -v` 確認版本，接著再輸入 `nvm install --lts` 安裝最新版本的 Node.js，並輸入 `node -v` 確認有切換到最新版本。
 
 ### 安裝程式碼編輯器 IDE
 
@@ -130,7 +139,7 @@ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.7/install.sh | bash
 
 [https://git-scm.com/install/windows](https://git-scm.com/install/windows)
 
-如果你是第一次使用 Git，可以到官網根據自己的系統下載，安裝完成後輸入 `git –version` 確認版本。
+如果你是第一次使用 Git，可以到官網根據自己的系統下載，安裝完成後輸入 `git --version` 確認版本。
 
 另外輸入下面兩行，可以確認有沒有完成帳號的設定。
 
@@ -189,7 +198,7 @@ git config --global user.email
 
 確認 AI 在容器內，碰不到容器外的資料後，我們先用 Control + C 關閉這個對話。
 
-然後就可以用 `claude –dangerously-skip-permissions` 的方式啟動 Claude 了。
+然後就可以用 `claude --dangerously-skip-permissions` 的方式啟動 Claude 了。
 
 啟動時，Claude 會跳出警告，要選擇「Yes,I accept」才能繼續。
 
@@ -432,6 +441,44 @@ git config --global user.email
 好的，今天的分享就到這邊，如果這個系列有給你啟發與幫助；別忘了按讚、訂閱，並把文章分享給需要的朋友。
 
   [https://www.tenlong.com.tw/products/9786264142083](https://www.tenlong.com.tw/products/9786264142083)
+
+## 常見問題
+
+    Q
+
+### 為什麼要用 Docker 執行 Claude Code？
+
+    A因為直接在電腦的終端機執行 Claude Code，AI 有機會動到電腦裡的資料與設定；Docker 會把它的執行環境限制在容器內，AI 看不到容器外的資訊。AI Agent 執行任務時常跳出權限提醒，沒有技術背景很難判斷該不該同意，萬一接受了危險指令，電腦甚至有被清空磁碟的風險。在隔離環境裡，就可以放心讓 AI 自動執行指令。
+
+    Q
+
+### 怎麼用 Docker 建立 Claude Code 的隔離環境？
+
+    A我的做法是安裝 Docker Desktop 和編輯器的 Dev Containers 外掛，Fork 並 Clone 我改自 Claude Code 官方範本的練習專案，按 F1 執行 Dev Containers: Reopen in Container，左下角出現 Container Claude Code Sandbox 就完成了。請 AI 列出桌面檔案，它找不到就代表碰不到容器外的資料。
+
+    Q
+
+### Claude Code 的 --dangerously-skip-permissions 是什麼？
+
+    A這是讓 Claude Code 不再詢問權限、直接執行指令的啟動方式，啟動時會跳出警告，要選「Yes, I accept」才能繼續。我的做法是先確認 AI 位於 Docker 容器、碰不到容器外的資料，再用 `claude --dangerously-skip-permissions` 啟動。這個模式下 AI 會火力全開，目標要寫得越精確越好，否則 Token 額度會消耗得非常快。
+
+    Q
+
+### 讓 AI Agent 自動開發工具時，需求要怎麼寫？
+
+    A根據我的經驗，需求至少要涵蓋三個要素：使用情境、技術限制、驗證方式。以 YouTube 留言彙整工具為例，我把情境拆成播放清單、單支影片、頻道三種，指定用 Node.js、不透過 YouTube API，再給三個真實網址和具體門檻，例如單支影片留言至少 400 則。最後要求 AI 跑測試、失敗就修復，最多嘗試 10 次，作為 Token 消耗的停損點。
+
+    Q
+
+### 在 Docker 容器裡開發的專案，怎麼用 Hostinger 部署上線？
+
+    A先把專案推上 GitHub，但在容器裡同步會出錯，要點左下角的 Container Claude Code Sandbox、選 Reopen Folder Locally 再同步。接著在 Hostinger 的 Websites 選 Web Apps、Deploy Web App，匯入 GitHub Repository 後按 Deploy。純前端靜態網頁也可以用 GitHub Pages。
+
+    Q
+
+### 抓 YouTube 留言不用官方 API，會有什麼風險？
+
+    A用現成套件而不是官方 API 抓資料有兩個代價：工具開放給很多人使用時，容易被官方判定為異常而封鎖；套件是參考網頁結構取得資訊，YouTube 改版後如果套件沒更新，程式就抓不到東西。要打造正式產品，我推薦走官方 API；如果只是自己使用、希望 Clone 下來就能直接跑，用套件就夠了。
 
 ---
 

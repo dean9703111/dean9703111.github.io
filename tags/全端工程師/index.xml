@@ -37,6 +37,22 @@
 </blockquote>
 <p>所以這篇文章要分享用「規格驅動開發（SDD）」的技巧，會透過 Spec-Kit 這個工具，幫大家把模糊的需求變成具體的規格。</p>
 <p>並在每次功能迭代時，記錄為何要做這次的修改，這樣未來維護時，才知道當初的決策依據。</p>
+<details class="fold">
+  <summary>
+    <span class="fold-title"><span class="fold-num">30</span>秒看重點</span>
+    <span class="fold-peek" aria-hidden="true">Spec-Kit 是什麼、開發流程、用 MCP 部署、和 OpenSpec 比、上線後的隱患</span>
+    <span class="pm" aria-hidden="true"></span>
+  </summary>
+  <div class="fold-body"><ul>
+<li><span class="fold-k">Spec-Kit 是什麼</span><span class="fold-v">把模糊需求變成具體規格的工具，每次迭代都記錄修改原因；這篇用它從零做出有註冊登入、排行榜的網頁割草遊戲</span></li>
+<li><span class="fold-k">開發流程</span><span class="fold-v">依序執行 constitution、specify、clarify、plan、tasks、implement 六個指令，需要時再用 analyze 交叉檢查；實作跑了一個多小時</span></li>
+<li><span class="fold-k">用 MCP 部署</span><span class="fold-v">安裝 Hostinger MCP 後，用白話請 Claude Code 把前端、後端、資料庫部署到 VPS，並設定好專屬網域</span></li>
+<li><span class="fold-k">和 OpenSpec 比</span><span class="fold-v">OpenSpec 步驟較短、規格人讀起來較舒服；Spec-Kit 每個環節確認得更詳盡，規格更像給 AI 參考的</span></li>
+<li><span class="fold-k">上線後的隱患</span><span class="fold-v">AI 用 rsync 部署的是電腦當下的狀態而非 GitHub 版本，系統也還沒有忘記密碼功能，後端 API 沒有呼叫限制</span></li>
+</ul>
+</div>
+</details>
+
 <blockquote>
 <p>完整的 Demo，可以觀看 YT 喔 👉</p>
 <p>對 AI 應用感興趣的朋友，歡迎按下訂閱按鈕，未來我計畫分享一系列 AI 工具的應用教學。</p>
@@ -51,7 +67,7 @@
 
 <p>為了提升專案的趣味性，這次會帶大家實作常常在廣告上看到的「割草遊戲」。</p>
 <p>除了設計前端網頁的遊戲機制外，還涵蓋了玩家的註冊、登入，以及排行榜與升級制度，這些需要後端與資料庫的功能。</p>
-<figure class="figure"><img src="https://deanlin.net/blog/202609/spec-kit-claude-code-hostinger/images/spec-kit-claude-code-hostinger-03.webp" width="1400" height="746" alt="【Spec-Kit × Claude Code 教學】用規格驅動開發全端專案，再搭配 MCP 部署到 Hostinger VPS（圖 4）" loading="lazy" decoding="async">
+<figure class="figure"><img src="https://deanlin.net/blog/202609/spec-kit-claude-code-hostinger/images/spec-kit-claude-code-hostinger-03.webp" width="1400" height="746" alt="【Spec-Kit × Claude Code 教學】用規格驅動開發全端專案，再搭配 MCP 部署到 Hostinger VPS（圖 5）" loading="lazy" decoding="async">
   <figcaption><a href="https://game.deanlin.tech/">https://game.deanlin.tech/</a></figcaption>
 </figure>
 
@@ -94,13 +110,13 @@
 <p><img src="https://deanlin.net/blog/202609/spec-kit-claude-code-hostinger/images/spec-kit-claude-code-hostinger-05.webp" width="1239" height="727" alt="環境檢查（圖 5）" loading="lazy" decoding="async"></p>
 <h3 id="-安裝-python-與-uv">安裝 Python 與 uv<a class="h-anchor" href="#-%e5%ae%89%e8%a3%9d-python-%e8%88%87-uv" aria-label="這個段落的連結"></a></h3>
 <p>接下來要安裝 Python 與 uv，因為 Spec-Kit 的指令列工具是用 Python 寫的</p>
-<p>首先在終端機輸入 <code>python3 &ndash;version</code>，要 3.11 以上，太舊或找不到就到官網裝最新版</p>
+<p>首先在終端機輸入 <code>python3 --version</code>，要 3.11 以上，太舊或找不到就到官網裝最新版</p>
 <p><a href="https://www.python.org/downloads/">https://www.python.org/downloads/</a></p>
 <p>接著安裝 uv，它負責安裝與管理 Python 工具，如果你是 macOS 或 Linux 可以在終端機輸入：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -LsSf https://astral.sh/uv/install.sh | sh
 </span></span></code></pre></div><p>如果你是 Windows 則可參考指令：</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>powershell -ExecutionPolicy ByPass -c <span style="color:#a5d6ff">&#34;irm https://astral.sh/uv/install.ps1 | iex&#34;</span>
-</span></span></code></pre></div><p>裝完開啟一個新的終端機，輸入 <code>uv &ndash;version</code>，出現版號就代表你成功嚕</p>
+</span></span></code></pre></div><p>裝完開啟一個新的終端機，輸入 <code>uv --version</code>，出現版號就代表你成功嚕</p>
 <p><img src="https://deanlin.net/blog/202609/spec-kit-claude-code-hostinger/images/spec-kit-claude-code-hostinger-06.webp" width="1239" height="727" alt="安裝 Python 與 uv（圖 6）" loading="lazy" decoding="async"></p>
 <h3 id="-安裝-spec-kit建立專案">安裝 Spec-Kit，建立專案<a class="h-anchor" href="#-%e5%ae%89%e8%a3%9d-spec-kit%e5%bb%ba%e7%ab%8b%e5%b0%88%e6%a1%88" aria-label="這個段落的連結"></a></h3>
 <p>接著我們能透過 uv 來安裝 Spec-Kit</p>
@@ -481,6 +497,42 @@
 <figure class="figure"><img src="https://deanlin.net/blog/202609/spec-kit-claude-code-hostinger/images/spec-kit-claude-code-hostinger-51.webp" width="1400" height="914" alt="林鼎淵著作《工程師下班有約：企業內訓講師帶你認清職涯真相！》" loading="lazy" decoding="async">
   <figcaption><a href="https://www.tenlong.com.tw/products/9786264142083">https://www.tenlong.com.tw/products/9786264142083</a></figcaption>
 </figure>
+
+<hr>
+<h2 id="常見問題">常見問題<a class="h-anchor" href="#%e5%b8%b8%e8%a6%8b%e5%95%8f%e9%a1%8c" aria-label="這個段落的連結"></a></h2>
+
+<div class="post-faq">
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">Spec-Kit 是什麼？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>Spec-Kit 是規格驅動開發工具，能把模糊的需求變成具體的規格，並在每次功能迭代時記錄修改原因，日後維護才知道當初的決策依據。初始化後，它會在 .claude 放入 Agent Skills、在 .specify 放規格流程的模板與腳本，開發時用 /speckit-constitution、/speckit-specify、/speckit-plan 等指令依序建立專案規則、規格與技術計畫。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">Spec-Kit 怎麼安裝？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>Spec-Kit 的指令列工具用 Python 寫成，要先裝好 Python（我撰文時需要 3.11 以上）和 uv，再執行 <code>uv tool install specify-cli --from git+https://github.com/github/spec-kit.git</code>。接著在專案資料夾輸入 <code>specify init 專案名稱 --integration claude</code> 建立專案。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">Spec-Kit 和 OpenSpec 差在哪？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>兩者都是規格驅動開發工具。我實際用下來，OpenSpec 用更短的步驟生成規格，人讀起來比較舒服；Spec-Kit 每個環節確認得更詳盡，規格更像是給 AI 參考的。我認為沒有哪個比較好，但規格大到一定程度時，人很難讀完。OpenSpec 的操作可以看<a href="https://deanlin.net/blog/202603/claude-code-openspec/">用 OpenSpec 規格驅動開發的實戰教學</a>。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">MCP 是什麼？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>MCP 是讓 AI Agent 能直接操作外部工具的外掛。例如在 Claude Code 安裝 Chrome DevTools 的 MCP 後，AI 可以操作 Chrome 做自動化測試；安裝 Hostinger 的 MCP 後，AI 可以查詢 VPS、部署專案、設定網域。過去每家雲端服務商的部署流程都不同，有了 MCP 就能用白話請 AI 處理。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">怎麼用 Hostinger MCP 讓 Claude Code 把專案部署到 VPS？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>在 Hostinger 建立 VPS（我選 Ubuntu 並開啟 Docker manager）後，到 API 頁面選擇 Claude Code、只勾選需要的權限，把 MCP 設定貼進 <code>~/.claude.json</code> 的 mcpServers，填入產生的 API token。重啟 Claude Code、用 /mcp 確認連線後，就能用白話請 AI 部署。API token 要保管好、不能外洩。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">用 AI 把專案部署上線後，要注意哪些問題？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>AI 把事情做完，不代表用的是好方案。我實測時因為 GitHub Repo 是私人的，AI 改用 rsync 把我電腦當下的檔案同步到 VPS，部署的不是 GitHub 上的版本；比較好的做法是設定唯讀的 Deploy Key，讓主機直接從 GitHub 拉程式碼。另外系統還沒有忘記密碼、信箱驗證功能，後端 API 也沒有 Rate Limit，可能被惡意流量吃光資源。</p>
+</div></div>
+  </details>
+</div>
 
 ]]></content:encoded>
     </item>

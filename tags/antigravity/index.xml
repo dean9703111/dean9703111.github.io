@@ -55,6 +55,22 @@
   </a>
 </div>
 
+<details class="fold">
+  <summary>
+    <span class="fold-title"><span class="fold-num">30</span>秒看重點</span>
+    <span class="fold-peek" aria-hidden="true">Skill 是什麼、跟 Rule 的差別、安裝現成 Skill、注意安全、自己建 Skill</span>
+    <span class="pm" aria-hidden="true"></span>
+  </summary>
+  <div class="fold-body"><ul>
+<li><span class="fold-k">Skill 是什麼</span><span class="fold-v">技能包，內含提示詞、程式腳本與參考資源，AI 讀名稱和描述後自行判斷使用時機</span></li>
+<li><span class="fold-k">跟 Rule 的差別</span><span class="fold-v">Rule 每次開新對話都會讀；Skill 匹配到任務才讀完整內容，能節省 Token</span></li>
+<li><span class="fold-k">安裝現成 Skill</span><span class="fold-v">到 SkillsMP 用英文關鍵字搜尋、複製指令安裝；但有 Skill 只是更好的起點，提示詞仍要具體</span></li>
+<li><span class="fold-k">注意安全</span><span class="fold-v">從信任的來源安裝，檢查 scripts 有沒有危險操作、SKILL.md 有沒有敏感指令</span></li>
+<li><span class="fold-k">自己建 Skill</span><span class="fold-v">裝好 Skill Development 後用白話描述需求，AI 產生初版，實測後再優化，也能用 Workflow 串起多個 Skill</span></li>
+</ul>
+</div>
+</details>
+
 <h2 class="h-nomark" id="--ruleworkflowskill-的使用場景">① Rule/Workflow/Skill 的使用場景<a class="h-anchor" href="#--ruleworkflowskill-%e7%9a%84%e4%bd%bf%e7%94%a8%e5%a0%b4%e6%99%af" aria-label="這個段落的連結"></a></h2>
 <p>為了方便大家了解 Skill 如何運作，我在 GitHub 有上傳一個練習用的專案：</p>
 <p><a href="https://github.com/dean9703111/ai-agent-skill-for-video-workflow">https://github.com/dean9703111/ai-agent-skill-for-video-workflow</a></p>
@@ -205,7 +221,7 @@
 
 <p>跟前面分享的 frontend-design 相比，他有根據不同網頁主題做優化；像這邊就有區分成教育類型的網頁、寵物服務的網頁、電子商務的網頁：</p>
 <p><img src="https://deanlin.net/blog/202602/antigravity-agent-skills/images/antigravity-agent-skills-19.webp" width="1400" height="812" alt="哪些地方有 Skill（圖 19）" loading="lazy" decoding="async"></p>
-<p>如果你想使用這個 Skill，在終端機的地方輸入 <code>npm install -g uipro-cli</code> ，然後輸入 <code>uipro init — ai antigravity</code>，你就會看到它安裝完畢了。</p>
+<p>如果你想使用這個 Skill，在終端機的地方輸入 <code>npm install -g uipro-cli</code> ，然後輸入 <code>uipro init --ai antigravity</code>，你就會看到它安裝完畢了。</p>
 <p>因為剛剛指定安裝到 antigravity，所以技能會被存在「.agents/skills」底下。</p>
 <p><img src="https://deanlin.net/blog/202602/antigravity-agent-skills/images/antigravity-agent-skills-20.webp" width="1400" height="812" alt="哪些地方有 Skill（圖 20）" loading="lazy" decoding="async"></p>
 <p>我們把資料夾展開看看，你會發現有一個「scripts」的資料夾，裡面有一些 Python 的程式，這些程式會在 SKILL 載入後，於不同的時機點被執行。</p>
@@ -323,6 +339,42 @@ STEP 2: 使用「reference-cards」的 Skill 用逐字稿生成參考字卡
   <figcaption><a href="https://www.tenlong.com.tw/products/9786264142083">https://www.tenlong.com.tw/products/9786264142083</a></figcaption>
 </figure>
 
+<hr>
+<h2 id="常見問題">常見問題<a class="h-anchor" href="#%e5%b8%b8%e8%a6%8b%e5%95%8f%e9%a1%8c" aria-label="這個段落的連結"></a></h2>
+
+<div class="post-faq">
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">Agent Skills 是什麼？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>Agent Skills 是給 AI Agent 用的技能包，裡面有精心設計過的提示詞、程式腳本（scripts）和參考資源（references）。AI 一開始只讀每個 Skill 的名稱與描述，收到指令後自行判斷要不要使用，匹配到了才完整閱讀 SKILL.md，因此能大幅節省 Token。我用它取代原本需要重複貼上的提示詞，例如把音訊檔轉成 SRT 字幕檔。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">Google Antigravity 的 Rules、Workflow、Skills 差在哪？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>Rules 是通用規則，每次開新對話都會讀，寫太多會浪費 Token、甚至造成幻覺；Workflow 用「/」主動呼叫，適合步驟明確的工作流；Skill 由 AI 依提示詞判斷要不要使用。我讓 Rules 只放通用規則，不同情境寫成 Skill，再用 Workflow 串起來，可參考 <a href="https://deanlin.net/blog/202601/antigravity-workflow-testing/">Workflow 實戰</a>。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">怎麼在 Google Antigravity 安裝別人做好的 Skill？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>可以到 SkillsMP 網站用英文關鍵字搜尋，例如想設計網頁就搜「frontend-design」，找到 Anthropic 官方建立的 Skill 後複製安裝指令，貼到 Antigravity 的終端機執行，再用鍵盤上下鍵與空白鍵選擇要裝的 Skill。執行指令前要先安裝 Node.js。我實測下來，光有 Skill 只是讓你有更好的起點，搭配具體的提示詞，成果才會明顯變好。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">使用別人分享的 Agent Skills 有什麼風險？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>Skill 底下的 scripts 會在你的電腦上執行，你無法確定其中是否含有惡意程式。我建議確認三件事：從信任的來源安裝，GitHub 上的可以先看 Star 數初步判斷；檢查 scripts 有沒有呼叫外部 URL、修改檔案、存取敏感資料等危險操作，看不懂可以請 AI 初步檢查；確認 SKILL.md 沒有敏感指令，例如把 .env 傳送到特定網址。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">怎麼建立自己的 Agent Skill？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>我會先安裝 Skill Development 這個 Skill，再開新對話用白話描述需求，例如用 Python 把音訊檔轉成 SRT 字幕、每行最多 22 字，AI 就會產生 SKILL.md 和腳本。SKILL.md 開頭的 Meta Data 是 AI 最先讀的，description 寫得越具體越容易被找到。做好後開新對話實測，不如預期就請 AI 優化。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">Agent Skills 裝越多，AI 就越強嗎？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>不會。我裝了兩個處理前端的 Skill，請 AI 生成網頁時兩個都會觸發，不但浪費 Token，還容易讓 AI 執行到一半卡住。同類型的技能建議擇優安裝一個，或合併成一個。網路上的 Skill 也不是每個都能讓 AI 變強，可以先用 Project 的方式獨立測試，確認有用又通用，再放到 Global Skill。</p>
+</div></div>
+  </details>
+</div>
+
 ]]></content:encoded>
     </item>
     <item>
@@ -366,6 +418,22 @@ STEP 2: 使用「reference-cards」的 Skill 用逐字稿生成參考字卡
 <p>④ 建立 Rule 保護主分支的技巧</p>
 <blockquote class="pullquote"><p><strong>記住，市場不會為爛產品買單；而加入自動化測試，是讓 Vibe Coding 的成果，從玩具走向產品的過程！</strong></p>
 </blockquote>
+<details class="fold">
+  <summary>
+    <span class="fold-title"><span class="fold-num">30</span>秒看重點</span>
+    <span class="fold-peek" aria-hidden="true">為什麼要測試、用 Workflow 寫測試、AI 也會出錯、GitHub Actions、保護主分支</span>
+    <span class="pm" aria-hidden="true"></span>
+  </summary>
+  <div class="fold-body"><ul>
+<li><span class="fold-k">為什麼要測試</span><span class="fold-v">AI 修好 A 功能可能改壞 B 功能；有測試才知道修改有沒有影響既有功能，出錯時也能快速定位</span></li>
+<li><span class="fold-k">用 Workflow 寫測試</span><span class="fold-v">五個步驟：建資料夾、照模板列測試清單給人審、寫測試程式、驗證後打勾、失敗最多重試 5 次</span></li>
+<li><span class="fold-k">AI 也會出錯</span><span class="fold-v">AI 給的測試案例可能有錯或多餘；看不懂的指令先問清楚，全部無腦按 Accept 可能出大事</span></li>
+<li><span class="fold-k">GitHub Actions</span><span class="fold-v">每個分支推送都自動跑測試，並產生可下載的覆蓋率報告；覆蓋率不必追求 100%</span></li>
+<li><span class="fold-k">保護主分支</span><span class="fold-v">用 Ruleset 設定測試通過才能合併，測試失敗時 pull request 的合併按鈕會變灰色</span></li>
+</ul>
+</div>
+</details>
+
 <hr>
 <h2 id="一不寫測試才會沒有時間">一、不寫測試，才會沒有時間<a class="h-anchor" href="#%e4%b8%80%e4%b8%8d%e5%af%ab%e6%b8%ac%e8%a9%a6%e6%89%8d%e6%9c%83%e6%b2%92%e6%9c%89%e6%99%82%e9%96%93" aria-label="這個段落的連結"></a></h2>
 <p>這邊我用 Vibe Coding 寫了一個有「登入頁、儀表板、管理後台、Mock API」的前端專案。</p>
@@ -538,7 +606,7 @@ If I ask for adjustments to code I have provided you, do not repeat all of my co
 <p>但我也在這邊跟大家說，<strong>AI 給予的測試案例，可能會有錯誤或者多餘的狀況，建議大家看一下</strong>。</p>
 <p>並提醒一下大家，<strong>如果你看不懂 AI 執行的指令，建議把指令複製起來詢問一下比較保險。全部無腦點擊 Accept，有可能會出大事</strong>。</p>
 <p>因為有時 AI 會執行一些危險的操作，之前就曾經有網友遇過 <strong>AI 直接把整個 D 槽硬碟刪除的悲劇</strong>：</p>
-<figure class="figure"><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-29.webp" width="1400" height="815" alt="【Antigravity Workflow 實戰】建立自動化測試，解決 Vibe Coding 痛點！（圖 2）" loading="lazy" decoding="async">
+<figure class="figure"><img src="https://deanlin.net/blog/202601/antigravity-workflow-testing/images/antigravity-workflow-testing-29.webp" width="1400" height="815" alt="【Antigravity Workflow 實戰】建立自動化測試，解決 Vibe Coding 痛點！（圖 3）" loading="lazy" decoding="async">
   <figcaption><a href="https://www.reddit.com/r/google_antigravity/comments/1p82or6/google_antigravity_just_deleted_the_contents_of/">https://www.reddit.com/r/google_antigravity/comments/1p82or6/google_antigravity_just_deleted_the_contents_of/</a></figcaption>
 </figure>
 
@@ -669,6 +737,42 @@ If I ask for adjustments to code I have provided you, do not repeat all of my co
   <figcaption><a href="https://www.tenlong.com.tw/products/9786264142083">https://www.tenlong.com.tw/products/9786264142083</a></figcaption>
 </figure>
 
+<hr>
+<h2 id="常見問題">常見問題<a class="h-anchor" href="#%e5%b8%b8%e8%a6%8b%e5%95%8f%e9%a1%8c" aria-label="這個段落的連結"></a></h2>
+
+<div class="post-faq">
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">用 Vibe Coding 開發，為什麼需要自動化測試？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>因為請 AI 解決一個問題，常常會把過去正常的功能改壞；功能越來越多，靠人工確認流程既浪費時間又容易遺漏；功能之間有相依性時，任何修改都可能引發連鎖影響。有了自動化測試，每次修改後就知道有沒有影響既有功能，遇到問題也能快速定位。依我十幾年的開發經驗，寫測試其實是在幫你加速開發。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">Google Antigravity 的 Workflow 是什麼？怎麼建立？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>Workflow 是讓 AI 依照你設計的步驟執行任務的工作流。在 Agent 面板「…」的「Customizations」建立，建在 Workspace 底下的只會在該專案執行；儲存後在對話窗按「/」就能呼叫。和 Rules、Skills 的差別可參考 <a href="https://deanlin.net/blog/202602/antigravity-agent-skills/">Antigravity Agent Skills 教學</a>。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">怎麼用 Google Antigravity 的 Workflow 讓 AI 寫測試程式？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>我設計的 gen-test-cases 工作流，先讓 AI 扮演軟體測試專家，再分五步：建立 doc/test 資料夾；照模板寫出測試案例清單，給人審過再繼續；依清單撰寫測試程式；驗證通過後回到清單打勾；失敗就重複撰寫與驗證，最多 5 次，仍失敗就討論原因。建議先放一個頁面的檔案，確認結果符合期待再放多個；不過執行次數一多，AI 可能會忽略重試上限。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">前端專案應該針對哪些情境寫測試？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>以我示範的登入系統為例，至少要涵蓋登入功能、API 回傳、角色權限、Token 驗證和介面差異：格式錯誤時前端要擋住、不呼叫後端 API；用 Mock API 模擬密碼錯誤、帳號不存在等失敗情境；沒有 Token 要導回登入頁；一般用戶不能看到或闖進管理後台。另外前端做的格式驗證，後端也不能少，因為知道 API 路徑的人可以繞過前端直接呼叫。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">怎麼用 GitHub Actions 自動執行測試？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>我直接請 AI 修改 GitHub Action：每個分支推送到 GitHub 都觸發一次自動化測試，測試完產生覆蓋率報告。推送後到 GitHub 的 Actions 分頁看結果，綠色勾勾代表成功；報告在 Summary 的 Artifacts 下載，解壓縮後打開 index.html 就能看到測試覆蓋率。覆蓋率不必追求 100%，重要的邏輯都有測到才是重點。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">怎麼設定 GitHub，讓測試通過才能合併到 main 分支？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>用 Ruleset 設定：在儲存庫 Settings 的 Rules 建立「New branch ruleset」，Enforcement status 切到 Active、目標選預設分支，勾選必須用 pull request 合併與「Require status checks to pass」，再用「Add Checks」加入 test。之後測試失敗的 pull request 就無法合併。</p>
+</div></div>
+  </details>
+</div>
+
 ]]></content:encoded>
     </item>
     <item>
@@ -698,6 +802,22 @@ If I ask for adjustments to code I have provided you, do not repeat all of my co
     <span class="yt-title">【Vibe Coding 學習地圖】用實戰帶你搞懂 Gemini、Google AI Studio、Antigravity 的使用情境</span>
   </a>
 </div>
+
+<details class="fold">
+  <summary>
+    <span class="fold-title"><span class="fold-num">30</span>秒看重點</span>
+    <span class="fold-peek" aria-hidden="true">Gemini 入門、AI Studio 進階、Antigravity 上線、API Key 風險、最需要的心態</span>
+    <span class="pm" aria-hidden="true"></span>
+  </summary>
+  <div class="fold-body"><ul>
+<li><span class="fold-k">Gemini 入門</span><span class="fold-v">打開瀏覽器用 Canvas 對話就能生成網頁，再用 Google Sites 免費發布，可以去掉 Gemini 浮水印</span></li>
+<li><span class="fold-k">AI Studio 進階</span><span class="fold-v">產出用 React 設計的前端專案，能做有 AI 功能的 App，並直接存到 GitHub 做版本控管</span></li>
+<li><span class="fold-k">Antigravity 上線</span><span class="fold-v">程式碼編輯器，下載 GitHub 專案後請 AI 補齊設定，再用 GitHub Pages 免費部署</span></li>
+<li><span class="fold-k">API Key 風險</span><span class="fold-v">純前端網頁按 F12 就查得到金鑰；綁定帳單後用多少算多少，額度沒設計好信用卡可能被刷爆</span></li>
+<li><span class="fold-k">最需要的心態</span><span class="fold-v">我教學時發現，學得好的人通常被某個痛點困擾很久，AI 給錯答案、改壞功能時，願意多試一步、多問一句</span></li>
+</ul>
+</div>
+</details>
 
 <hr>
 <h2 id="-一geminivibe-coding-起手式">一、Gemini：Vibe Coding 起手式<a class="h-anchor" href="#-%e4%b8%80geminivibe-coding-%e8%b5%b7%e6%89%8b%e5%bc%8f" aria-label="這個段落的連結"></a></h2>
@@ -973,6 +1093,42 @@ If I ask for adjustments to code I have provided you, do not repeat all of my co
   <figcaption><a href="https://www.tenlong.com.tw/products/9786264142083">https://www.tenlong.com.tw/products/9786264142083</a></figcaption>
 </figure>
 
+<hr>
+<h2 id="常見問題">常見問題<a class="h-anchor" href="#%e5%b8%b8%e8%a6%8b%e5%95%8f%e9%a1%8c" aria-label="這個段落的連結"></a></h2>
+
+<div class="post-faq">
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">Vibe Coding 是什麼？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>Vibe Coding 是用對話描述需求，讓 AI 幫你寫出網頁或 App，例如在 Gemini 用簡單的對話就能生成網頁。優勢是能在短時間快速迭代、驗證想法；但它不是一次就成功的工具，AI 可能把原本正常的功能改壞，專案變大後可以請 AI 撰寫測試程式，參考 <a href="https://deanlin.net/blog/202601/antigravity-workflow-testing/">Antigravity 自動化測試實戰</a>。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">Gemini、Google AI Studio、Antigravity 差在哪？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>三者適合不同階段。Gemini 適合入門，用 Canvas 對話就能生成單一 HTML 檔的網頁；Google AI Studio 偏進階，產出用 React 設計的前端專案，能做有 AI 功能的 App 並存到 GitHub；Antigravity 是偏專業應用的程式碼編輯器，我用它下載 GitHub 專案、請 AI 補齊設定後部署上線（流程見 <a href="https://deanlin.net/blog/202512/google-antigravity-full-stack/">Google Antigravity 全端教學</a>）。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">新手學 Vibe Coding，要從哪個 AI 工具開始？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>我建議從 Gemini 開始。它只要打開瀏覽器就能操作，在工具選擇 Canvas，用簡單的對話就能生成網頁，還能繼續請它調整連結、圖片等細節。雖然 Gemini 做出的純前端網頁別人可以輕易複製，但成就感是一切的起點，先做出成果，再往 Google AI Studio、Antigravity 進階。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">用 Gemini 做的網頁，可以直接放上 Gemini API Key 嗎？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>不建議。Gemini 建立的是純前端網頁，別人按下 F12 搜尋 apikey 就能取得你的金鑰。免費的 API Key 額度很少，正式使用勢必要綁定帳單、用多少算多少，額度沒設計好，信用卡可能被刷爆。同樣的道理，我也不建議隨意使用 Google AI Studio 的 Deploy app on Google Cloud，因為別人使用這個 App 時，帳單會算在你頭上。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">Gemini Canvas 做好的網頁怎麼分享？可以去掉 Gemini 的浮水印嗎？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>可以直接點分享，但頁面上下都會有 Gemini 的浮水印。我的做法是改用 Google Sites 免費建立網站來發布，原本上下的 Gemini 標籤就會消失。要注意的是，網頁裡的 AI 功能在 Google Sites 上會無法使用，因為它需要搭配 Gemini 的 API Key。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">Google AI Studio 做好的 App，怎麼免費部署上線？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>可以用 GitHub Pages 免費發布。我在 Google AI Studio 點「Save to GitHub」建立 Public 儲存庫，用 Antigravity 下載後請 AI 設定 package.json、GitHub Action 與 .gitignore，推送後在 GitHub 的 Pages 設定把部署來源選「GitHub Actions」。失敗就把錯誤訊息貼給 AI 排查。</p>
+</div></div>
+  </details>
+</div>
+
 ]]></content:encoded>
     </item>
     <item>
@@ -1001,6 +1157,22 @@ If I ask for adjustments to code I have provided you, do not repeat all of my co
     <span class="yt-title">【Google Antigravity 教學】把想法化為現實！用 Vibe Coding 完成輕量級全端專案</span>
   </a>
 </div>
+
+<details class="fold">
+  <summary>
+    <span class="fold-title"><span class="fold-num">30</span>秒看重點</span>
+    <span class="fold-peek" aria-hidden="true">Antigravity 是什麼、全端組合、實作專案、安全設定、適用範圍</span>
+    <span class="pm" aria-hidden="true"></span>
+  </summary>
+  <div class="fold-body"><ul>
+<li><span class="fold-k">Antigravity 是什麼</span><span class="fold-v">Google 推出的 AI 程式碼編輯器，Windows、Mac、Linux 都能裝，模型可選 Gemini、Claude、GPT</span></li>
+<li><span class="fold-k">全端組合</span><span class="fold-v">前端 React、後端 Google Apps Script、資料庫 Google Sheets，不需要伺服器、不用綁信用卡</span></li>
+<li><span class="fold-k">實作專案</span><span class="fold-v">像素風闖關問答遊戲：從 Google Sheets 隨機撈題目，成績交給 Apps Script 計算再寫回</span></li>
+<li><span class="fold-k">安全設定</span><span class="fold-v">終端機指令自動執行不要用 Turbo 模式、危險指令放黑名單；.env 不上傳，改在 GitHub 設定環境變數</span></li>
+<li><span class="fold-k">適用範圍</span><span class="fold-v">適合入門理解全端專案的核心概念，不適合邏輯複雜、高流量的使用場景</span></li>
+</ul>
+</div>
+</details>
 
 <hr>
 <h2 id="一全端架構快速入門">一、全端架構快速入門<a class="h-anchor" href="#%e4%b8%80%e5%85%a8%e7%ab%af%e6%9e%b6%e6%a7%8b%e5%bf%ab%e9%80%9f%e5%85%a5%e9%96%80" aria-label="這個段落的連結"></a></h2>
@@ -1137,14 +1309,14 @@ If I ask for adjustments to code I have provided you, do not repeat all of my co
 <li>程式自動生成資料夾（dist）</li>
 <li>log 檔</li>
 <li>暫存檔（.tmp）</li>
-<li>隱私檔（.nev）</li>
+<li>隱私檔（.env）</li>
 </ul>
 <h3 id="-設計-envexample">設計 .env.example<a class="h-anchor" href="#-%e8%a8%ad%e8%a8%88-envexample" aria-label="這個段落的連結"></a></h3>
 <p>雖然 .env 不可以上傳，但為了讓其他人知道可以如何使用這個專案，我會設計一個 .env.example 的範例檔：</p>
 <pre tabindex="0"><code>請幫我建立一個 .env.example 的範例檔
 </code></pre><h3 id="-設計-github-actions">設計 Github Actions<a class="h-anchor" href="#-%e8%a8%ad%e8%a8%88-github-actions" aria-label="這個段落的連結"></a></h3>
 <p>另外因為我們想要在 GitHub 部署，所以這邊我也請 AI 協助設計對應的工作流</p>
-<pre tabindex="0"><code>請設計能自動部署到 Github Pages 的 Action，會使用到的環境變數請參考 .env.exmaple 檔
+<pre tabindex="0"><code>請設計能自動部署到 Github Pages 的 Action，會使用到的環境變數請參考 .env.example 檔
 並將操作流程更新到 README.md 文件
 </code></pre><hr>
 <h2 id="五用-github-pages-免費發布網頁">五、用 GitHub Pages 免費發布網頁<a class="h-anchor" href="#%e4%ba%94%e7%94%a8-github-pages-%e5%85%8d%e8%b2%bb%e7%99%bc%e5%b8%83%e7%b6%b2%e9%a0%81" aria-label="這個段落的連結"></a></h2>
@@ -1208,6 +1380,42 @@ If I ask for adjustments to code I have provided you, do not repeat all of my co
 <figure class="figure"><img src="https://deanlin.net/blog/202512/google-antigravity-full-stack/images/google-antigravity-full-stack-16.webp" width="1400" height="914" alt="林鼎淵著作《工程師下班有約：企業內訓講師帶你認清職涯真相！》" loading="lazy" decoding="async">
   <figcaption><a href="https://www.tenlong.com.tw/products/9786264142083">https://www.tenlong.com.tw/products/9786264142083</a></figcaption>
 </figure>
+
+<hr>
+<h2 id="常見問題">常見問題<a class="h-anchor" href="#%e5%b8%b8%e8%a6%8b%e5%95%8f%e9%a1%8c" aria-label="這個段落的連結"></a></h2>
+
+<div class="post-faq">
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">Google Antigravity 是什麼？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>Google Antigravity 是 Google 推出的 AI 程式碼編輯器，Windows、Mac、Linux 都能安裝，介面和 VS Code、Cursor 相近。在 Agent 對話框貼上需求就能讓 AI 生成專案，模型可選 Gemini、Claude 與 GPT。我撰文時（2025 年）登入 Google 帳號就能免費使用。入門可以先看 <a href="https://deanlin.net/blog/202512/vibe-coding-learning-map/">Vibe Coding 學習地圖</a>。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">Google Antigravity 的 Rules 要怎麼設定？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>點右側 Agent 面板的「…」，選「Customizations」，在 Rules 選 Global，寫下的規則就會在所有專案生效；只想套用在目前專案的規則（例如程式碼規範），則設定在 Workspace。我自己會貼上一份 Cursor 內部員工分享的通用 Rules，再加一行「Always respond in 繁體中文」，讓 AI 固定用繁體中文回答。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">用 Google Antigravity 時，怎麼避免 AI Agent 亂執行指令？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>原則是不要完全賦權給 AI Agent。終端機指令的自動執行（Terminal Command Auto Execution）不建議設成 Turbo 模式，這個模式只建議在獨立的容器內使用；另外可以編輯 Deny List Terminal Commands，把不希望 AI 執行的指令放進黑名單。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">不會寫後端，可以用 Vibe Coding 做全端專案嗎？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>可以。我示範的組合是前端 React、後端用打開瀏覽器就能用的 Google Apps Script、資料庫用 Google Sheets，不需要伺服器、不用綁信用卡，還能免費部署到 GitHub Pages。我用它做了闖關問答遊戲，題目從 Google Sheets 隨機撈取、成績由 Apps Script 計算後寫回。這套架構適合理解全端概念，不適合邏輯複雜、高流量的場景。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">用 Google Antigravity 做的專案，部署到 GitHub Pages 前要準備哪些設定？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>先設計 .gitignore 排除 node_modules、dist、log、暫存檔和 .env 隱私檔，再建立 .env.example 範例檔，並請 AI 設計自動部署的 GitHub Actions。上傳後在 GitHub 的「Secrets and variables」設定環境變數，隱私的放 Secrets、其餘放 Variables，再 Re-run all jobs 讓設定生效。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">用 Vibe Coding 寫程式，還需要懂前端、後端和資料庫嗎？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>需要。過去 AI 寫錯程式會跑不動，你會知道它錯了；現在它能寫出「看起來能動」的工具，畫面和功能都正常，背後的邏輯卻可能有問題，或者你看到的只是假資料。沒有前後端概念、不了解資料庫如何運作，就沒有能力判斷 AI 給的結果是否正確。至於工具，選最順手的主流工具就好，完成專案的關鍵在人，而不是工具。</p>
+</div></div>
+  </details>
+</div>
 
 ]]></content:encoded>
     </item>

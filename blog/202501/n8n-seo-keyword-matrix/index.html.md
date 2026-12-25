@@ -2,7 +2,7 @@
 
 - 作者：林鼎淵（Dean Lin）
 - 網址：https://deanlin.net/blog/202501/n8n-seo-keyword-matrix/
-- 發布：2025-01-14（更新：2025-01-19）
+- 發布：2025-01-14（更新：2026-12-25）
 - 主題：AI 實戰
 - 系列：n8n 自動化
 - 標籤：n8n、n8n Workflow、Google Sheet API、Google Search、SEO
@@ -98,6 +98,32 @@
 **想將 AI 導入自己的職場與生活嗎？歡迎[購買筆者出版的新書](https://www.books.com.tw/products/0011004216)**，幫助您**在 AI 的浪潮中站穩腳步，並在未來的職場競爭中佔據優勢！**
 
   [https://www.books.com.tw/products/0011004216](https://www.books.com.tw/products/0011004216)
+
+## 常見問題
+
+    Q
+
+### SEO 關鍵字矩陣是什麼？怎麼用 n8n 自動建立？
+
+    ASEO 關鍵字矩陣是找出大量關鍵字的一種方法：用 Google Search 取得關鍵字的「相關搜尋字詞」，再整理成關鍵字矩陣。手動做要一直複製貼上，所以我用 n8n 做成自動化流程：讀取 Google Sheet 裡的關鍵字，替每個關鍵字建立一個工作表並查詢相關搜尋字詞，再拿結果做第二層搜尋，最後分組、逐行寫回 Google Sheet。
+
+    Q
+
+### n8n 的 SEO 關鍵字矩陣範本要怎麼使用？
+
+    A把我放在 GitHub 的範本貼到 n8n 的 Workflow，在 Google Sheet 的「工作表1」第一欄填上關鍵字，再到 set_google_sheet_info 節點貼上試算表網址、替 Google Sheets 節點選好 Credential，按「Test workflow」就會產生關鍵字矩陣。我建議把 n8n 裝在本地，可參考 [n8n 的 Docker 本地安裝教學](https://deanlin.net/blog/202501/n8n-docker-local-setup/)。
+
+    Q
+
+### n8n 要怎麼連接 Google Sheets？
+
+    A要先在 Google Cloud Console 建立 OAuth 憑證。我在 2025 年的步驟：建立專案、啟用 Google Sheets API、發布 OAuth consent screen，再建立 OAuth Client ID，把 Client ID 和 Client secret 貼回 n8n，點「Sign in with Google」授權。Secret 權限很大，千萬不要外洩。
+
+    Q
+
+### 用 n8n 大量寫入 Google Sheet 要注意什麼？
+
+    A要避免太頻繁呼叫 API。我的做法是用迴圈逐行寫入，每寫一行前先等待 2.5 秒，寫入前也先過濾掉無法寫入的值。另外，Loop Over Items 重複執行時會累計之前的資料，查詢結果也可能是空陣列，這兩種情況都要另外加節點處理，流程才不會出錯；重置迴圈的做法可以參考 [n8n 重要節點的使用情境](https://deanlin.net/blog/202501/n8n-core-nodes/)。
 
 ---
 

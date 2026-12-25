@@ -2,7 +2,7 @@
 
 - 作者：林鼎淵（Dean Lin）
 - 網址：https://deanlin.net/blog/202510/cursor-vibe-coding-end-to-end/
-- 發布：2025-10-18
+- 發布：2025-10-18（更新：2026-12-25）
 - 主題：AI 實戰
 - 系列：Cursor 教學
 - 標籤：Vibe Coding、Cursor、AI、Node.js、GitHub Pages
@@ -19,6 +19,15 @@
 在最後會分析整個專案架構，帶大家了解 **AI Agent 到底幫我們做了哪些事；**並透過 **GitHub Pages 發布專案**，讓你完成的網頁可以直接分享給朋友。
 
 這篇是 Cursor 教學系列的第 3 篇，把前兩篇學到的東西串成一個完整專案；整個系列的學習地圖，請看 [Cursor 教學系列](https://deanlin.net/series/cursor/)。
+
+    30秒看重點
+    完整流程、第一個專案、先寫規格、固定一套框架、免費上線
+
+- 完整流程釐清需求、設計 Rules、AI Agent 實作、修問題與加功能、看懂專案架構、用 GitHub Pages 發布，共六步
+- 第一個專案從純前端網頁的最小可行性方案開始，不碰後端與資料庫，資安風險低，做完就能分享給朋友
+- 先寫規格先用 Ask 模式討論功能，整理成 Markdown 規格存進 idea 資料夾，再讓 Agent 動手，成功率才會上升
+- 固定一套框架不熟就先挑一套固定使用，例如 React + Material UI，因為每套框架與元件庫會遇到的坑都不一樣
+- 免費上線用 GitHub Actions 部署到 GitHub Pages，Actions 分頁出現綠色勾勾就成功，失敗就把錯誤訊息貼給 AI
 
 > 建議搭配影片觀看實際的操作步驟。
 
@@ -298,11 +307,11 @@
 
 ### node_modules
 
-「dependencies、devDependencies」列出的套件，都會被安裝到 node_moodules 的資料夾當中。
+「dependencies、devDependencies」列出的套件，都會被安裝到 node_modules 的資料夾當中。
 
-以 Node.js 的專案來說，通常體積最大的就是 node_moodules 這個資料夾。
+以 Node.js 的專案來說，通常體積最大的就是 node_modules 這個資料夾。
 
-因為套件版本已經有 package.json 控管，所以我們並不會把 node_moodules 上傳到 Git。
+因為套件版本已經有 package.json 控管，所以我們並不會把 node_modules 上傳到 Git。
 
 至於如何把他從 Git 版控中移除，就要談到 .gitignore 這個檔案了
 
@@ -321,7 +330,7 @@
 
 ## ⑥ 用 GitHub Pages 免費發布網頁
 
-確認專案都符合需求後，我們可以透過 GitHub Pages 發布專案，具體的執行流程可以參考專案中 「.github/workflow」 底下的 「deploy.yml」 設定檔。
+確認專案都符合需求後，我們可以透過 GitHub Pages 發布專案，具體的執行流程可以參考專案中 「.github/workflows」 底下的 「deploy.yml」 設定檔。
 
 在 GitHub 建立 Repository 後，會根據這邊設計的流程來發布專案。
 
@@ -388,6 +397,44 @@ Push 後我們回到 GitHub 網頁，刷新一下頁面，如果能看到專案�
   [https://www.tenlong.com.tw/products/9786264142083](https://www.tenlong.com.tw/products/9786264142083)
 
 延伸閱讀：[AI 實戰](https://deanlin.net/categories/ai/)
+
+## 常見問題
+
+    Q
+
+### 用 Cursor 做 Vibe Coding，從需求到部署上線的完整流程是什麼？
+
+    A我分成六個步驟：先和 AI 釐清需求，整理成專案規格；設計專案的 Rules，讓 AI 知道做事的邏輯；開新對話，讓 AI Agent 參考規格與規則開發；接著解決問題、優化外觀、新增功能；再看懂 AI 生成的專案架構；最後用 GitHub Pages 免費發布網頁。我用這套流程做出自己錄影用的提詞器，專案規模雖小，做大型專案時的底層邏輯與流程也一樣。
+
+    Q
+
+### Vibe Coding 的第一個專案適合做什麼？
+
+    A我建議沒有程式背景的人，先做一個「純前端網頁」，並以最小可行性方案（MVP）規劃，目標最好是自己真的會用到的工具。純前端不涉及後端與資料庫，比較沒有資訊安全、隱私外洩的問題，完成後還能直接把網址分享給朋友。不要想一口氣做出大型專案，否則結果不是不會動，就是問題一堆，範圍小也比較好釐清錯誤。
+
+    Q
+
+### Cursor 的 Ask 模式和 Agent 模式該怎麼搭配？
+
+    A我的做法是先討論、再動手。釐清網站需要哪些功能時，先切換到 Ask 模式和 AI 討論，請它把功能分成必要與次要，再轉成前端工程師看得懂的設計規格；確認規劃後才切換到 Agent 模式，請它把結論存成 Markdown 規格檔，再開新對話請 AI Agent 參考規格實作。
+
+    Q
+
+### 請 AI 寫程式之前，為什麼要先寫規格和專案 Rules？
+
+    A因為目標越明確、要解決的問題越具體，你對生成結果的掌握度就越高，Vibe Coding 的成功率才會上升。規格存成文件，可以手動編輯細節，開發時也能回頭查看設計，你幾乎不會去翻過去的對話。專案 Rules 我會寫明使用的框架與元件庫（例如 React + Material UI）、RWD、.gitignore、README 和部署方式；不熟框架就固定用一套，因為每套框架與元件庫會遇到的坑都不一樣。
+
+    Q
+
+### AI 做出來的網頁一片空白或出錯，該怎麼辦？
+
+    A先接受這很正常，生成式 AI 的結果本來就充滿隨機性，規格寫得再仔細也可能不如預期。網頁空白時，可以按 F12 查看主控台的錯誤訊息，再把錯誤或問題描述給 AI；我會把問題分成外型和功能兩類，具體寫出哪個操作出了什麼狀況。另外專案產生完畢後，我會用新的 Cursor 視窗開啟它，避免原本為了產生專案而寫的規格與規則讓 AI 混亂。
+
+    Q
+
+### 怎麼把 Cursor 做的網頁免費發布到 GitHub Pages？
+
+    A我在專案 Rules 裡要求用 GitHub Actions 部署，AI 就會產生 deploy.yml。接著建立 Public 的 Repository 並 Push 專案，到 Actions 分頁看部署狀況，綠色勾勾代表成功，失敗就把錯誤貼給 AI。Git 安裝見 [Cursor 必裝工具](https://deanlin.net/blog/202509/cursor-productivity-extensions/)。
 
 ---
 

@@ -2,7 +2,7 @@
 
 - 作者：林鼎淵（Dean Lin）
 - 網址：https://deanlin.net/blog/202509/cursor-productivity-extensions/
-- 發布：2025-09-28（更新：2025-12-21）
+- 發布：2025-09-28（更新：2026-12-25）
 - 主題：AI 實戰
 - 系列：Cursor 教學
 - 標籤：Cursor、AI Agent、Git、Node.js、Python
@@ -17,6 +17,15 @@
 你也不用煩惱該使用哪個套件，以及套件該如何使用；因為安裝好這些工具後，AI Agent 會根據你提出的需求，自行判斷這些工具使用的時機點。
 
 這篇是 Cursor 教學系列的第 2 篇，接在入門設定之後，幫 AI Agent 裝上更多工具；整個系列的學習地圖，請看 [Cursor 教學系列](https://deanlin.net/series/cursor/)。
+
+    30秒看重點
+    為什麼要裝、Python 讀文件、Node.js 做網頁、Git 救回改壞、電腦規格
+
+- 為什麼要裝不是要你寫程式，而是讓 AI Agent 有更多工具可用；裝好後它會依需求自己判斷什麼時候用哪一個
+- Python 讀文件讓 Cursor 讀得到 Word、PPT、PDF 的文字與圖片，還能用 Selenium 寫爬蟲，抓下 ChatGPT 分享的對話
+- Node.js 做網頁建議用 NVM 安裝；有了它，AI 就能用 React 等前端框架，做出更專業、好擴充的個人形象網站
+- Git 救回改壞滿意就 commit、Push 到 GitHub；AI 改壞又救不回來時，在 Source Control 放棄全部變更就好
+- 電腦規格同樣的指令有人卡住，常是硬體瓶頸；我用 Intel i7、16 GB 記憶體、SSD 的 Windows 電腦就夠用
 
 > 建議搭配影片觀看實際的操作步驟。
 
@@ -58,7 +67,7 @@ python --version
 
 如果有出現版號，就代表有順利安裝，接下來讓我們進入到實戰階段。
 
-> 若輸入 `python –version` 沒有反應，請改用 `python3 –version`
+> 若輸入 `python --version` 沒有反應，請改用 `python3 --version`
 
 ### 提取文件資訊
 
@@ -159,7 +168,7 @@ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
 
 nvm 安裝完成後，開啟終端機輸入 `nvm -v`，確認有成功安裝：
 
-接下來輸入 `nvm install –lts` 來安裝最新版本的 Node.js
+接下來輸入 `nvm install --lts` 來安裝最新版本的 Node.js
 
 安裝完畢後，輸入 `node -v` 便可檢視剛剛安裝與現在使用的對應版本
 
@@ -355,6 +364,44 @@ git fetch：抓取遠端最新狀態
   [https://www.tenlong.com.tw/products/9786264142083](https://www.tenlong.com.tw/products/9786264142083)
 
 延伸閱讀：[AI 實戰](https://deanlin.net/categories/ai/)
+
+## 常見問題
+
+    Q
+
+### 用 Cursor 做 Vibe Coding，為什麼要安裝 Python、Node.js、Git？
+
+    A安裝這些工具不是要你變成程式設計師，而是讓 AI Agent 有更多工具解決問題，它會依需求自行判斷使用時機。Python 用來讀取 Word、PPT、PDF 與網路爬蟲，Node.js 讓 AI 用前端框架做出更專業的網頁，Git 則能在 AI 把程式改壞時救回來。入門可先看 [Cursor 入門教學](https://deanlin.net/blog/202509/cursor-getting-started/)。
+
+    Q
+
+### Cursor 可以讀 Word、PPT、PDF 檔案嗎？
+
+    A可以，但要先安裝 Python。我撰文時（2025 年），Cursor 預設只能檢索 Markdown、txt 等文字檔或程式碼，無法直接讀 Word、PPT、PDF。我請 AI Agent 把資料夾裡文件的文字取出存成 Markdown、圖片另存資料夾，它會自己安裝套件、寫程式提取；之後把 Markdown 資料夾拖進對話框，就能把 Cursor 當 RAG 工具統整資料。
+
+    Q
+
+### Cursor 能幫忙寫網頁爬蟲嗎？
+
+    A可以，但指令要非常明確。我實測請 AI Agent 用 Selenium 模擬 Chrome 瀏覽器設計爬蟲，並提醒它這個網頁有反爬蟲設計、開啟後要先等 5 秒讓元素渲染，結果成功抓到 NotebookLM 解析錯誤的 ChatGPT 分享對話，存成 Markdown。這次能成功是建立在指令明確之上；如果沒有網路爬蟲的基礎概念，AI 的失敗率非常高。
+
+    Q
+
+### 用 Cursor 做網頁，為什麼要安裝 Node.js？要怎麼裝？
+
+    A沒有 Node.js 時，請 Cursor 做形象網頁通常只會用簡單的 HTML 和 CSS；裝了 Node.js 就能用 Vue、React、Angular 等前端框架，做出更符合現代審美、好擴充的網站。我建議用 NVM 安裝，方便切換版本：Mac 用指令、Windows 下載 nvm-windows 安裝檔，再輸入 nvm install –lts，用 node -v 確認。
+
+    Q
+
+### Vibe Coding 時 AI 把程式改壞了怎麼辦？
+
+    A我建議安裝 Git 做版本控制，並註冊 GitHub 帳號管理專案。每次對結果滿意，就在 Cursor 的 Source Control 提交（commit）保存一版，再 Push 到 GitHub；commit 的說明可以自己寫，也能按星星按鈕讓 AI 產生。如果 AI 把功能改壞了、後續對話也救不回來，可以在 Source Control 直接放棄全部變更，回到上一個保存的版本。
+
+    Q
+
+### 用 Cursor 做 Vibe Coding，電腦規格會有影響嗎？
+
+    A會。我在工作坊發現，同樣的指令有些學員很快就有結果，有些則容易卡住，瓶頸常出在電腦硬體。Vibe Coding 需要索引專案、執行指令、編譯程式，記憶體、CPU 或硬碟較差，每一步都要花更多時間，有時不是 AI 做不出來，而是慢到你以為它卡住了。電腦不需要買太好，我用 Intel i7、16 GB 記憶體、SSD 硬碟的 Windows 電腦就很夠用。
 
 ---
 

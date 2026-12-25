@@ -2,7 +2,7 @@
 
 - 作者：林鼎淵（Dean Lin）
 - 網址：https://deanlin.net/blog/202609/spec-kit-claude-code-hostinger/
-- 發布：2026-09-17
+- 發布：2026-09-17（更新：2026-12-25）
 - 主題：AI 實戰
 - 系列：Claude Code 實戰
 - 標籤：Claude Code、Spec Kit、GitHub Spec Kit、全端工程師、Hostinger
@@ -27,6 +27,15 @@
 所以這篇文章要分享用「規格驅動開發（SDD）」的技巧，會透過 Spec-Kit 這個工具，幫大家把模糊的需求變成具體的規格。
 
 並在每次功能迭代時，記錄為何要做這次的修改，這樣未來維護時，才知道當初的決策依據。
+
+    30秒看重點
+    Spec-Kit 是什麼、開發流程、用 MCP 部署、和 OpenSpec 比、上線後的隱患
+
+- Spec-Kit 是什麼把模糊需求變成具體規格的工具，每次迭代都記錄修改原因；這篇用它從零做出有註冊登入、排行榜的網頁割草遊戲
+- 開發流程依序執行 constitution、specify、clarify、plan、tasks、implement 六個指令，需要時再用 analyze 交叉檢查；實作跑了一個多小時
+- 用 MCP 部署安裝 Hostinger MCP 後，用白話請 Claude Code 把前端、後端、資料庫部署到 VPS，並設定好專屬網域
+- 和 OpenSpec 比OpenSpec 步驟較短、規格人讀起來較舒服；Spec-Kit 每個環節確認得更詳盡，規格更像給 AI 參考的
+- 上線後的隱患AI 用 rsync 部署的是電腦當下的狀態而非 GitHub 版本，系統也還沒有忘記密碼功能，後端 API 沒有呼叫限制
 
 > 完整的 Demo，可以觀看 YT 喔 👉
 > 對 AI 應用感興趣的朋友，歡迎按下訂閱按鈕，未來我計畫分享一系列 AI 工具的應用教學。
@@ -106,7 +115,7 @@ nvm -v; node -v; git -v; docker -v
 
 接下來要安裝 Python 與 uv，因為 Spec-Kit 的指令列工具是用 Python 寫的
 
-首先在終端機輸入 `python3 –version`，要 3.11 以上，太舊或找不到就到官網裝最新版
+首先在終端機輸入 `python3 --version`，要 3.11 以上，太舊或找不到就到官網裝最新版
 
 [https://www.python.org/downloads/](https://www.python.org/downloads/)
 
@@ -124,7 +133,7 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 
 ```
 
-裝完開啟一個新的終端機，輸入 `uv –version`，出現版號就代表你成功嚕
+裝完開啟一個新的終端機，輸入 `uv --version`，出現版號就代表你成功嚕
 
 ### 安裝 Spec-Kit，建立專案
 
@@ -690,6 +699,44 @@ AI 能完善你提出的需求，但有更多問題在遇到之前你可能根�
 好的，今天的分享就到這邊，如果這個系列有給你啟發與幫助；別忘了按讚、訂閱，並把文章分享給需要的朋友。
 
   [https://www.tenlong.com.tw/products/9786264142083](https://www.tenlong.com.tw/products/9786264142083)
+
+## 常見問題
+
+    Q
+
+### Spec-Kit 是什麼？
+
+    ASpec-Kit 是規格驅動開發工具，能把模糊的需求變成具體的規格，並在每次功能迭代時記錄修改原因，日後維護才知道當初的決策依據。初始化後，它會在 .claude 放入 Agent Skills、在 .specify 放規格流程的模板與腳本，開發時用 /speckit-constitution、/speckit-specify、/speckit-plan 等指令依序建立專案規則、規格與技術計畫。
+
+    Q
+
+### Spec-Kit 怎麼安裝？
+
+    ASpec-Kit 的指令列工具用 Python 寫成，要先裝好 Python（我撰文時需要 3.11 以上）和 uv，再執行 `uv tool install specify-cli --from git+https://github.com/github/spec-kit.git`。接著在專案資料夾輸入 `specify init 專案名稱 --integration claude` 建立專案。
+
+    Q
+
+### Spec-Kit 和 OpenSpec 差在哪？
+
+    A兩者都是規格驅動開發工具。我實際用下來，OpenSpec 用更短的步驟生成規格，人讀起來比較舒服；Spec-Kit 每個環節確認得更詳盡，規格更像是給 AI 參考的。我認為沒有哪個比較好，但規格大到一定程度時，人很難讀完。OpenSpec 的操作可以看[用 OpenSpec 規格驅動開發的實戰教學](https://deanlin.net/blog/202603/claude-code-openspec/)。
+
+    Q
+
+### MCP 是什麼？
+
+    AMCP 是讓 AI Agent 能直接操作外部工具的外掛。例如在 Claude Code 安裝 Chrome DevTools 的 MCP 後，AI 可以操作 Chrome 做自動化測試；安裝 Hostinger 的 MCP 後，AI 可以查詢 VPS、部署專案、設定網域。過去每家雲端服務商的部署流程都不同，有了 MCP 就能用白話請 AI 處理。
+
+    Q
+
+### 怎麼用 Hostinger MCP 讓 Claude Code 把專案部署到 VPS？
+
+    A在 Hostinger 建立 VPS（我選 Ubuntu 並開啟 Docker manager）後，到 API 頁面選擇 Claude Code、只勾選需要的權限，把 MCP 設定貼進 `~/.claude.json` 的 mcpServers，填入產生的 API token。重啟 Claude Code、用 /mcp 確認連線後，就能用白話請 AI 部署。API token 要保管好、不能外洩。
+
+    Q
+
+### 用 AI 把專案部署上線後，要注意哪些問題？
+
+    AAI 把事情做完，不代表用的是好方案。我實測時因為 GitHub Repo 是私人的，AI 改用 rsync 把我電腦當下的檔案同步到 VPS，部署的不是 GitHub 上的版本；比較好的做法是設定唯讀的 Deploy Key，讓主機直接從 GitHub 拉程式碼。另外系統還沒有忘記密碼、信箱驗證功能，後端 API 也沒有 Rate Limit，可能被惡意流量吃光資源。
 
 ---
 

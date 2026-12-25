@@ -110,6 +110,32 @@
   <figcaption><a href="https://www.books.com.tw/products/0011004216">https://www.books.com.tw/products/0011004216</a></figcaption>
 </figure>
 
+<hr>
+<h2 id="常見問題">常見問題<a class="h-anchor" href="#%e5%b8%b8%e8%a6%8b%e5%95%8f%e9%a1%8c" aria-label="這個段落的連結"></a></h2>
+
+<div class="post-faq">
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">SEO 關鍵字矩陣是什麼？怎麼用 n8n 自動建立？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>SEO 關鍵字矩陣是找出大量關鍵字的一種方法：用 Google Search 取得關鍵字的「相關搜尋字詞」，再整理成關鍵字矩陣。手動做要一直複製貼上，所以我用 n8n 做成自動化流程：讀取 Google Sheet 裡的關鍵字，替每個關鍵字建立一個工作表並查詢相關搜尋字詞，再拿結果做第二層搜尋，最後分組、逐行寫回 Google Sheet。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">n8n 的 SEO 關鍵字矩陣範本要怎麼使用？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>把我放在 GitHub 的範本貼到 n8n 的 Workflow，在 Google Sheet 的「工作表1」第一欄填上關鍵字，再到 set_google_sheet_info 節點貼上試算表網址、替 Google Sheets 節點選好 Credential，按「Test workflow」就會產生關鍵字矩陣。我建議把 n8n 裝在本地，可參考 <a href="https://deanlin.net/blog/202501/n8n-docker-local-setup/">n8n 的 Docker 本地安裝教學</a>。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">n8n 要怎麼連接 Google Sheets？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>要先在 Google Cloud Console 建立 OAuth 憑證。我在 2025 年的步驟：建立專案、啟用 Google Sheets API、發布 OAuth consent screen，再建立 OAuth Client ID，把 Client ID 和 Client secret 貼回 n8n，點「Sign in with Google」授權。Secret 權限很大，千萬不要外洩。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">用 n8n 大量寫入 Google Sheet 要注意什麼？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>要避免太頻繁呼叫 API。我的做法是用迴圈逐行寫入，每寫一行前先等待 2.5 秒，寫入前也先過濾掉無法寫入的值。另外，Loop Over Items 重複執行時會累計之前的資料，查詢結果也可能是空陣列，這兩種情況都要另外加節點處理，流程才不會出錯；重置迴圈的做法可以參考 <a href="https://deanlin.net/blog/202501/n8n-core-nodes/">n8n 重要節點的使用情境</a>。</p>
+</div></div>
+  </details>
+</div>
+
 ]]></content:encoded>
     </item>
   </channel>

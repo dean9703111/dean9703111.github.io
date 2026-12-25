@@ -24,6 +24,21 @@
 <p>所以今天想跟大家分享一款能離線或在內網使用的 AI 工具 ── PrivateGPT，在搭配 llama 這個開源模型後，儘管他不像 ChatGPT 那麼學識淵博，但在基礎對話與文件檢索的能力上已經足夠日常工作使用。</p>
 <p>開始閱讀前先提醒一下大家，這個工具的安裝有點複雜，建議具備相關程式背景知識，過程遇到非預期的錯誤實屬正常。</p>
 <p>儘管<a href="https://python-poetry.org/docs/#installing-with-the-official-installer">官網文件</a>很詳細，但總是有文件外的問題發生，做好心理準備後就可以開始了！</p>
+<details class="fold">
+  <summary>
+    <span class="fold-title"><span class="fold-num">30</span>秒看重點</span>
+    <span class="fold-peek" aria-hidden="true">PrivateGPT 是什麼、安裝難度、實測結果、RAG 常見問題</span>
+    <span class="pm" aria-hidden="true"></span>
+  </summary>
+  <div class="fold-body"><ul>
+<li><span class="fold-k">PrivateGPT 是什麼</span><span class="fold-v">能離線或在內網使用的 AI 工具，搭配 llama 開源模型，可以針對上傳的文件問答、搜尋、摘要</span></li>
+<li><span class="fold-k">安裝難度</span><span class="fold-v">我在 2024 年用 Mac 安裝，需要 Python、Git、Poetry、Ollama 等工具，過程有點複雜，建議有程式背景</span></li>
+<li><span class="fold-k">實測結果</span><span class="fold-v">上傳 10 份模擬會議記錄測試 RAG，當時體驗是「尚可使用」，跟 NotebookLM 相比還有很大的差距</span></li>
+<li><span class="fold-k">RAG 常見問題</span><span class="fold-v">不懂裝懂、沒抓到正確答案、回答不全面、答案錯誤或矛盾，可以靠提示詞、縮小範圍、資料清洗改善</span></li>
+</ul>
+</div>
+</details>
+
 <pre tabindex="0"><code>文章大綱
 
 一、安裝前置環境（Python、Terminal、Git、VSCode）
@@ -56,7 +71,7 @@
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -sSL https://install.python-poetry.org | python3 -
 </span></span></code></pre></div><p><img src="https://deanlin.net/blog/202412/privategpt-llama-offline-rag/images/privategpt-llama-offline-rag-02.webp" width="1400" height="1019" alt="二、安裝 PrivateGPT（圖 2）" loading="lazy" decoding="async"></p>
 <p>將 Poetry 加入你的指令，並確認他安裝成功。</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>export <span style="color:#79c0ff">PATH</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;/Users/lindingyuan/.local/bin:</span><span style="color:#79c0ff">$PATH</span><span style="color:#a5d6ff">&#34;</span>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>export <span style="color:#79c0ff">PATH</span><span style="color:#ff7b72;font-weight:bold">=</span><span style="color:#a5d6ff">&#34;</span><span style="color:#79c0ff">$HOME</span><span style="color:#a5d6ff">/.local/bin:</span><span style="color:#79c0ff">$PATH</span><span style="color:#a5d6ff">&#34;</span>
 </span></span><span style="display:flex;"><span>poetry --version
 </span></span></code></pre></div><p><img src="https://deanlin.net/blog/202412/privategpt-llama-offline-rag/images/privategpt-llama-offline-rag-03.webp" width="1400" height="190" alt="二、安裝 PrivateGPT（圖 3）" loading="lazy" decoding="async"></p>
 <p><strong>STEP 3</strong>：安裝 <code>make</code> 來跑 scripts</p>
@@ -107,7 +122,7 @@
 <h2 id="六安裝過程可能會遇到的問題">六、安裝過程可能會遇到的問題<a class="h-anchor" href="#%e5%85%ad%e5%ae%89%e8%a3%9d%e9%81%8e%e7%a8%8b%e5%8f%af%e8%83%bd%e6%9c%83%e9%81%87%e5%88%b0%e7%9a%84%e5%95%8f%e9%a1%8c" aria-label="這個段落的連結"></a></h2>
 <p>最後分享筆者在安裝過程中遇到的問題。</p>
 <p><strong>問題</strong>：執行 <code>make run</code> 時出現「xcrun: error: invalid active developer path (/Library/Developer/CommandLineTools)&hellip;」錯誤</p>
-<p><strong>解決方案</strong>：執行 <code>xcode-select &ndash;install</code> 便可安裝。</p>
+<p><strong>解決方案</strong>：執行 <code>xcode-select --install</code> 便可安裝。</p>
 <p><img src="https://deanlin.net/blog/202412/privategpt-llama-offline-rag/images/privategpt-llama-offline-rag-14.webp" width="1400" height="192" alt="六、安裝過程可能會遇到的問題（圖 14）" loading="lazy" decoding="async"></p>
 <p><img src="https://deanlin.net/blog/202412/privategpt-llama-offline-rag/images/privategpt-llama-offline-rag-15.webp" width="1146" height="582" alt="六、安裝過程可能會遇到的問題（圖 15）" loading="lazy" decoding="async"></p>
 <p>安裝過程有點久，請耐心等候…</p>
@@ -138,6 +153,32 @@
     <span class="lc-site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>林鼎淵 Dean Lin</span>
   </span>
 </a>
+
+<hr>
+<h2 id="常見問題">常見問題<a class="h-anchor" href="#%e5%b8%b8%e8%a6%8b%e5%95%8f%e9%a1%8c" aria-label="這個段落的連結"></a></h2>
+
+<div class="post-faq">
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">PrivateGPT 是什麼？適合用來做什麼？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>PrivateGPT 是一款可以離線或在內網使用的 AI 工具，搭配 llama 這類開源模型後，能針對你上傳的文件問答、搜尋與摘要。我在 2024 年實測時，它不像 ChatGPT 那麼學識淵博，但基礎對話與文件檢索的能力已經足夠日常工作使用，適合不想把需求規格書、會議記錄上傳到雲端的企業。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">為什麼要在離線或內網環境建立 AI 知識庫？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>主要是隱私考量。ChatGPT、NotebookLM、Copilot 雖然強大，但許多公司對於把需求規格書、會議記錄上傳到雲端 AI 平台有資安疑慮，離線或內網的工具能避開這個問題。我在 2024 年實測時發現，效果很大程度取決於選擇的模型，還需要不少人為設計。較新的本機 AI 實測可以參考 <a href="https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/">ASUS ProArt P16 的本機 AI 實測</a>。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">用 RAG 讓 AI 從文件找答案，常會遇到哪些問題？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>RAG 是讓 AI 從你選擇的文件中取得答案，我在 2024 年整理的常見問題有四種：不懂裝懂，可以在提示詞加上「如果不確定答案，直接告訴我你不知道」；沒抓到正確答案，例如把目錄當成解答，可以縮小檢索範圍；回答不全面，遺漏多份文件中的細節，建議每份文件分開詢問；答案錯誤或互相矛盾，來源品質不好就難有好答案，要先做資料清洗。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">PrivateGPT 和 NotebookLM 差在哪？企業該選哪一個？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>我在 2024 年用 10 份模擬會議記錄實測 PrivateGPT，體驗是「尚可使用」，跟 NotebookLM 相比還有很大的差距。加上當時 NotebookLM 官方表明不會將個人資料用於訓練，我的結論是：除非企業有很強的 AI 人才能優化模型，否則 NotebookLM 也許是更實際的選擇。用法可參考 <a href="https://deanlin.net/blog/202411/notebooklm-workplace-uses/">NotebookLM 的 4 大職場應用</a>。</p>
+</div></div>
+  </details>
+</div>
 
 ]]></content:encoded>
     </item>

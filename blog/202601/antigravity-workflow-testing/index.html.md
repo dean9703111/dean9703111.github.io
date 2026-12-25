@@ -2,7 +2,7 @@
 
 - 作者：林鼎淵（Dean Lin）
 - 網址：https://deanlin.net/blog/202601/antigravity-workflow-testing/
-- 發布：2026-01-19
+- 發布：2026-01-19（更新：2026-12-25）
 - 主題：AI 實戰
 - 系列：Google Antigravity
 - 標籤：Vibe Coding、Antigravity、AI、Test Automation、Workflow
@@ -46,6 +46,15 @@ Vibe Coding 在初期可以加速開發，但隨著專案架構逐漸複雜，�
 ④ 建立 Rule 保護主分支的技巧
 
 > **記住，市場不會為爛產品買單；而加入自動化測試，是讓 Vibe Coding 的成果，從玩具走向產品的過程！**
+
+    30秒看重點
+    為什麼要測試、用 Workflow 寫測試、AI 也會出錯、GitHub Actions、保護主分支
+
+- 為什麼要測試AI 修好 A 功能可能改壞 B 功能；有測試才知道修改有沒有影響既有功能，出錯時也能快速定位
+- 用 Workflow 寫測試五個步驟：建資料夾、照模板列測試清單給人審、寫測試程式、驗證後打勾、失敗最多重試 5 次
+- AI 也會出錯AI 給的測試案例可能有錯或多餘；看不懂的指令先問清楚，全部無腦按 Accept 可能出大事
+- GitHub Actions每個分支推送都自動跑測試，並產生可下載的覆蓋率報告；覆蓋率不必追求 100%
+- 保護主分支用 Ruleset 設定測試通過才能合併，測試失敗時 pull request 的合併按鈕會變灰色
 
 ## 一、不寫測試，才會沒有時間
 
@@ -443,6 +452,44 @@ Target branch 選擇「Include default branch」
 如果這篇文章對你有幫助，可以順手按個讚，把文章分享給正在 Vibe Coding 的朋友們。
 
   [https://www.tenlong.com.tw/products/9786264142083](https://www.tenlong.com.tw/products/9786264142083)
+
+## 常見問題
+
+    Q
+
+### 用 Vibe Coding 開發，為什麼需要自動化測試？
+
+    A因為請 AI 解決一個問題，常常會把過去正常的功能改壞；功能越來越多，靠人工確認流程既浪費時間又容易遺漏；功能之間有相依性時，任何修改都可能引發連鎖影響。有了自動化測試，每次修改後就知道有沒有影響既有功能，遇到問題也能快速定位。依我十幾年的開發經驗，寫測試其實是在幫你加速開發。
+
+    Q
+
+### Google Antigravity 的 Workflow 是什麼？怎麼建立？
+
+    AWorkflow 是讓 AI 依照你設計的步驟執行任務的工作流。在 Agent 面板「…」的「Customizations」建立，建在 Workspace 底下的只會在該專案執行；儲存後在對話窗按「/」就能呼叫。和 Rules、Skills 的差別可參考 [Antigravity Agent Skills 教學](https://deanlin.net/blog/202602/antigravity-agent-skills/)。
+
+    Q
+
+### 怎麼用 Google Antigravity 的 Workflow 讓 AI 寫測試程式？
+
+    A我設計的 gen-test-cases 工作流，先讓 AI 扮演軟體測試專家，再分五步：建立 doc/test 資料夾；照模板寫出測試案例清單，給人審過再繼續；依清單撰寫測試程式；驗證通過後回到清單打勾；失敗就重複撰寫與驗證，最多 5 次，仍失敗就討論原因。建議先放一個頁面的檔案，確認結果符合期待再放多個；不過執行次數一多，AI 可能會忽略重試上限。
+
+    Q
+
+### 前端專案應該針對哪些情境寫測試？
+
+    A以我示範的登入系統為例，至少要涵蓋登入功能、API 回傳、角色權限、Token 驗證和介面差異：格式錯誤時前端要擋住、不呼叫後端 API；用 Mock API 模擬密碼錯誤、帳號不存在等失敗情境；沒有 Token 要導回登入頁；一般用戶不能看到或闖進管理後台。另外前端做的格式驗證，後端也不能少，因為知道 API 路徑的人可以繞過前端直接呼叫。
+
+    Q
+
+### 怎麼用 GitHub Actions 自動執行測試？
+
+    A我直接請 AI 修改 GitHub Action：每個分支推送到 GitHub 都觸發一次自動化測試，測試完產生覆蓋率報告。推送後到 GitHub 的 Actions 分頁看結果，綠色勾勾代表成功；報告在 Summary 的 Artifacts 下載，解壓縮後打開 index.html 就能看到測試覆蓋率。覆蓋率不必追求 100%，重要的邏輯都有測到才是重點。
+
+    Q
+
+### 怎麼設定 GitHub，讓測試通過才能合併到 main 分支？
+
+    A用 Ruleset 設定：在儲存庫 Settings 的 Rules 建立「New branch ruleset」，Enforcement status 切到 Active、目標選預設分支，勾選必須用 pull request 合併與「Require status checks to pass」，再用「Add Checks」加入 test。之後測試失敗的 pull request 就無法合併。
 
 ---
 

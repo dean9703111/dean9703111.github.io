@@ -2,7 +2,7 @@
 
 - 作者：林鼎淵（Dean Lin）
 - 網址：https://deanlin.net/blog/202509/cursor-getting-started/
-- 發布：2025-09-14
+- 發布：2025-09-14（更新：2026-12-25）
 - 主題：AI 實戰
 - 系列：Cursor 教學
 - 標籤：Cursor、AI、AI Agent、實戰、入門
@@ -17,6 +17,15 @@ Cursor 不只是工程師專屬的程式編輯器（IDE），更是創作者的 
 最後透過實際案例，分享 AI Agent 可以給我們帶來的幫助。
 
 這篇是 Cursor 教學系列的第 1 篇，先把 Cursor 裝好、設定好；整個系列的學習地圖與常見問題，請看 [Cursor 教學系列](https://deanlin.net/series/cursor/)。
+
+    30秒看重點
+    Cursor 是什麼、先做的設定、提升答案品質、Rules 與 Spec、AI Agent 實例
+
+- Cursor 是什麼可以用對話請 AI 直接新增、修改檔案的程式編輯器（IDE），省去在 ChatGPT 來回複製貼上，創作者也用得上
+- 先做的設定安裝註冊後先確認 Privacy Mode，通過 Cursor 伺服器的資料不會被用於模型訓練；對話時模型選 Auto 就好
+- 提升答案品質把參考範圍限制在特定資料夾、檔案或選取的文字，並定期清空對話，避免錯誤的上下文拉低品質
+- Rules 與 SpecRules 在所有專案生效；Project Rules 存在 .cursor/rules，我依專案目的寫成 Spec，輸入「文章轉腳本」就產出草稿
+- AI Agent 實例它自己安裝 Python 套件彙整 Word、PPT、PDF，也裝了 Whisper 把 MP4 轉成 SRT 字幕；開放自動執行前要先評估風險
 
 > 建議搭配影片觀看實際的操作步驟。
 
@@ -250,6 +259,44 @@ Always respond in 繁體中文
   [https://www.tenlong.com.tw/products/9786264142083](https://www.tenlong.com.tw/products/9786264142083)
 
 延伸閱讀：[AI 實戰](https://deanlin.net/categories/ai/)
+
+## 常見問題
+
+    Q
+
+### Cursor 是什麼？跟 ChatGPT 有什麼不同？
+
+    ACursor 是一款程式編輯器（IDE），可以在右側的對話窗用對話向 AI 提出需求。它跟 ChatGPT 最大的不同，是 ChatGPT 要在對話框和文件之間來回複製貼上，Cursor 則能直接新增、修改檔案。Cursor 不只工程師能用，我自己就把它用在課程規劃、文章撰寫、資料彙整、字幕生成與腳本設計。
+
+    Q
+
+### Cursor 怎麼安裝？裝好之後要先設定什麼？
+
+    A到 Cursor 官網點「下載」取得安裝檔，Mac、Windows、Linux 都可以使用。安裝並註冊之後，我建議先打開設定，確認已經選擇 Privacy Mode；啟用後，通過 Cursor 伺服器的資料不會被用於模型訓練，使用上的資訊安全會更有保障。
+
+    Q
+
+### Cursor 的 Rules 是什麼？怎麼設定？
+
+    ARules 是告訴 AI 你的工作習慣、偏好和要求的設定。在 Cursor 設定裡的 Rules 貼上規則，就會跟著你的帳號、在所有專案生效，例如要求回答精簡、直接給答案，或加上「Always respond in 繁體中文」指定回答的語言。每個人的職業和需求不同，可以針對自己的工作流設計專屬的 Rules。
+
+    Q
+
+### Cursor 的 Rules 和 Project Rules 差在哪？
+
+    A一般的 Rules 跟著帳號走，在每個專案都會生效；Project Rules 只針對單一專案，檔案會存在專案的 .cursor/rules 資料夾，副檔名是 .mdc，還能設定觸發時機：永遠觸發、AI 自動判斷、針對特定檔案或人為呼叫。我把不同身分的做事方式寫成各專案的 Project Rules（我稱為 Spec），例如輸入「文章轉腳本」，AI 就照規則把文章轉成腳本草稿。
+
+    Q
+
+### 怎麼讓 Cursor 的回答更準確？
+
+    A我的做法是限制參考範圍，並定期清空對話。Cursor 能檢索整個專案，但執行比較久、錯誤率也會上升，所以我會把特定的資料夾或檔案拖進對話窗，或選取文件裡的一段文字按 Add to Chat，請 AI 針對性地閱讀、修改。另外定期用 Clear all chat 清空對話，避免錯誤的上下文讓回覆品質下降。
+
+    Q
+
+### Cursor 的 AI Agent 能做到什麼？有什麼風險？
+
+    AAI Agent 能把一個簡單的指令拆成多個步驟完成。我只要求它彙整資料夾裡的 Word、PPT、PDF，它就自己辨識格式、安裝 Python 套件、執行指令，把文字和圖片整理到新檔案；把 MP4 影片交給它，它也會安裝 Whisper 生成 SRT 字幕檔。不過套件自動安裝、指令自動執行雖然方便，出事時問題也越大，開放權限前要先搞清楚是否會造成危害，結果也未必正確。
 
 ---
 

@@ -2,7 +2,7 @@
 
 - 作者：林鼎淵（Dean Lin）
 - 網址：https://deanlin.net/blog/202602/git-worktree-ai-agents/
-- 發布：2026-02-24
+- 發布：2026-02-24（更新：2026-12-25）
 - 主題：AI 實戰
 - 標籤：Git Worktree、AI Agent、Agent Skills、Vibe Coding、Code Review
 - 摘要：最近與一群工程師朋友聚餐時，我們聊到公司導入 AI 加速開發後，遇到的各種問題。
@@ -60,6 +60,15 @@
 > 如果你是第一次接觸 Agent Skills，我過去有拍一隻影片分享安裝、使用、製作的技巧：[https://youtu.be/xe00zJEtuMo](https://youtu.be/xe00zJEtuMo)
 
 **如果你剛接觸 Vibe Coding ，或是進入職場不久，相信這隻影片會讓你了解業界在導入 AI 開發時，遇到的實際狀況。**
+
+    30秒看重點
+    Git Worktree 是什麼、要解決的問題、實作流程、降低審查負擔、要注意衝突
+
+- Git Worktree 是什麼每個 Worktree 都是獨立的工作目錄，可以同時跑不同的 dev server 和 port，讓多個 AI Agent 並行開發不同功能
+- 要解決的問題AI 寫程式太快，Code Review 跟不上；示範的 PR 一次塞多個功能，18 個檔案、近千行變更卻只有一個 commit
+- 實作流程用 Agent Skill 把需求拆成三個 feature branch 和規格，各自建立 Worktree，再讓三個 AI Agent 同時實作
+- 降低審查負擔用 Skill 把變更拆成有意義的 commit、生成 PR 草稿，人還是要跟著測試案例驗證一遍
+- 要注意衝突同時開發的分支彼此不知道變更，合併可能衝突，我建議回編輯器在本地解決、確認後再推送
 
 > 完整的 Demo，可以觀看 YT 喔 👉
 > 對 AI 應用感興趣的朋友，歡迎按下訂閱按鈕，未來我計畫分享一系列 AI 工具的應用教學。
@@ -388,6 +397,44 @@ chore: sync with master
 如果這篇文章對你有幫助，可以順手按個讚，並把文章分享給對 AI 主題感興趣的朋友們。
 
   [https://www.tenlong.com.tw/products/9786264142083](https://www.tenlong.com.tw/products/9786264142083)
+
+## 常見問題
+
+    Q
+
+### Git Worktree 是什麼？
+
+    AGit Worktree 可以讓同一個專案同時開出多個獨立的工作目錄，各自在不同分支開發，所以能同時跑不同的 dev server 和 port。我實測時主分支跑在 localhost:3000，新建的 Worktree 跑在 localhost:3001，兩邊都正常運作。這代表可以讓多個 AI Agent 同時開發不同功能，不用等一個功能完成才做下一個。
+
+    Q
+
+### 使用 Git Worktree 前要準備哪些工具？
+
+    AGit 版本低於 2.30 建議先升級，Git Worktree 功能會比較完整。Node.js 專案建議改用 pnpm，套件放在共用儲存區，各 Worktree 的 `node_modules` 只是連結，不會重複下載。編輯器可以加裝 Git Worktree Manager 管理 Worktree、GitLens 查看 Commit 歷史；這些外掛多由第三方開發，安裝前要自行評估安全性。
+
+    Q
+
+### 怎麼用 Git Worktree 讓多個 AI Agents 同時開發？
+
+    A我設計了一個 git-worktree-design 的 Agent Skill：提出新增淺色深色主題、常見 QA 問答區、Cookie 同意彈窗的需求後，AI 把它拆成三個 feature branch 給我確認，再建立 Worktree、安裝套件並放一份規格。接著在每個 Worktree 啟動實作流程，用 Antigravity 的 Agent Manager 觀察各 Agent 的進度。
+
+    Q
+
+### AI 寫程式太快，Code Review 跟不上怎麼辦？
+
+    A我的做法是從流程降低審查負擔：每個功能用各自的 feature branch 開發，不要一個 Pull Request 塞多個功能；用 git-smart-commit 這個 Skill 把變更拆成有意義的 commit，再用 git-pr-description 依照 PR 範本生成標題與描述草稿。送出前自己至少跟著測試案例跑一遍，前端專案再附上畫面截圖。
+
+    Q
+
+### 多個 AI Agents 同時開發，合併時發生衝突怎麼辦？
+
+    A各 Worktree 的 AI Agent 開發時不知道彼此的變更，合併回主線時可能發生衝突。我不建議在 GitHub 網頁上解決，因為看不到調整後的實際狀況；我會回到程式碼編輯器執行 `git fetch origin` 和 `git merge origin/master` 同步主線，在本地解決衝突、確認結果後再 commit 推送。語法衝突通常好處理，邏輯衝突要考量相容性，難度較高。
+
+    Q
+
+### Git Worktree 搭配 Agent Skills，只能用 Antigravity 嗎？
+
+    A不是。我示範時用的是 Antigravity，但如果你熟悉的是 Cursor 或 Claude 等其他 AI 工具也可以，以 Agent Skills 的設定來說，只有存放路徑稍微不同。我示範的 Skills 放在練習專案的 .agent 資料夾，Fork 之後就能跟著操作。在 Antigravity 裡，還可以用 Agent Manager 在同一個畫面觀察多個 AI Agent 的執行進度。
 
 ---
 

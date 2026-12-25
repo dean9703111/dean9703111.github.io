@@ -2,7 +2,7 @@
 
 - 作者：林鼎淵（Dean Lin）
 - 網址：https://deanlin.net/blog/202501/n8n-core-nodes/
-- 發布：2025-01-14
+- 發布：2025-01-14（更新：2026-12-25）
 - 主題：AI 實戰
 - 系列：n8n 自動化
 - 標籤：n8n、n8n Workflow、Workflow、Node、Automatic
@@ -28,7 +28,7 @@ n8n 是一款功能強大的自動化工具，透過視覺化的操作介面，�
 
 ```
 
-> n8n 有[雲端](https://n8n.io/)與本地（local）的開源版本，基於資訊安全與使用限制，筆者強烈建立在本地（local）建立環境，[詳細的操作步驟可以參考這篇文章](https://deanlin.net/blog/202501/n8n-docker-local-setup/)。
+> n8n 有[雲端](https://n8n.io/)與本地（local）的開源版本，基於資訊安全與使用限制，筆者強烈建議在本地（local）建立環境，[詳細的操作步驟可以參考這篇文章](https://deanlin.net/blog/202501/n8n-docker-local-setup/)。
 
 ## Set Node: 設定 Workflow 共用的變數
 
@@ -138,6 +138,32 @@ return [{}];
 **想將 AI 導入自己的職場與生活嗎？歡迎[購買筆者出版的新書](https://www.books.com.tw/products/0011004216)**，幫助您**在 AI 的浪潮中站穩腳步，並在未來的職場競爭中佔據優勢！**
 
   [https://www.books.com.tw/products/0011004216](https://www.books.com.tw/products/0011004216)
+
+## 常見問題
+
+    Q
+
+### n8n 是什麼？要用雲端版還是本地版？
+
+    An8n 是一款自動化工具，透過視覺化的操作介面，拖拉節點、設定參數，就能建立屬於自己的工作流（Workflow）。n8n 有雲端版，也有可以在本地（local）執行的開源版本；基於資訊安全與使用限制，我強烈建議在本地建立環境，可以參考 [n8n 的 Docker 本地安裝教學](https://deanlin.net/blog/202501/n8n-docker-local-setup/)。
+
+    Q
+
+### n8n 新手應該先學哪些節點？
+
+    A我建議從六個節點開始：Set 設定工作流共用的固定變數；Loop Over Items 對每一筆資料執行重複任務；HTTP Request 呼叫 API；Wait 在流程中加入延遲，例如批量呼叫 API 時間隔 5 秒；Code 在預設功能無法滿足需求時用程式處理資料；If 做條件判斷，也能用來重置迴圈的資料。
+
+    Q
+
+### n8n 的 Loop Over Items 為什麼會重複處理資料？要怎麼重置？
+
+    A因為 Loop Over Items 的迴圈不會自動重置，沒清空的資料會被重複處理。我的做法是把 If Node 放在 Loop Over Items 前面，並把 done 連回 If Node，用 `$runIndex`（執行到第幾次）判斷是否重置；再到 Loop Over Items 的 Options，把 Reset 設成上一個節點是 If Node 時觸發。
+
+    Q
+
+### n8n 怎麼取得更早之前節點的結果？
+
+    An8n 預設只會取得上一個節點的結果。想讀更早之前某個節點的資料，在節點欄位裡用 Expression `{{ $('節點名稱').item.json.欄位名稱 }}`，在 Code Node 裡則用 `$node['節點名稱'].json['欄位名稱']`。需要跨節點保存、之後還能更新的資料，可以改用 `$getWorkflowStaticData('global')`。
 
 ---
 

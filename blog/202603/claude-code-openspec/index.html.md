@@ -2,7 +2,7 @@
 
 - 作者：林鼎淵（Dean Lin）
 - 網址：https://deanlin.net/blog/202603/claude-code-openspec/
-- 發布：2026-03-12
+- 發布：2026-03-12（更新：2026-12-25）
 - 主題：AI 實戰
 - 系列：Claude Code 實戰
 - 標籤：OpenSpec、Claude Code、Vibe Coding、SDD、Docker
@@ -33,6 +33,15 @@
 並透過與 OpenSpec 的搭配，讓 AI 幫忙撰寫專案文件，達成用規格驅動開發的目標；**同時解決過去小白不知道如何撰寫規格，以及工程師不想寫文件的痛點。**
 
 > 在 Claude Code 與 OpenSpec 的幫助下，我們不僅能完成專案從 0 到 1 的建置，更可以做到從 1 到 100 的迭代。
+
+    30秒看重點
+    工具組合、規格怎麼產生、實作範例、迭代新功能、我的觀察
+
+- 工具組合Claude Code 負責寫程式，OpenSpec 讓 AI 先寫規格文件；沒有程式基礎的人學會跟 AI 對話的技巧，也能生成涵蓋前後端與資料庫的系統
+- 規格怎麼產生用白話描述需求，AI 會先提問釐清細節，再寫出 proposal、design、specs、task 等文件，確認後說「開始實作」
+- 實作範例從一段提示詞出發做出出缺勤管理系統：React、Express、Postgres，資料庫用 Docker 啟動，可以打卡、提示遲到、管理使用者
+- 迭代新功能開新對話提出需求（例如忘打卡補登），AI 依 OpenSpec 寫變更規格，實作、驗證後歸檔，每完成一件事就 commit
+- 我的觀察過去做出讓 HR 體驗的 MVP 至少要一個月；幾個月前同樣的指令連啟動都有問題，現在已能生成有資料庫、登入功能的前後端系統
 
 > 完整的 Demo，可以觀看 YT 喔 👉
 > 對 AI 應用感興趣的朋友，歡迎按下訂閱按鈕，未來我計畫分享一系列 AI 工具的應用教學。
@@ -70,7 +79,7 @@ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
 
 nvm 安裝完成後，要開啟新的終端機，然後輸入 `nvm -v`，確認有成功安裝。
 
-接下來輸入 `nvm install — lts` 來安裝最新版本的 Node.js，安裝完畢後，輸入 `node -v` 便可檢視剛剛安裝的版本。
+接下來輸入 `nvm install --lts` 來安裝最新版本的 Node.js，安裝完畢後，輸入 `node -v` 便可檢視剛剛安裝的版本。
 
 ### 安裝 OpenSpec
 
@@ -513,6 +522,44 @@ with details about my project, tech stack, and conventions
 好的，今天的分享就到這邊，如果這篇文章對你有幫助，可以順手按個讚，並把文章分享給對 AI 主題感興趣的朋友們。
 
   [https://www.tenlong.com.tw/products/9786264142083](https://www.tenlong.com.tw/products/9786264142083)
+
+## 常見問題
+
+    Q
+
+### Claude Code 是什麼？
+
+    AClaude Code 是用對話方式請 AI 寫程式的開發工具，可以在終端機用指令安裝，也可以在 VS Code、Cursor、Antigravity 等編輯器搜尋 Claude Code 外掛安裝，打開後就是一個跟 AI 溝通的對話視窗。我實測從一段提示詞開始、和它釐清需求後，就生成了涵蓋前後端與資料庫的出缺勤管理系統。我撰文時（2026 年）需要付費帳號才能使用。
+
+    Q
+
+### 規格驅動開發（Spec-Driven Development）是什麼？
+
+    A規格驅動開發（SDD）是先把需求寫成規格文件，確認後再讓 AI 依照規格寫程式的開發方式。日後新增或修改功能時，人和 AI 都有對應的規格可以參考，能減少用 AI 寫程式時同一個功能被重複寫好幾次的問題。搭配 OpenSpec 這類工具，規格可以由 AI 協助撰寫，同時解決新手不會寫規格、工程師不想寫文件的問題。
+
+    Q
+
+### OpenSpec 是什麼？要怎麼安裝？
+
+    AOpenSpec 是規格驅動開發工具，用白話跟 AI 對話就能建立專案規格。先裝好 Node.js，在終端機輸入 `npm install -g @fission-ai/openspec@latest`，再到專案資料夾執行 `openspec init`、選擇要搭配的 AI 工具。之後需求涉及新增、修改功能，AI 會自動調用 OpenSpec 的 Skill，也可以輸入 /opsx 強制觸發。
+
+    Q
+
+### OpenSpec 會產生哪些文件？各有什麼用途？
+
+    AOpenSpec 規劃功能時會產生四類文件：proposal.md 確認目標是否正確、範圍是否合理；design.md 說明技術挑選的理由，以及可能遇到的風險與處理方案；specs 資料夾依功能分開撰寫細節規格；task.md 是任務清單，完成一項才打勾。功能驗收後跟 AI 說要歸檔，這次的變更會存進歸檔資料夾並註明日期，專案的規格也會同步更新。
+
+    Q
+
+### CLAUDE.md 和 OpenSpec 的 config.yaml 差在哪？
+
+    ACLAUDE.md 是給 Claude Code「做事」用的，openspec/config.yaml 是給 OpenSpec「規劃」用的。在 Claude Code 輸入 /init 會掃描專案、在根目錄建立 CLAUDE.md，每次對話開始時自動載入，讓 AI 了解專案架構、技術與開發規則；config.yaml 記錄專案的技術與慣例，讓 OpenSpec 的 Skill 觸發時有參考依據。
+
+    Q
+
+### 專案做好之後，怎麼用 OpenSpec 迭代新功能？
+
+    A我的做法是先用 Git 建立版本控制，再開一個新對話提出需求，例如「幫我設計忘打卡的處理方案，讓規則彈性一點，使用 OpenSpec」。AI 會先寫出變更規格，確認符合期待後說「開始實作」；功能涉及後端與資料庫時，完成後請 AI 確認資料庫變更並重啟後端，再自己到網頁驗證，最後說「幫我歸檔」。每完成一件事就 commit 一次，各版本的功能才不會混在一起。
 
 ---
 

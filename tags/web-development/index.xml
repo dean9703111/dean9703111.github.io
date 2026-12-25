@@ -35,6 +35,21 @@
   </a>
 </div>
 
+<details class="fold">
+  <summary>
+    <span class="fold-title"><span class="fold-num">30</span>秒看重點</span>
+    <span class="fold-peek" aria-hidden="true">前端陷阱、後端陷阱、資料庫陷阱、版本控制陷阱</span>
+    <span class="pm" aria-hidden="true"></span>
+  </summary>
+  <div class="fold-body"><ul>
+<li><span class="fold-k">前端陷阱</span><span class="fold-v">帳號密碼、API Key 寫在前端按 F12 就找得到；資料只存在 localStorage 會消失；頁面沒權限控管，知道路徑就能進後台</span></li>
+<li><span class="fold-k">後端陷阱</span><span class="fold-v">API 沒有角色權限、沒有審計日誌、沒有限制呼叫次數，資料可能被亂改、出錯無法重現、密碼被暴力破解</span></li>
+<li><span class="fold-k">資料庫陷阱</span><span class="fold-v">使用者密碼要經過雜湊處理，避免外洩時全部暴露；Redis 是記憶體資料庫，不建議當主資料庫</span></li>
+<li><span class="fold-k">版本控制陷阱</span><span class="fold-v">存放隱私資料的 .env 不要上傳 GitHub，並用 .gitignore 排除 node_modules、dist、log 這類檔案</span></li>
+</ul>
+</div>
+</details>
+
 <h2 class="h-nomark" id="-1-把敏感數據寫在前端">1. 把敏感數據寫在前端<a class="h-anchor" href="#-1-%e6%8a%8a%e6%95%8f%e6%84%9f%e6%95%b8%e6%93%9a%e5%af%ab%e5%9c%a8%e5%89%8d%e7%ab%af" aria-label="這個段落的連結"></a></h2>
 <p>有時我們請 AI 設計一個登入頁面，結果他把帳號密碼的驗證邏輯寫在前端。</p>
 <p>這樣只要按下 F12，搜尋「password」這類關鍵字，就可能找到登入的帳號密碼。</p>
@@ -94,6 +109,32 @@
 <figure class="figure"><img src="https://deanlin.net/blog/202511/vibe-coding-pitfalls/images/vibe-coding-pitfalls-07.webp" width="1400" height="914" alt="林鼎淵著作《工程師下班有約：企業內訓講師帶你認清職涯真相！》" loading="lazy" decoding="async">
   <figcaption><a href="https://www.tenlong.com.tw/products/9786264142083">https://www.tenlong.com.tw/products/9786264142083</a></figcaption>
 </figure>
+
+<hr>
+<h2 id="常見問題">常見問題<a class="h-anchor" href="#%e5%b8%b8%e8%a6%8b%e5%95%8f%e9%a1%8c" aria-label="這個段落的連結"></a></h2>
+
+<div class="post-faq">
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">Vibe Coding 常見的技術陷阱有哪些？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>我整理了 10 個，分成四個面向。前端：敏感資料寫在前端、暫存資料當永久資料、頁面沒有權限控管；後端：API 沒有權限設計、沒有審計日誌、沒有限制呼叫次數；資料庫：密碼用明文儲存、選錯資料庫；版本控制：機密檔案上傳到 GitHub、沒有設計 .gitignore。入門可先看 <a href="https://deanlin.net/blog/202512/vibe-coding-learning-map/">Vibe Coding 學習地圖</a>。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">用 AI 做的登入功能安全嗎？要檢查哪些地方？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>不一定安全，至少要檢查這幾件事。AI 有時會把帳號密碼的驗證寫在前端，按 F12 搜尋「password」就可能找到；頁面沒有權限控管，知道網址路徑就能進管理者介面；登入的 API 沒有限制呼叫次數，等於讓人用不同密碼組合暴力破解；資料庫裡的密碼沒有經過雜湊處理，一旦外洩就會全部暴露。另外有了登入也要設計角色權限，否則就像購物平台的一般消費者登入後，可以自由修改商品價格。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">AI 做的網站，資料為什麼重新整理就不見了？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>因為它看起來有儲存功能，實際上未必存進資料庫，可能只是暫存在網頁的變數，或瀏覽器的 localStorage，所以刷新頁面或換一個瀏覽器，資料就不見了。另外 AI 有時會選 Redis 當系統資料庫，但 Redis 是記憶體資料庫，伺服器重啟後快取的資料就會消失，即使有持久化設計，也不建議當主資料庫。</p>
+</div></div>
+  </details>
+  <details class="qa">
+    <summary><span class="qa-mark" aria-hidden="true">Q</span><h3 class="qa-q">用 GitHub 管理 Vibe Coding 專案，要注意什麼？</h3><span class="pm" aria-hidden="true"></span></summary>
+    <div class="qa-a"><span class="qa-mark" aria-hidden="true">A</span><div class="qa-text"><p>最重要的是不要把存放隱私資料的 .env 環境檔上傳，尤其 Repository 是公開的時候，系統後台可能變成任何人都能進出。另外要設計 .gitignore，把 node_modules、dist、log 這類體積大、數量多的檔案排除在版本控制之外，否則上傳下載會變慢，版本紀錄也會混亂，難以追蹤真正的變更。</p>
+</div></div>
+  </details>
+</div>
 
 ]]></content:encoded>
     </item>

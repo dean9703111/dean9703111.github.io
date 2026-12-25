@@ -2,7 +2,7 @@
 
 - 作者：林鼎淵（Dean Lin）
 - 網址：https://deanlin.net/blog/202512/vibe-coding-learning-map/
-- 發布：2025-12-19
+- 發布：2025-12-19（更新：2026-12-25）
 - 主題：AI 實戰
 - 系列：Google Antigravity
 - 標籤：Vibe Coding、Gemini、Google AI Studio、Antigravity、Google Antigravity
@@ -24,6 +24,15 @@
 > 對 AI 應用感興趣的朋友，歡迎按下訂閱按鈕，未來我計畫分享一系列 AI 工具的應用教學。
 
 [YouTube 影片：【Vibe Coding 學習地圖】用實戰帶你搞懂 Gemini、Google AI Studio、Antigravity 的使用情境](https://www.youtube.com/watch?v=2hbYCe_E5aU)
+
+    30秒看重點
+    Gemini 入門、AI Studio 進階、Antigravity 上線、API Key 風險、最需要的心態
+
+- Gemini 入門打開瀏覽器用 Canvas 對話就能生成網頁，再用 Google Sites 免費發布，可以去掉 Gemini 浮水印
+- AI Studio 進階產出用 React 設計的前端專案，能做有 AI 功能的 App，並直接存到 GitHub 做版本控管
+- Antigravity 上線程式碼編輯器，下載 GitHub 專案後請 AI 補齊設定，再用 GitHub Pages 免費部署
+- API Key 風險純前端網頁按 F12 就查得到金鑰；綁定帳單後用多少算多少，額度沒設計好信用卡可能被刷爆
+- 最需要的心態我教學時發現，學得好的人通常被某個痛點困擾很久，AI 給錯答案、改壞功能時，願意多試一步、多問一句
 
 ## 一、Gemini：Vibe Coding 起手式
 
@@ -420,6 +429,44 @@ OK，這次執行得很順利，我們點擊一下網址，畫面有成功出來
 如果這篇文章對你有幫助，可以順手按個讚，把文章分享給正在 Vibe Coding 的朋友們。
 
   [https://www.tenlong.com.tw/products/9786264142083](https://www.tenlong.com.tw/products/9786264142083)
+
+## 常見問題
+
+    Q
+
+### Vibe Coding 是什麼？
+
+    AVibe Coding 是用對話描述需求，讓 AI 幫你寫出網頁或 App，例如在 Gemini 用簡單的對話就能生成網頁。優勢是能在短時間快速迭代、驗證想法；但它不是一次就成功的工具，AI 可能把原本正常的功能改壞，專案變大後可以請 AI 撰寫測試程式，參考 [Antigravity 自動化測試實戰](https://deanlin.net/blog/202601/antigravity-workflow-testing/)。
+
+    Q
+
+### Gemini、Google AI Studio、Antigravity 差在哪？
+
+    A三者適合不同階段。Gemini 適合入門，用 Canvas 對話就能生成單一 HTML 檔的網頁；Google AI Studio 偏進階，產出用 React 設計的前端專案，能做有 AI 功能的 App 並存到 GitHub；Antigravity 是偏專業應用的程式碼編輯器，我用它下載 GitHub 專案、請 AI 補齊設定後部署上線（流程見 [Google Antigravity 全端教學](https://deanlin.net/blog/202512/google-antigravity-full-stack/)）。
+
+    Q
+
+### 新手學 Vibe Coding，要從哪個 AI 工具開始？
+
+    A我建議從 Gemini 開始。它只要打開瀏覽器就能操作，在工具選擇 Canvas，用簡單的對話就能生成網頁，還能繼續請它調整連結、圖片等細節。雖然 Gemini 做出的純前端網頁別人可以輕易複製，但成就感是一切的起點，先做出成果，再往 Google AI Studio、Antigravity 進階。
+
+    Q
+
+### 用 Gemini 做的網頁，可以直接放上 Gemini API Key 嗎？
+
+    A不建議。Gemini 建立的是純前端網頁，別人按下 F12 搜尋 apikey 就能取得你的金鑰。免費的 API Key 額度很少，正式使用勢必要綁定帳單、用多少算多少，額度沒設計好，信用卡可能被刷爆。同樣的道理，我也不建議隨意使用 Google AI Studio 的 Deploy app on Google Cloud，因為別人使用這個 App 時，帳單會算在你頭上。
+
+    Q
+
+### Gemini Canvas 做好的網頁怎麼分享？可以去掉 Gemini 的浮水印嗎？
+
+    A可以直接點分享，但頁面上下都會有 Gemini 的浮水印。我的做法是改用 Google Sites 免費建立網站來發布，原本上下的 Gemini 標籤就會消失。要注意的是，網頁裡的 AI 功能在 Google Sites 上會無法使用，因為它需要搭配 Gemini 的 API Key。
+
+    Q
+
+### Google AI Studio 做好的 App，怎麼免費部署上線？
+
+    A可以用 GitHub Pages 免費發布。我在 Google AI Studio 點「Save to GitHub」建立 Public 儲存庫，用 Antigravity 下載後請 AI 設定 package.json、GitHub Action 與 .gitignore，推送後在 GitHub 的 Pages 設定把部署來源選「GitHub Actions」。失敗就把錯誤訊息貼給 AI 排查。
 
 ---
 

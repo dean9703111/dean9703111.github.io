@@ -2,7 +2,7 @@
 
 - 作者：林鼎淵（Dean Lin）
 - 網址：https://deanlin.net/blog/202602/antigravity-agent-skills/
-- 發布：2026-02-02
+- 發布：2026-02-02（更新：2026-12-25）
 - 主題：AI 實戰
 - 系列：Google Antigravity
 - 標籤：AI Agent、Agent Skills、Antigravity、AI、Vibe Coding
@@ -44,6 +44,15 @@
 > 對 AI 應用感興趣的朋友，歡迎按下訂閱按鈕，未來我計畫分享一系列 AI 工具的應用教學。
 
 [YouTube 影片：【Antigravity Agent Skills 教學】當別人還在複製貼上，你的 AI 已經自動搞定](https://www.youtube.com/watch?v=xe00zJEtuMo)
+
+    30秒看重點
+    Skill 是什麼、跟 Rule 的差別、安裝現成 Skill、注意安全、自己建 Skill
+
+- Skill 是什麼技能包，內含提示詞、程式腳本與參考資源，AI 讀名稱和描述後自行判斷使用時機
+- 跟 Rule 的差別Rule 每次開新對話都會讀；Skill 匹配到任務才讀完整內容，能節省 Token
+- 安裝現成 Skill到 SkillsMP 用英文關鍵字搜尋、複製指令安裝；但有 Skill 只是更好的起點，提示詞仍要具體
+- 注意安全從信任的來源安裝，檢查 scripts 有沒有危險操作、SKILL.md 有沒有敏感指令
+- 自己建 Skill裝好 Skill Development 後用白話描述需求，AI 產生初版，實測後再優化，也能用 Workflow 串起多個 Skill
 
 ## ① Rule/Workflow/Skill 的使用場景
 
@@ -236,7 +245,7 @@ Skill 除了有 scripts 這個存放執行腳本的資料夾，還有一個存�
 
 跟前面分享的 frontend-design 相比，他有根據不同網頁主題做優化；像這邊就有區分成教育類型的網頁、寵物服務的網頁、電子商務的網頁：
 
-如果你想使用這個 Skill，在終端機的地方輸入 `npm install -g uipro-cli` ，然後輸入 `uipro init — ai antigravity`，你就會看到它安裝完畢了。
+如果你想使用這個 Skill，在終端機的地方輸入 `npm install -g uipro-cli` ，然後輸入 `uipro init --ai antigravity`，你就會看到它安裝完畢了。
 
 因為剛剛指定安裝到 antigravity，所以技能會被存在「.agents/skills」底下。
 
@@ -414,6 +423,44 @@ STEP 2: 使用「reference-cards」的 Skill 用逐字稿生成參考字卡
 如果這篇文章對你有幫助，可以順手按個讚，並把文章分享給對 AI 主題感興趣的朋友們。
 
   [https://www.tenlong.com.tw/products/9786264142083](https://www.tenlong.com.tw/products/9786264142083)
+
+## 常見問題
+
+    Q
+
+### Agent Skills 是什麼？
+
+    AAgent Skills 是給 AI Agent 用的技能包，裡面有精心設計過的提示詞、程式腳本（scripts）和參考資源（references）。AI 一開始只讀每個 Skill 的名稱與描述，收到指令後自行判斷要不要使用，匹配到了才完整閱讀 SKILL.md，因此能大幅節省 Token。我用它取代原本需要重複貼上的提示詞，例如把音訊檔轉成 SRT 字幕檔。
+
+    Q
+
+### Google Antigravity 的 Rules、Workflow、Skills 差在哪？
+
+    ARules 是通用規則，每次開新對話都會讀，寫太多會浪費 Token、甚至造成幻覺；Workflow 用「/」主動呼叫，適合步驟明確的工作流；Skill 由 AI 依提示詞判斷要不要使用。我讓 Rules 只放通用規則，不同情境寫成 Skill，再用 Workflow 串起來，可參考 [Workflow 實戰](https://deanlin.net/blog/202601/antigravity-workflow-testing/)。
+
+    Q
+
+### 怎麼在 Google Antigravity 安裝別人做好的 Skill？
+
+    A可以到 SkillsMP 網站用英文關鍵字搜尋，例如想設計網頁就搜「frontend-design」，找到 Anthropic 官方建立的 Skill 後複製安裝指令，貼到 Antigravity 的終端機執行，再用鍵盤上下鍵與空白鍵選擇要裝的 Skill。執行指令前要先安裝 Node.js。我實測下來，光有 Skill 只是讓你有更好的起點，搭配具體的提示詞，成果才會明顯變好。
+
+    Q
+
+### 使用別人分享的 Agent Skills 有什麼風險？
+
+    ASkill 底下的 scripts 會在你的電腦上執行，你無法確定其中是否含有惡意程式。我建議確認三件事：從信任的來源安裝，GitHub 上的可以先看 Star 數初步判斷；檢查 scripts 有沒有呼叫外部 URL、修改檔案、存取敏感資料等危險操作，看不懂可以請 AI 初步檢查；確認 SKILL.md 沒有敏感指令，例如把 .env 傳送到特定網址。
+
+    Q
+
+### 怎麼建立自己的 Agent Skill？
+
+    A我會先安裝 Skill Development 這個 Skill，再開新對話用白話描述需求，例如用 Python 把音訊檔轉成 SRT 字幕、每行最多 22 字，AI 就會產生 SKILL.md 和腳本。SKILL.md 開頭的 Meta Data 是 AI 最先讀的，description 寫得越具體越容易被找到。做好後開新對話實測，不如預期就請 AI 優化。
+
+    Q
+
+### Agent Skills 裝越多，AI 就越強嗎？
+
+    A不會。我裝了兩個處理前端的 Skill，請 AI 生成網頁時兩個都會觸發，不但浪費 Token，還容易讓 AI 執行到一半卡住。同類型的技能建議擇優安裝一個，或合併成一個。網路上的 Skill 也不是每個都能讓 AI 變強，可以先用 Project 的方式獨立測試，確認有用又通用，再放到 Global Skill。
 
 ---
 

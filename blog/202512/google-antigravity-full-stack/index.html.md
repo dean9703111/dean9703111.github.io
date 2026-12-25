@@ -2,7 +2,7 @@
 
 - 作者：林鼎淵（Dean Lin）
 - 網址：https://deanlin.net/blog/202512/google-antigravity-full-stack/
-- 發布：2025-12-08
+- 發布：2025-12-08（更新：2026-12-25）
 - 主題：AI 實戰
 - 系列：Google Antigravity
 - 標籤：Antigravity、Google Antigravity、Vibe Coding、AI、工程師
@@ -22,6 +22,15 @@
 > 對 AI 應用感興趣的朋友，歡迎按下訂閱按鈕，未來我計畫分享一系列 AI 工具的應用教學。
 
 [YouTube 影片：【Google Antigravity 教學】把想法化為現實！用 Vibe Coding 完成輕量級全端專案](https://www.youtube.com/watch?v=-FW5DgQEV0M)
+
+    30秒看重點
+    Antigravity 是什麼、全端組合、實作專案、安全設定、適用範圍
+
+- Antigravity 是什麼Google 推出的 AI 程式碼編輯器，Windows、Mac、Linux 都能裝，模型可選 Gemini、Claude、GPT
+- 全端組合前端 React、後端 Google Apps Script、資料庫 Google Sheets，不需要伺服器、不用綁信用卡
+- 實作專案像素風闖關問答遊戲：從 Google Sheets 隨機撈題目，成績交給 Apps Script 計算再寫回
+- 安全設定終端機指令自動執行不要用 Turbo 模式、危險指令放黑名單；.env 不上傳，改在 GitHub 設定環境變數
+- 適用範圍適合入門理解全端專案的核心概念，不適合邏輯複雜、高流量的使用場景
 
 ## 一、全端架構快速入門
 
@@ -220,7 +229,7 @@ If I ask for adjustments to code I have provided you, do not repeat all of my co
 - 程式自動生成資料夾（dist）
 - log 檔
 - 暫存檔（.tmp）
-- 隱私檔（.nev）
+- 隱私檔（.env）
 
 ### 設計 .env.example
 
@@ -236,7 +245,7 @@ If I ask for adjustments to code I have provided you, do not repeat all of my co
 另外因為我們想要在 GitHub 部署，所以這邊我也請 AI 協助設計對應的工作流
 
 ```
-請設計能自動部署到 Github Pages 的 Action，會使用到的環境變數請參考 .env.exmaple 檔
+請設計能自動部署到 Github Pages 的 Action，會使用到的環境變數請參考 .env.example 檔
 並將操作流程更新到 README.md 文件
 
 ```
@@ -329,6 +338,44 @@ Secrets，是放比較隱私的變數，而 Variables 則是放較不敏感的�
 如果這篇文章對你有幫助，可以順手按個讚，把文章分享給正在 Vibe Coding 的朋友們。
 
   [https://www.tenlong.com.tw/products/9786264142083](https://www.tenlong.com.tw/products/9786264142083)
+
+## 常見問題
+
+    Q
+
+### Google Antigravity 是什麼？
+
+    AGoogle Antigravity 是 Google 推出的 AI 程式碼編輯器，Windows、Mac、Linux 都能安裝，介面和 VS Code、Cursor 相近。在 Agent 對話框貼上需求就能讓 AI 生成專案，模型可選 Gemini、Claude 與 GPT。我撰文時（2025 年）登入 Google 帳號就能免費使用。入門可以先看 [Vibe Coding 學習地圖](https://deanlin.net/blog/202512/vibe-coding-learning-map/)。
+
+    Q
+
+### Google Antigravity 的 Rules 要怎麼設定？
+
+    A點右側 Agent 面板的「…」，選「Customizations」，在 Rules 選 Global，寫下的規則就會在所有專案生效；只想套用在目前專案的規則（例如程式碼規範），則設定在 Workspace。我自己會貼上一份 Cursor 內部員工分享的通用 Rules，再加一行「Always respond in 繁體中文」，讓 AI 固定用繁體中文回答。
+
+    Q
+
+### 用 Google Antigravity 時，怎麼避免 AI Agent 亂執行指令？
+
+    A原則是不要完全賦權給 AI Agent。終端機指令的自動執行（Terminal Command Auto Execution）不建議設成 Turbo 模式，這個模式只建議在獨立的容器內使用；另外可以編輯 Deny List Terminal Commands，把不希望 AI 執行的指令放進黑名單。
+
+    Q
+
+### 不會寫後端，可以用 Vibe Coding 做全端專案嗎？
+
+    A可以。我示範的組合是前端 React、後端用打開瀏覽器就能用的 Google Apps Script、資料庫用 Google Sheets，不需要伺服器、不用綁信用卡，還能免費部署到 GitHub Pages。我用它做了闖關問答遊戲，題目從 Google Sheets 隨機撈取、成績由 Apps Script 計算後寫回。這套架構適合理解全端概念，不適合邏輯複雜、高流量的場景。
+
+    Q
+
+### 用 Google Antigravity 做的專案，部署到 GitHub Pages 前要準備哪些設定？
+
+    A先設計 .gitignore 排除 node_modules、dist、log、暫存檔和 .env 隱私檔，再建立 .env.example 範例檔，並請 AI 設計自動部署的 GitHub Actions。上傳後在 GitHub 的「Secrets and variables」設定環境變數，隱私的放 Secrets、其餘放 Variables，再 Re-run all jobs 讓設定生效。
+
+    Q
+
+### 用 Vibe Coding 寫程式，還需要懂前端、後端和資料庫嗎？
+
+    A需要。過去 AI 寫錯程式會跑不動，你會知道它錯了；現在它能寫出「看起來能動」的工具，畫面和功能都正常，背後的邏輯卻可能有問題，或者你看到的只是假資料。沒有前後端概念、不了解資料庫如何運作，就沒有能力判斷 AI 給的結果是否正確。至於工具，選最順手的主流工具就好，完成專案的關鍵在人，而不是工具。
 
 ---
 

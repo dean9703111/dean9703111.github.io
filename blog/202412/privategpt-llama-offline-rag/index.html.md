@@ -2,7 +2,7 @@
 
 - 作者：林鼎淵（Dean Lin）
 - 網址：https://deanlin.net/blog/202412/privategpt-llama-offline-rag/
-- 發布：2024-12-06
+- 發布：2024-12-06（更新：2026-12-25）
 - 主題：AI 實戰
 - 標籤：PrivateGPT、Llama 3、AI、Local、RAG
 - 摘要：儘管 ChatGPT、NotebookLM、Copilot 等 AI 工具非常強大，但許多公司在使用上仍有許多隱私疑慮。 所以今天想跟大家分享一款能離線或在內網使用的 AI 工具 ── PrivateGPT
@@ -16,6 +16,14 @@
 開始閱讀前先提醒一下大家，這個工具的安裝有點複雜，建議具備相關程式背景知識，過程遇到非預期的錯誤實屬正常。
 
 儘管[官網文件](https://python-poetry.org/docs/#installing-with-the-official-installer)很詳細，但總是有文件外的問題發生，做好心理準備後就可以開始了！
+
+    30秒看重點
+    PrivateGPT 是什麼、安裝難度、實測結果、RAG 常見問題
+
+- PrivateGPT 是什麼能離線或在內網使用的 AI 工具，搭配 llama 開源模型，可以針對上傳的文件問答、搜尋、摘要
+- 安裝難度我在 2024 年用 Mac 安裝，需要 Python、Git、Poetry、Ollama 等工具，過程有點複雜，建議有程式背景
+- 實測結果上傳 10 份模擬會議記錄測試 RAG，當時體驗是「尚可使用」，跟 NotebookLM 相比還有很大的差距
+- RAG 常見問題不懂裝懂、沒抓到正確答案、回答不全面、答案錯誤或矛盾，可以靠提示詞、縮小範圍、資料清洗改善
 
 ```
 文章大綱
@@ -61,7 +69,7 @@ curl -sSL https://install.python-poetry.org | python3 -
 將 Poetry 加入你的指令，並確認他安裝成功。
 
 ```
-export PATH="/Users/lindingyuan/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 poetry --version
 
 ```
@@ -131,7 +139,7 @@ PrivateGPT 有幾種模式供大家使用：
 
 **問題**：執行 `make run` 時出現「xcrun: error: invalid active developer path (/Library/Developer/CommandLineTools)…」錯誤
 
-**解決方案**：執行 `xcode-select –install` 便可安裝。
+**解決方案**：執行 `xcode-select --install` 便可安裝。
 
 安裝過程有點久，請耐心等候…
 
@@ -157,6 +165,32 @@ PrivateGPT 有幾種模式供大家使用：
 也歡迎 Follow 筆者的部落格，我會持續分享最新 AI 工具，目前已有超過 80 篇 AI 相關文章等你來看！
 
 延伸閱讀：[AI 實戰](https://deanlin.net/categories/ai/)
+
+## 常見問題
+
+    Q
+
+### PrivateGPT 是什麼？適合用來做什麼？
+
+    APrivateGPT 是一款可以離線或在內網使用的 AI 工具，搭配 llama 這類開源模型後，能針對你上傳的文件問答、搜尋與摘要。我在 2024 年實測時，它不像 ChatGPT 那麼學識淵博，但基礎對話與文件檢索的能力已經足夠日常工作使用，適合不想把需求規格書、會議記錄上傳到雲端的企業。
+
+    Q
+
+### 為什麼要在離線或內網環境建立 AI 知識庫？
+
+    A主要是隱私考量。ChatGPT、NotebookLM、Copilot 雖然強大，但許多公司對於把需求規格書、會議記錄上傳到雲端 AI 平台有資安疑慮，離線或內網的工具能避開這個問題。我在 2024 年實測時發現，效果很大程度取決於選擇的模型，還需要不少人為設計。較新的本機 AI 實測可以參考 [ASUS ProArt P16 的本機 AI 實測](https://deanlin.net/blog/202612/asus-proart-p16-rtx-spark/)。
+
+    Q
+
+### 用 RAG 讓 AI 從文件找答案，常會遇到哪些問題？
+
+    ARAG 是讓 AI 從你選擇的文件中取得答案，我在 2024 年整理的常見問題有四種：不懂裝懂，可以在提示詞加上「如果不確定答案，直接告訴我你不知道」；沒抓到正確答案，例如把目錄當成解答，可以縮小檢索範圍；回答不全面，遺漏多份文件中的細節，建議每份文件分開詢問；答案錯誤或互相矛盾，來源品質不好就難有好答案，要先做資料清洗。
+
+    Q
+
+### PrivateGPT 和 NotebookLM 差在哪？企業該選哪一個？
+
+    A我在 2024 年用 10 份模擬會議記錄實測 PrivateGPT，體驗是「尚可使用」，跟 NotebookLM 相比還有很大的差距。加上當時 NotebookLM 官方表明不會將個人資料用於訓練，我的結論是：除非企業有很強的 AI 人才能優化模型，否則 NotebookLM 也許是更實際的選擇。用法可參考 [NotebookLM 的 4 大職場應用](https://deanlin.net/blog/202411/notebooklm-workplace-uses/)。
 
 ---
 
